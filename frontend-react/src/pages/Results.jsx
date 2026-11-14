@@ -188,7 +188,7 @@ export default function Results() {
 
   const handleAnalyzeSkills = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
-    const domId = phase6Recommendation?.topDomain?.domainId || 'ai';
+    const domId = phase6Recommendation?.topDomain?.domainId || '';
     setMlLoading(true);
     const data = await predictDomainAndMarket({
       skills: skillsInput,
@@ -315,7 +315,7 @@ export default function Results() {
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.76rem',
                       fontWeight: 700,
-                      color: mlMarketData.source === 'ml_backend' ? '#0F5132' : '#92400E',
+                      color: mlMarketData.source === 'ml_backend' ? '#047857' : '#B45309',
                     }}
                   >
                     <Sparkles size={13} />
@@ -683,9 +683,9 @@ export default function Results() {
                                 fontSize: 'var(--text-xs)',
                                 fontWeight: 700,
                                 textTransform: 'uppercase',
-                                backgroundColor: isSkippedEntry ? 'var(--color-bg-alt)' : isIdkEntry ? '#FEF3C7' : 'var(--color-accent-lt)',
+                                backgroundColor: isSkippedEntry ? 'var(--color-bg-alt)' : isIdkEntry ? 'var(--color-amber-lt)' : 'var(--color-accent-lt)',
                                 border: `1px solid ${isSkippedEntry ? 'var(--color-border)' : isIdkEntry ? '#D97706' : 'var(--color-accent)'}`,
-                                color: isSkippedEntry ? 'var(--color-text-2)' : isIdkEntry ? '#92400E' : 'var(--color-accent)',
+                                color: isSkippedEntry ? 'var(--color-text-2)' : isIdkEntry ? '#B45309' : 'var(--color-accent)',
                               }}
                             >
                               {entry.status}

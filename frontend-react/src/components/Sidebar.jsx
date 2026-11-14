@@ -1,11 +1,11 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Home as HomeIcon, Map, PieChart, LogOut, Sparkles, LogIn, BookOpen } from 'lucide-react';
+import { Home as HomeIcon, Map, PieChart, LogOut, Sparkles, LogIn, BookOpen, Compass } from 'lucide-react';
 
 // Student navigation: 5 items. The admin console lives at /admin and is intentionally not linked here.
 const NAV_ITEMS = [
-  { name: 'Home', path: '/', icon: <HomeIcon size={18} />, end: true },
+  { name: 'Home', path: '/dashboard', icon: <HomeIcon size={18} />, end: true },
   { name: 'Assessment', path: '/quiz', icon: <Sparkles size={18} /> },
   { name: 'My Result', path: '/results', icon: <PieChart size={18} /> },
   { name: 'Roadmap', path: '/roadmap', icon: <Map size={18} /> },
@@ -18,22 +18,27 @@ export default function Sidebar() {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate('/');
   };
 
   return (
     <aside className="sidebar">
       <div style={{ marginBottom: '2rem', paddingBottom: '1.25rem', borderBottom: '1px solid var(--color-border)' }}>
-        <div style={{
-          fontFamily: 'var(--font-display)',
-          fontWeight: 800,
-          fontSize: '1.375rem',
-          letterSpacing: '0.04em',
-          color: 'var(--color-text)',
-          lineHeight: 1
-        }}>
+        <NavLink
+          to="/dashboard"
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 800,
+            fontSize: '1.375rem',
+            letterSpacing: '0.04em',
+            color: 'var(--color-text)',
+            lineHeight: 1,
+            textDecoration: 'none',
+            display: 'block',
+          }}
+        >
           CSE PathFinder
-        </div>
+        </NavLink>
       </div>
 
       <nav aria-label="Main" style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', flex: 1 }}>
@@ -50,7 +55,15 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.25rem', marginTop: 'auto' }}>
+      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.25rem', marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <NavLink
+          to="/hero"
+          className="sidebar-link"
+          style={{ fontSize: '0.875rem', justifyContent: 'flex-start' }}
+        >
+          <span style={{ display: 'flex' }}><Compass size={16} /></span>
+          <span style={{ flex: 1 }}>Welcome Hero</span>
+        </NavLink>
         {user ? (
           <div>
             <div style={{ padding: '0 0.75rem', marginBottom: '0.75rem' }}>

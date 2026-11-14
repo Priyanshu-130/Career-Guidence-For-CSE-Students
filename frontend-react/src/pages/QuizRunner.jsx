@@ -387,7 +387,7 @@ function QuizRunnerSession({ activeTrack, passedState }) {
                     height: '22px',
                     borderRadius: '50%',
                     border: `2px solid ${isChecked ? 'var(--color-accent)' : 'var(--color-border)'}`,
-                    backgroundColor: isChecked ? 'var(--color-accent)' : '#FFFFFF',
+                    backgroundColor: isChecked ? 'var(--color-accent)' : 'transparent',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

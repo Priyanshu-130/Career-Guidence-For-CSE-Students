@@ -248,12 +248,6 @@ DOMAIN_FALLBACK_KEYWORDS = {
 
 @app.route('/api/predict-domain', methods=['POST'])
 def predict_domain():
-    if TFIDF_VECTORIZER is None or DOMAIN_MODEL is None:
-        return jsonify({
-            "status": "error",
-            "message": "Pre-trained ML model files are not loaded on the server."
-        }), 503
-
     data = request.json or {}
     raw_skills = data.get('skills', '')
     preferred_domain = str(data.get('preferred_domain', '')).strip().lower()
@@ -276,27 +270,38 @@ def predict_domain():
             }), 400
 
     try:
-        features = TFIDF_VECTORIZER.transform([inference_text])
-        probs = DOMAIN_MODEL.predict_proba(features)[0]
-        classes = list(DOMAIN_MODEL.classes_)
+        affinity_res = market_data.predict_domains_from_affinity(inference_text)
+        if affinity_res:
+            top_predictions = affinity_res["top_predictions"]
+            market_skills = affinity_res["canonical_skills"] or skills_list
+        elif TFIDF_VECTORIZER is not None and DOMAIN_MODEL is not None:
+            features = TFIDF_VECTORIZER.transform([inference_text])
+            probs = DOMAIN_MODEL.predict_proba(features)[0]
+            classes = list(DOMAIN_MODEL.classes_)
 
-        ranked = sorted(
-            zip(classes, probs),
-            key=lambda pair: float(pair[1]),
-            reverse=True
-        )
+            ranked = sorted(
+                zip(classes, probs),
+                key=lambda pair: float(pair[1]),
+                reverse=True
+            )
 
-        top_predictions = [
-            {
-                "domain_label": str(label),
-                "canonical_domain_id": market_data.CANONICAL_DOMAIN_MAP.get(str(label), 'ai'),
-                "confidence_pct": round(float(prob) * 100, 1)
-            }
-            for label, prob in ranked[:3]
-        ]
+            top_predictions = [
+                {
+                    "domain_label": str(label),
+                    "canonical_domain_id": market_data.CANONICAL_DOMAIN_MAP.get(str(label), 'ai'),
+                    "confidence_pct": round(float(prob) * 100, 1)
+                }
+                for label, prob in ranked[:3]
+            ]
+            market_skills = skills_list
+        else:
+            return jsonify({
+                "status": "error",
+                "message": "Pre-trained ML model files are not loaded on the server."
+            }), 503
 
         primary_label = top_predictions[0]["domain_label"]
-        market_bundle = market_data.get_domain_market_intelligence(primary_label, skills_list)
+        market_bundle = market_data.get_domain_market_intelligence(primary_label, market_skills)
 
         return jsonify({
             "status": "success",

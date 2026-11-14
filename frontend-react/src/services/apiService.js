@@ -907,7 +907,7 @@ const OFFLINE_DOMAIN_FALLBACKS = {
     top_predictions: [
       { domain_label: 'AI/ML/DL', canonical_domain_id: 'ai', confidence_pct: 68.4 },
       { domain_label: 'Data Science', canonical_domain_id: 'data', confidence_pct: 19.2 },
-      { domain_label: 'Software Engineering', canonical_domain_id: 'web', confidence_pct: 8.1 }
+      { domain_label: 'Robotics & Autonomous Systems', canonical_domain_id: 'robotics', confidence_pct: 8.1 }
     ],
     market_insights: {
       total_openings: 6591,
@@ -923,7 +923,7 @@ const OFFLINE_DOMAIN_FALLBACKS = {
         { city: 'Chennai', count: 747 }
       ]
     },
-    benchmark_skills: ['Python', 'Machine Learning', 'Artificial Intelligence', 'Generative AI', 'NLP', 'TensorFlow', 'PyTorch', 'SQL', 'Deep Learning', 'Scikit-learn', 'Pandas', 'AWS', 'Docker', 'Git', 'REST API'],
+    benchmark_skills: ['Python', 'Machine Learning', 'Deep Learning', 'Artificial Intelligence', 'Generative AI', 'NLP', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'Computer Vision', 'Pandas', 'SQL', 'Statistics', 'MLOps', 'Git'],
     job_listings: [
       { job_title: 'Applied ML Engineer (Fresher / Junior)', company_name: 'FinTech Labs India', primary_city: 'Bangalore', salary_display: '₹12.0 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' },
       { job_title: 'Junior Machine Learning Engineer', company_name: 'Analytics India Corp', primary_city: 'Hyderabad', salary_display: '₹9.5 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' }
@@ -933,8 +933,8 @@ const OFFLINE_DOMAIN_FALLBACKS = {
     domain_label: 'Data Science',
     top_predictions: [
       { domain_label: 'Data Science', canonical_domain_id: 'data', confidence_pct: 64.5 },
-      { domain_label: 'Business Intelligence', canonical_domain_id: 'data', confidence_pct: 21.0 },
-      { domain_label: 'AI/ML/DL', canonical_domain_id: 'ai', confidence_pct: 10.4 }
+      { domain_label: 'AI/ML/DL', canonical_domain_id: 'ai', confidence_pct: 21.0 },
+      { domain_label: 'Software Engineering', canonical_domain_id: 'web', confidence_pct: 10.4 }
     ],
     market_insights: {
       total_openings: 2936,
@@ -950,7 +950,7 @@ const OFFLINE_DOMAIN_FALLBACKS = {
         { city: 'Chennai', count: 132 }
       ]
     },
-    benchmark_skills: ['Python', 'SQL', 'Machine Learning', 'Data Analysis', 'Data Visualization', 'Tableau', 'Power BI', 'Excel', 'Pandas', 'NumPy', 'Scikit-learn', 'ETL', 'AWS', 'Spark', 'Git'],
+    benchmark_skills: ['Python', 'SQL', 'Data Analysis', 'Pandas', 'NumPy', 'Power BI', 'Tableau', 'Excel', 'Statistics', 'Data Visualization', 'ETL', 'Spark', 'Machine Learning', 'Snowflake', 'DBMS'],
     job_listings: [
       { job_title: 'Junior Data Scientist', company_name: 'Decision Science Labs', primary_city: 'Bangalore', salary_display: '₹8.5 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' },
       { job_title: 'Data Analyst (Entry Level)', company_name: 'FinServe Tech', primary_city: 'Mumbai', salary_display: '₹6.5 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' }
@@ -960,8 +960,8 @@ const OFFLINE_DOMAIN_FALLBACKS = {
     domain_label: 'Software Engineering',
     top_predictions: [
       { domain_label: 'Software Engineering', canonical_domain_id: 'web', confidence_pct: 71.2 },
-      { domain_label: 'Product Management', canonical_domain_id: 'web', confidence_pct: 15.8 },
-      { domain_label: 'Cloud & DevOps', canonical_domain_id: 'cloud', confidence_pct: 8.5 }
+      { domain_label: 'Cloud & DevOps', canonical_domain_id: 'cloud', confidence_pct: 15.8 },
+      { domain_label: 'Data Science', canonical_domain_id: 'data', confidence_pct: 8.5 }
     ],
     market_insights: {
       total_openings: 1646,
@@ -977,7 +977,7 @@ const OFFLINE_DOMAIN_FALLBACKS = {
         { city: 'Gurgaon', count: 185 }
       ]
     },
-    benchmark_skills: ['JavaScript', 'React', 'SQL', 'Java', 'Python', 'TypeScript', 'Node.js', 'REST API', 'Git', 'HTML/CSS', 'Docker', 'AWS', 'Agile', 'Microservices', 'PostgreSQL'],
+    benchmark_skills: ['JavaScript', 'React', 'HTML/CSS', 'TypeScript', 'Node.js', 'REST API', 'SQL', 'Java', 'Git', 'Data Structures', 'Algorithms', 'OOP', 'DBMS', 'PostgreSQL', 'Microservices'],
     job_listings: [
       { job_title: 'Associate Software Engineer (React / Node)', company_name: 'CloudScale India', primary_city: 'Bangalore', salary_display: '₹8.0 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.glassdoor.co.in' },
       { job_title: 'Full Stack Developer - Fresher', company_name: 'ProductCraft Labs', primary_city: 'Pune', salary_display: '₹6.5 LPA', is_fresher_friendly: true, experience_raw: '0-1 Yrs', job_url: 'https://www.glassdoor.co.in' }
@@ -986,9 +986,9 @@ const OFFLINE_DOMAIN_FALLBACKS = {
   security: {
     domain_label: 'Cyber Security',
     top_predictions: [
-      { domain_label: 'Cyber Security', canonical_domain_id: 'security', confidence_pct: 74.0 },
-      { domain_label: 'Information Technology', canonical_domain_id: 'systems', confidence_pct: 14.5 },
-      { domain_label: 'Cloud & DevOps', canonical_domain_id: 'cloud', confidence_pct: 7.2 }
+      { domain_label: 'Cyber Security', canonical_domain_id: 'security', confidence_pct: 68.0 },
+      { domain_label: 'Networking & Communication Systems', canonical_domain_id: 'networking', confidence_pct: 19.5 },
+      { domain_label: 'Cloud & DevOps', canonical_domain_id: 'cloud', confidence_pct: 12.5 }
     ],
     market_insights: {
       total_openings: 849,
@@ -1004,7 +1004,7 @@ const OFFLINE_DOMAIN_FALLBACKS = {
         { city: 'Chennai', count: 95 }
       ]
     },
-    benchmark_skills: ['Cybersecurity', 'Network Security', 'SIEM', 'Linux', 'Python', 'OWASP', 'Firewalls', 'IAM', 'Cryptography', 'TCP/IP', 'AWS', 'Vulnerability Assessment', 'SOC', 'Networking', 'Git'],
+    benchmark_skills: ['Cybersecurity', 'Network Security', 'SIEM', 'OWASP', 'Linux', 'Firewalls', 'IAM', 'Cryptography', 'TCP/IP', 'Computer Networks', 'Penetration Testing', 'SOC', 'Burp Suite', 'Nmap', 'Python'],
     job_listings: [
       { job_title: 'SOC Analyst (Entry Level)', company_name: 'SecOps Defense India', primary_city: 'Bangalore', salary_display: '₹6.2 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.glassdoor.co.in' },
       { job_title: 'Junior Cybersecurity Engineer', company_name: 'TrustShield Systems', primary_city: 'Hyderabad', salary_display: '₹7.5 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.glassdoor.co.in' }
@@ -1013,9 +1013,9 @@ const OFFLINE_DOMAIN_FALLBACKS = {
   cloud: {
     domain_label: 'Cloud & DevOps',
     top_predictions: [
-      { domain_label: 'Cloud & DevOps', canonical_domain_id: 'cloud', confidence_pct: 72.5 },
-      { domain_label: 'Information Technology', canonical_domain_id: 'systems', confidence_pct: 16.0 },
-      { domain_label: 'Software Engineering', canonical_domain_id: 'web', confidence_pct: 8.0 }
+      { domain_label: 'Cloud & DevOps', canonical_domain_id: 'cloud', confidence_pct: 66.5 },
+      { domain_label: 'Networking & Communication Systems', canonical_domain_id: 'networking', confidence_pct: 19.5 },
+      { domain_label: 'Cyber Security', canonical_domain_id: 'security', confidence_pct: 14.0 }
     ],
     market_insights: {
       total_openings: 2344,
@@ -1031,10 +1031,122 @@ const OFFLINE_DOMAIN_FALLBACKS = {
         { city: 'Chennai', count: 290 }
       ]
     },
-    benchmark_skills: ['AWS', 'Docker', 'Kubernetes', 'Linux', 'Terraform', 'CI/CD', 'Python', 'Azure', 'GCP', 'Git', 'SQL', 'Networking', 'Microservices', 'Agile', 'PostgreSQL'],
+    benchmark_skills: ['AWS', 'Docker', 'Kubernetes', 'Linux', 'Terraform', 'CI/CD', 'Computer Networks', 'Azure', 'GCP', 'Bash/Shell', 'Operating Systems', 'Prometheus', 'Nginx', 'Python', 'Git'],
     job_listings: [
       { job_title: 'Junior Cloud & DevOps Engineer', company_name: 'InfraGrid India', primary_city: 'Bangalore', salary_display: '₹8.5 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' },
       { job_title: 'Associate Site Reliability Engineer', company_name: 'PlatformOps Solutions', primary_city: 'Pune', salary_display: '₹7.8 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' }
+    ]
+  },
+  networking: {
+    domain_label: 'Networking & Communication Systems',
+    top_predictions: [
+      { domain_label: 'Networking & Communication Systems', canonical_domain_id: 'networking', confidence_pct: 62.0 },
+      { domain_label: 'Cloud & DevOps', canonical_domain_id: 'cloud', confidence_pct: 22.5 },
+      { domain_label: 'Cyber Security', canonical_domain_id: 'security', confidence_pct: 15.5 }
+    ],
+    market_insights: {
+      total_openings: 920,
+      fresher_friendly_count: 215,
+      fresher_friendly_ratio_pct: 23.4,
+      median_salary_lpa: 7.4,
+      salary_range_lpa: '₹4.5 – ₹12.5 LPA',
+      top_hiring_hubs: [
+        { city: 'Bangalore', count: 310 },
+        { city: 'Chennai', count: 165 },
+        { city: 'Pune', count: 140 },
+        { city: 'Hyderabad', count: 135 },
+        { city: 'Gurgaon', count: 110 }
+      ]
+    },
+    benchmark_skills: ['Computer Networks', 'TCP/IP', 'Routing & Switching', 'OSI Model', 'Linux', 'DNS', 'DHCP', 'Subnetting', 'BGP/OSPF', 'VLAN', 'Wireshark', 'Firewalls', 'Cisco Packet Tracer', 'Socket Programming', 'Python'],
+    job_listings: [
+      { job_title: 'Network Engineer (L1 / Campus Graduate)', company_name: 'Cisco Systems India', primary_city: 'Bangalore', salary_display: '₹9.0 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' },
+      { job_title: 'Junior Cloud Network Specialist', company_name: 'Airtel Digital', primary_city: 'Gurgaon', salary_display: '₹6.8 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' },
+      { job_title: 'Associate NOC & Routing Engineer', company_name: 'Juniper Networks India', primary_city: 'Bangalore', salary_display: '₹7.5 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.glassdoor.co.in' }
+    ]
+  },
+  iot: {
+    domain_label: 'IoT & Embedded Systems',
+    top_predictions: [
+      { domain_label: 'IoT & Embedded Systems', canonical_domain_id: 'iot', confidence_pct: 64.0 },
+      { domain_label: 'Robotics & Autonomous Systems', canonical_domain_id: 'robotics', confidence_pct: 21.5 },
+      { domain_label: 'Computer Architecture & VLSI', canonical_domain_id: 'vlsi', confidence_pct: 14.5 }
+    ],
+    market_insights: {
+      total_openings: 780,
+      fresher_friendly_count: 190,
+      fresher_friendly_ratio_pct: 24.4,
+      median_salary_lpa: 7.2,
+      salary_range_lpa: '₹4.2 – ₹12.0 LPA',
+      top_hiring_hubs: [
+        { city: 'Bangalore', count: 295 },
+        { city: 'Pune', count: 155 },
+        { city: 'Chennai', count: 130 },
+        { city: 'Hyderabad', count: 115 },
+        { city: 'Noida', count: 85 }
+      ]
+    },
+    benchmark_skills: ['Embedded C/C++', 'Microcontrollers', 'Arduino', 'ESP32', 'Raspberry Pi', 'RTOS', 'MQTT', 'Sensors & Actuators', 'I2C/SPI/UART', 'Linux', 'Python', 'PCB Design', 'IoT Cloud', 'Edge Impulse', 'Computer Networks'],
+    job_listings: [
+      { job_title: 'Associate Embedded Firmware Engineer', company_name: 'Bosch Global Software', primary_city: 'Bangalore', salary_display: '₹7.5 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' },
+      { job_title: 'Junior IoT & Edge Engineer', company_name: 'Tata Elxsi', primary_city: 'Pune', salary_display: '₹6.4 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' },
+      { job_title: 'Embedded Systems Trainee', company_name: 'Texas Instruments India', primary_city: 'Bangalore', salary_display: '₹10.5 LPA', is_fresher_friendly: true, experience_raw: '0-1 Yrs', job_url: 'https://www.glassdoor.co.in' }
+    ]
+  },
+  robotics: {
+    domain_label: 'Robotics & Autonomous Systems',
+    top_predictions: [
+      { domain_label: 'Robotics & Autonomous Systems', canonical_domain_id: 'robotics', confidence_pct: 63.5 },
+      { domain_label: 'IoT & Embedded Systems', canonical_domain_id: 'iot', confidence_pct: 20.5 },
+      { domain_label: 'AI/ML/DL', canonical_domain_id: 'ai', confidence_pct: 16.0 }
+    ],
+    market_insights: {
+      total_openings: 420,
+      fresher_friendly_count: 98,
+      fresher_friendly_ratio_pct: 23.3,
+      median_salary_lpa: 9.5,
+      salary_range_lpa: '₹5.5 – ₹16.0 LPA',
+      top_hiring_hubs: [
+        { city: 'Bangalore', count: 165 },
+        { city: 'Pune', count: 85 },
+        { city: 'Noida', count: 70 },
+        { city: 'Chennai', count: 55 },
+        { city: 'Hyderabad', count: 45 }
+      ]
+    },
+    benchmark_skills: ['ROS', 'C++', 'Python', 'Control Systems', 'Kinematics', 'SLAM', 'Computer Vision', 'OpenCV', 'Gazebo', 'Sensors & Actuators', 'Embedded C/C++', 'Linux', 'Linear Algebra', 'Motion Planning', 'PyTorch'],
+    job_listings: [
+      { job_title: 'Junior Robotics Software Engineer (ROS/C++)', company_name: 'Addverb Technologies', primary_city: 'Noida', salary_display: '₹9.2 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' },
+      { job_title: 'Autonomous Navigation Intern / Associate', company_name: 'GreyOrange', primary_city: 'Gurgaon', salary_display: '₹8.5 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.glassdoor.co.in' },
+      { job_title: 'Control Systems & Perception Engineer', company_name: 'Ola Electric', primary_city: 'Bangalore', salary_display: '₹10.0 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' }
+    ]
+  },
+  vlsi: {
+    domain_label: 'Computer Architecture & VLSI',
+    top_predictions: [
+      { domain_label: 'Computer Architecture & VLSI', canonical_domain_id: 'vlsi', confidence_pct: 68.0 },
+      { domain_label: 'IoT & Embedded Systems', canonical_domain_id: 'iot', confidence_pct: 19.5 },
+      { domain_label: 'Robotics & Autonomous Systems', canonical_domain_id: 'robotics', confidence_pct: 12.5 }
+    ],
+    market_insights: {
+      total_openings: 640,
+      fresher_friendly_count: 145,
+      fresher_friendly_ratio_pct: 22.7,
+      median_salary_lpa: 12.5,
+      salary_range_lpa: '₹7.5 – ₹22.0 LPA',
+      top_hiring_hubs: [
+        { city: 'Bangalore', count: 340 },
+        { city: 'Hyderabad', count: 145 },
+        { city: 'Noida', count: 75 },
+        { city: 'Pune', count: 45 },
+        { city: 'Chennai', count: 35 }
+      ]
+    },
+    benchmark_skills: ['Verilog', 'SystemVerilog', 'VHDL', 'Digital Logic', 'Computer Architecture', 'FPGA', 'ASIC Design', 'Static Timing Analysis', 'CMOS', 'RISC-V', 'TCL/Perl', 'C++', 'Linux', 'Vivado', 'Cadence'],
+    job_listings: [
+      { job_title: 'Graduate RTL Design Engineer (Verilog)', company_name: 'Qualcomm India', primary_city: 'Bangalore', salary_display: '₹14.0 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' },
+      { job_title: 'Associate VLSI Verification Engineer', company_name: 'Intel Technology India', primary_city: 'Bangalore', salary_display: '₹13.2 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.glassdoor.co.in' },
+      { job_title: 'Junior FPGA Prototyping Engineer', company_name: 'Nvidia Graphics', primary_city: 'Hyderabad', salary_display: '₹15.0 LPA', is_fresher_friendly: true, experience_raw: '0-2 Yrs', job_url: 'https://www.naukri.com' }
     ]
   }
 };
@@ -1051,74 +1163,257 @@ const SKILL_ALIAS_MAP = {
   react: 'React',
   'react.js': 'React',
   reactjs: 'React',
+  'next.js': 'Next.js',
+  nextjs: 'Next.js',
   'node.js': 'Node.js',
   nodejs: 'Node.js',
   node: 'Node.js',
+  express: 'Express.js',
+  expressjs: 'Express.js',
+  'express.js': 'Express.js',
+  tailwind: 'Tailwind CSS',
+  tailwindcss: 'Tailwind CSS',
+  angular: 'Angular',
+  vue: 'Vue.js',
+  'vue.js': 'Vue.js',
+  flutter: 'Flutter',
+  'react native': 'React Native',
+  c: 'C',
   'c++': 'C++',
+  cpp: 'C++',
   aws: 'AWS',
   'amazon web services': 'AWS',
   azure: 'Azure',
   gcp: 'GCP',
   'google cloud': 'GCP',
+  cloud: 'Cloud Computing',
+  'cloud computing': 'Cloud Computing',
   docker: 'Docker',
+  containers: 'Docker',
   kubernetes: 'Kubernetes',
   k8s: 'Kubernetes',
   terraform: 'Terraform',
+  iac: 'Terraform',
+  ansible: 'Ansible',
   linux: 'Linux',
   unix: 'Linux',
+  ubuntu: 'Linux',
+  redhat: 'Linux',
+  rhel: 'Linux',
+  centos: 'Linux',
+  bash: 'Bash/Shell',
+  shell: 'Bash/Shell',
+  'shell scripting': 'Bash/Shell',
+  'bash scripting': 'Bash/Shell',
+  os: 'Operating Systems',
+  'operating system': 'Operating Systems',
+  'operating systems': 'Operating Systems',
   git: 'Git',
   github: 'Git',
   'ci/cd': 'CI/CD',
+  cicd: 'CI/CD',
   jenkins: 'CI/CD',
+  'github actions': 'CI/CD',
+  'gitlab ci': 'CI/CD',
+  devops: 'CI/CD',
+  prometheus: 'Prometheus',
+  grafana: 'Prometheus',
+  nginx: 'Nginx',
+  serverless: 'Serverless',
   'rest api': 'REST API',
   'restful api': 'REST API',
+  rest: 'REST API',
+  graphql: 'GraphQL',
   microservices: 'Microservices',
+  'system design': 'System Design',
   'machine learning': 'Machine Learning',
   ml: 'Machine Learning',
   'deep learning': 'Deep Learning',
   dl: 'Deep Learning',
-  dsa: 'Data Structures & Algorithms',
+  'artificial intelligence': 'Artificial Intelligence',
+  ai: 'Artificial Intelligence',
+  'neural networks': 'Neural Networks',
+  'neural network': 'Neural Networks',
+  ann: 'Neural Networks',
+  cnn: 'Computer Vision',
+  rnn: 'Deep Learning',
+  'computer vision': 'Computer Vision',
+  cv: 'Computer Vision',
+  opencv: 'OpenCV',
+  dsa: 'Data Structures',
+  'data structures': 'Data Structures',
+  'data structures and algorithms': 'Data Structures',
+  algorithms: 'Algorithms',
+  oop: 'OOP',
+  oops: 'OOP',
+  'object oriented programming': 'OOP',
+  dbms: 'DBMS',
+  database: 'DBMS',
   tensorflow: 'TensorFlow',
+  tf: 'TensorFlow',
   pytorch: 'PyTorch',
+  torch: 'PyTorch',
+  keras: 'Keras',
+  mlops: 'MLOps',
+  'linear algebra': 'Linear Algebra',
   'generative ai': 'Generative AI',
   genai: 'Generative AI',
   llm: 'Generative AI',
+  llms: 'Generative AI',
+  rag: 'Generative AI',
+  langchain: 'Generative AI',
   nlp: 'NLP',
   'natural language processing': 'NLP',
   'data analysis': 'Data Analysis',
-  'data analytics': 'Data Analytics',
+  'data analytics': 'Data Analysis',
+  'data science': 'Data Science',
   'data visualization': 'Data Visualization',
   'power bi': 'Power BI',
   powerbi: 'Power BI',
   tableau: 'Tableau',
   excel: 'Excel',
+  statistics: 'Statistics',
+  stats: 'Statistics',
+  probability: 'Statistics',
+  r: 'R',
   pandas: 'Pandas',
   numpy: 'NumPy',
   'scikit-learn': 'Scikit-learn',
   sklearn: 'Scikit-learn',
   spark: 'Spark',
-  pyspark: 'PySpark',
+  pyspark: 'Spark',
+  'apache spark': 'Spark',
+  hadoop: 'Hadoop',
   etl: 'ETL',
   snowflake: 'Snowflake',
+  airflow: 'Airflow',
   mongodb: 'MongoDB',
+  mongo: 'MongoDB',
   nosql: 'NoSQL',
   postgresql: 'PostgreSQL',
   postgres: 'PostgreSQL',
   mysql: 'MySQL',
+  redis: 'Redis',
   cybersecurity: 'Cybersecurity',
   'cyber security': 'Cybersecurity',
+  infosec: 'Cybersecurity',
   'information security': 'Cybersecurity',
   'network security': 'Network Security',
+  'ethical hacking': 'Ethical Hacking',
+  'penetration testing': 'Penetration Testing',
+  pentesting: 'Penetration Testing',
+  vapt: 'Penetration Testing',
+  vulnerability: 'Penetration Testing',
+  'vulnerability assessment': 'Penetration Testing',
   firewalls: 'Firewalls',
+  firewall: 'Firewalls',
   siem: 'SIEM',
   soc: 'SOC',
   iam: 'IAM',
+  'zero trust': 'Zero Trust',
   owasp: 'OWASP',
-  'penetration testing': 'Penetration Testing',
-  vulnerability: 'Vulnerability Assessment',
+  'burp suite': 'Burp Suite',
+  nmap: 'Nmap',
+  kali: 'Kali Linux',
+  'kali linux': 'Kali Linux',
+  metasploit: 'Metasploit',
   cryptography: 'Cryptography',
+  crypto: 'Cryptography',
+  blockchain: 'Blockchain',
+  solidity: 'Solidity',
+  'computer networks': 'Computer Networks',
+  'computer network': 'Computer Networks',
+  cn: 'Computer Networks',
+  networking: 'Computer Networks',
+  network: 'Computer Networks',
+  'data communication': 'Computer Networks',
+  'data communications': 'Computer Networks',
   'tcp/ip': 'TCP/IP',
-  networking: 'Networking',
+  tcp: 'TCP/IP',
+  udp: 'TCP/IP',
+  osi: 'OSI Model',
+  'osi model': 'OSI Model',
+  routing: 'Routing & Switching',
+  switching: 'Routing & Switching',
+  'routing & switching': 'Routing & Switching',
+  'routing and switching': 'Routing & Switching',
+  subnetting: 'Subnetting',
+  dns: 'DNS',
+  dhcp: 'DHCP',
+  bgp: 'BGP/OSPF',
+  ospf: 'BGP/OSPF',
+  'bgp/ospf': 'BGP/OSPF',
+  vlan: 'VLAN',
+  ccna: 'Cisco Packet Tracer',
+  cisco: 'Cisco Packet Tracer',
+  'packet tracer': 'Cisco Packet Tracer',
+  'cisco packet tracer': 'Cisco Packet Tracer',
+  wireshark: 'Wireshark',
+  'socket programming': 'Socket Programming',
+  sockets: 'Socket Programming',
+  iot: 'IoT Cloud',
+  'internet of things': 'IoT Cloud',
+  'iot cloud': 'IoT Cloud',
+  embedded: 'Embedded C/C++',
+  'embedded systems': 'Embedded C/C++',
+  'embedded c': 'Embedded C/C++',
+  'embedded c/c++': 'Embedded C/C++',
+  arduino: 'Arduino',
+  esp32: 'ESP32',
+  esp8266: 'ESP32',
+  'raspberry pi': 'Raspberry Pi',
+  rpi: 'Raspberry Pi',
+  microcontroller: 'Microcontrollers',
+  microcontrollers: 'Microcontrollers',
+  stm32: 'Microcontrollers',
+  rtos: 'RTOS',
+  freertos: 'RTOS',
+  mqtt: 'MQTT',
+  sensors: 'Sensors & Actuators',
+  'sensors & actuators': 'Sensors & Actuators',
+  actuators: 'Sensors & Actuators',
+  i2c: 'I2C/SPI/UART',
+  spi: 'I2C/SPI/UART',
+  uart: 'I2C/SPI/UART',
+  'i2c/spi/uart': 'I2C/SPI/UART',
+  pcb: 'PCB Design',
+  'pcb design': 'PCB Design',
+  'edge impulse': 'Edge Impulse',
+  robotics: 'ROS',
+  ros: 'ROS',
+  ros2: 'ROS',
+  'robot operating system': 'ROS',
+  'control systems': 'Control Systems',
+  pid: 'Control Systems',
+  kinematics: 'Kinematics',
+  slam: 'SLAM',
+  gazebo: 'Gazebo',
+  'motion planning': 'Motion Planning',
+  vlsi: 'ASIC Design',
+  'vlsi design': 'ASIC Design',
+  asic: 'ASIC Design',
+  'asic design': 'ASIC Design',
+  verilog: 'Verilog',
+  systemverilog: 'SystemVerilog',
+  'system verilog': 'SystemVerilog',
+  vhdl: 'VHDL',
+  fpga: 'FPGA',
+  'digital logic': 'Digital Logic',
+  'digital electronics': 'Digital Logic',
+  'digital design': 'Digital Logic',
+  coa: 'Computer Architecture',
+  'computer architecture': 'Computer Architecture',
+  'computer organization': 'Computer Architecture',
+  sta: 'Static Timing Analysis',
+  'static timing analysis': 'Static Timing Analysis',
+  cmos: 'CMOS',
+  'risc-v': 'RISC-V',
+  riscv: 'RISC-V',
+  vivado: 'Vivado',
+  cadence: 'Cadence',
+  synopsys: 'Cadence',
+  tcl: 'TCL/Perl',
+  'tcl/perl': 'TCL/Perl',
   agile: 'Agile',
   scrum: 'Scrum',
   jira: 'Jira',
@@ -1127,12 +1422,237 @@ const SKILL_ALIAS_MAP = {
   itil: 'ITIL',
   html: 'HTML/CSS',
   css: 'HTML/CSS',
+  'html/css': 'HTML/CSS',
   django: 'Django',
   flask: 'Flask',
   fastapi: 'FastAPI',
   'spring boot': 'Spring Boot',
   springboot: 'Spring Boot',
 };
+
+// Calibrated domain affinity weights per canonical skill (reflects primary real-world CSE domain usage)
+const DOMAIN_SKILL_AFFINITY = {
+  // Networking & Communication Systems
+  'Computer Networks': { networking: 4.5, cloud: 2.2, security: 1.9, iot: 0.9 },
+  'TCP/IP': { networking: 4.5, security: 2.3, cloud: 2.1, iot: 1.0 },
+  'OSI Model': { networking: 4.6, security: 2.0, cloud: 1.8 },
+  'Routing & Switching': { networking: 4.8, cloud: 2.0, security: 1.6 },
+  'Subnetting': { networking: 4.6, cloud: 2.1, security: 1.5 },
+  'DNS': { networking: 4.0, cloud: 3.1, web: 1.6, security: 1.5 },
+  'DHCP': { networking: 4.6, cloud: 2.1, security: 1.4 },
+  'BGP/OSPF': { networking: 4.9, cloud: 2.0, security: 1.2 },
+  'VLAN': { networking: 4.8, cloud: 1.8, security: 1.6 },
+  'Cisco Packet Tracer': { networking: 4.9, security: 1.6, cloud: 1.4 },
+  'Wireshark': { networking: 3.8, security: 3.4, cloud: 1.2 },
+  'Socket Programming': { networking: 3.8, web: 2.2, iot: 1.8, security: 1.2 },
+
+  // Linux, OS & Cloud / DevOps
+  'Linux': { cloud: 3.8, networking: 2.3, security: 2.1, iot: 1.4, web: 1.0, vlsi: 0.8 },
+  'Bash/Shell': { cloud: 4.0, networking: 2.2, security: 2.0, iot: 1.2 },
+  'Operating Systems': { cloud: 3.4, networking: 2.5, iot: 2.3, security: 2.1, web: 1.6 },
+  'AWS': { cloud: 4.6, web: 1.8, networking: 1.4, data: 1.2, security: 1.2 },
+  'Azure': { cloud: 4.6, web: 1.6, data: 1.3, security: 1.2 },
+  'GCP': { cloud: 4.6, data: 1.6, ai: 1.3, web: 1.2 },
+  'Cloud Computing': { cloud: 4.6, networking: 1.8, security: 1.5, web: 1.4 },
+  'Docker': { cloud: 4.5, web: 2.0, ai: 1.1, security: 1.0 },
+  'Kubernetes': { cloud: 4.8, networking: 1.5, web: 1.3, security: 1.1 },
+  'Terraform': { cloud: 4.8, networking: 1.4, security: 1.2 },
+  'Ansible': { cloud: 4.6, networking: 2.0, security: 1.4 },
+  'CI/CD': { cloud: 4.5, web: 2.2, security: 1.0 },
+  'Prometheus': { cloud: 4.7, networking: 1.6, web: 1.2 },
+  'Nginx': { cloud: 4.0, web: 2.5, networking: 2.0 },
+  'Serverless': { cloud: 4.4, web: 2.2 },
+
+  // Cyber Security
+  'Cybersecurity': { security: 4.8, networking: 2.0, cloud: 1.5 },
+  'Network Security': { security: 4.4, networking: 3.2, cloud: 1.6 },
+  'Ethical Hacking': { security: 4.9, networking: 1.8, cloud: 1.1 },
+  'Penetration Testing': { security: 4.9, networking: 1.7, cloud: 1.1 },
+  'Cryptography': { security: 4.6, networking: 1.8, web: 1.0 },
+  'SIEM': { security: 4.8, cloud: 1.8, networking: 1.4 },
+  'SOC': { security: 4.8, networking: 1.6, cloud: 1.3 },
+  'OWASP': { security: 4.6, web: 2.1, cloud: 1.2 },
+  'Burp Suite': { security: 4.9, web: 1.5 },
+  'Nmap': { security: 4.4, networking: 3.0, cloud: 1.1 },
+  'Kali Linux': { security: 4.7, networking: 1.8, cloud: 1.2 },
+  'Metasploit': { security: 4.9, networking: 1.5 },
+  'Firewalls': { security: 4.1, networking: 3.3, cloud: 1.8 },
+  'IAM': { security: 4.0, cloud: 3.2, networking: 1.0 },
+  'Zero Trust': { security: 4.5, cloud: 2.6, networking: 1.8 },
+  'Blockchain': { security: 3.0, web: 2.8, networking: 1.2 },
+  'Solidity': { security: 2.8, web: 3.2 },
+
+  // Software & Web Engineering
+  'JavaScript': { web: 4.6, cloud: 1.1 },
+  'TypeScript': { web: 4.6, cloud: 1.3 },
+  'React': { web: 4.8 },
+  'Next.js': { web: 4.8, cloud: 1.0 },
+  'Node.js': { web: 4.5, cloud: 1.6 },
+  'Express.js': { web: 4.7, cloud: 1.1 },
+  'HTML/CSS': { web: 4.8 },
+  'Tailwind CSS': { web: 4.8 },
+  'Angular': { web: 4.8 },
+  'Vue.js': { web: 4.8 },
+  'Flutter': { web: 4.6, iot: 1.0 },
+  'React Native': { web: 4.7 },
+  'Java': { web: 4.0, data: 1.4, cloud: 1.4 },
+  'Spring Boot': { web: 4.6, cloud: 1.8 },
+  'Django': { web: 4.4, data: 1.2 },
+  'Flask': { web: 3.8, ai: 2.2 },
+  'FastAPI': { web: 3.5, ai: 2.8, cloud: 1.5 },
+  'REST API': { web: 4.1, cloud: 2.2 },
+  'GraphQL': { web: 4.5, cloud: 1.3 },
+  'Microservices': { web: 3.6, cloud: 3.4 },
+  'System Design': { web: 3.8, cloud: 3.0, data: 1.4 },
+  'Data Structures': { web: 3.8, ai: 1.8, data: 1.5 },
+  'Algorithms': { web: 3.6, ai: 2.2, robotics: 1.4 },
+  'OOP': { web: 3.8, iot: 1.5, robotics: 1.5 },
+  'DBMS': { web: 3.2, data: 3.0, cloud: 1.2 },
+  'MongoDB': { web: 4.2, data: 1.8, cloud: 1.0 },
+  'NoSQL': { web: 3.6, data: 2.6, cloud: 1.4 },
+  'PostgreSQL': { web: 3.6, data: 2.8, cloud: 1.2 },
+  'MySQL': { web: 3.6, data: 2.8 },
+  'Redis': { web: 3.8, cloud: 2.6 },
+  'Git': { web: 2.8, cloud: 2.4, ai: 1.4, data: 1.2 },
+  'Figma': { web: 4.5 },
+
+  // Data Science & Analytics
+  'SQL': { data: 3.8, web: 2.5, ai: 1.3 },
+  'Data Analysis': { data: 4.7, ai: 1.8 },
+  'Data Science': { data: 4.6, ai: 2.5 },
+  'Data Visualization': { data: 4.8, ai: 1.4 },
+  'Pandas': { data: 4.0, ai: 3.2 },
+  'NumPy': { data: 3.6, ai: 3.4, robotics: 1.2 },
+  'Power BI': { data: 4.9 },
+  'Tableau': { data: 4.9 },
+  'Excel': { data: 4.6 },
+  'Statistics': { data: 4.0, ai: 3.2 },
+  'R': { data: 4.6, ai: 1.8 },
+  'Spark': { data: 4.6, cloud: 2.0, ai: 1.3 },
+  'Hadoop': { data: 4.5, cloud: 2.0 },
+  'ETL': { data: 4.7, cloud: 1.8 },
+  'Snowflake': { data: 4.7, cloud: 2.1 },
+  'Airflow': { data: 4.4, cloud: 2.5 },
+
+  // AI / ML / DL
+  'Python': { ai: 3.2, data: 3.1, web: 2.2, cloud: 1.8, security: 1.5, robotics: 1.5, iot: 1.2 },
+  'Machine Learning': { ai: 4.8, data: 2.6, robotics: 1.4 },
+  'Deep Learning': { ai: 4.9, robotics: 1.9, data: 1.2 },
+  'Artificial Intelligence': { ai: 4.9, robotics: 1.8, data: 1.4 },
+  'Neural Networks': { ai: 4.9, robotics: 1.6 },
+  'Computer Vision': { ai: 4.3, robotics: 3.1 },
+  'OpenCV': { ai: 3.8, robotics: 3.4, iot: 1.4 },
+  'NLP': { ai: 4.9, data: 1.5 },
+  'Generative AI': { ai: 4.9, data: 1.2 },
+  'TensorFlow': { ai: 4.8, data: 1.5, robotics: 1.3 },
+  'PyTorch': { ai: 4.8, robotics: 1.7, data: 1.3 },
+  'Scikit-learn': { ai: 4.4, data: 3.2 },
+  'Keras': { ai: 4.8, data: 1.4 },
+  'MLOps': { ai: 4.2, cloud: 3.0, data: 1.6 },
+  'Linear Algebra': { ai: 4.1, robotics: 2.9, data: 2.0 },
+
+  // IoT & Embedded Systems
+  'C': { iot: 2.8, vlsi: 2.2, web: 2.2, networking: 1.4 },
+  'C++': { robotics: 3.0, iot: 2.8, web: 2.6, vlsi: 1.8 },
+  'Embedded C/C++': { iot: 4.7, robotics: 2.5, vlsi: 1.6 },
+  'Microcontrollers': { iot: 4.8, robotics: 2.2, vlsi: 1.8 },
+  'Arduino': { iot: 4.8, robotics: 2.4 },
+  'ESP32': { iot: 4.9, networking: 1.2, robotics: 1.6 },
+  'Raspberry Pi': { iot: 4.6, robotics: 2.3, cloud: 1.1 },
+  'RTOS': { iot: 4.7, robotics: 2.3, vlsi: 1.4 },
+  'MQTT': { iot: 4.7, cloud: 1.8, networking: 1.6 },
+  'Sensors & Actuators': { iot: 4.4, robotics: 3.3 },
+  'I2C/SPI/UART': { iot: 4.8, vlsi: 2.0, robotics: 1.6 },
+  'PCB Design': { iot: 4.7, vlsi: 2.2, robotics: 1.4 },
+  'IoT Cloud': { iot: 4.8, cloud: 2.0, networking: 1.2 },
+  'Edge Impulse': { iot: 4.5, ai: 2.0 },
+
+  // Robotics & Autonomous Systems
+  'ROS': { robotics: 4.9, iot: 2.0, ai: 1.4 },
+  'Control Systems': { robotics: 4.7, iot: 2.4 },
+  'Kinematics': { robotics: 4.9 },
+  'SLAM': { robotics: 4.9, ai: 1.8 },
+  'Gazebo': { robotics: 4.9 },
+  'Motion Planning': { robotics: 4.8, ai: 1.9 },
+
+  // Computer Architecture & VLSI
+  'Verilog': { vlsi: 4.9, iot: 1.5 },
+  'SystemVerilog': { vlsi: 4.9 },
+  'VHDL': { vlsi: 4.9, iot: 1.5 },
+  'Digital Logic': { vlsi: 4.7, iot: 2.0 },
+  'Computer Architecture': { vlsi: 4.7, iot: 1.8, cloud: 1.0 },
+  'FPGA': { vlsi: 4.8, iot: 2.1, robotics: 1.2 },
+  'ASIC Design': { vlsi: 4.9 },
+  'Static Timing Analysis': { vlsi: 4.9 },
+  'CMOS': { vlsi: 4.9 },
+  'RISC-V': { vlsi: 4.8, iot: 2.0 },
+  'Vivado': { vlsi: 4.9, iot: 1.6 },
+  'Cadence': { vlsi: 4.9 },
+  'TCL/Perl': { vlsi: 4.6, cloud: 1.2 },
+};
+
+const SKILL_BENCHMARK_EQUIVALENTS = {
+  c: ['embedded c/c++'],
+  'cloud computing': ['aws', 'azure', 'gcp'],
+  'kali linux': ['linux', 'penetration testing'],
+};
+
+const SORTED_ALIAS_KEYS = Object.keys(SKILL_ALIAS_MAP).sort((a, b) => b.length - a.length);
+const ESCAPED_ALIAS_PATTERN = SORTED_ALIAS_KEYS.map((k) =>
+  k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+).join('|');
+const SKILL_EXTRACT_REGEX = new RegExp(
+  `(?<![A-Za-z0-9_+.#-])(${ESCAPED_ALIAS_PATTERN})(?![A-Za-z0-9_+.#-])`,
+  'gi'
+);
+
+function extractCanonicalAndRawSkills(skillsText) {
+  const chunks = String(skillsText || '')
+    .split(/[,;\n]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const canonicalSkills = [];
+  const rawTerms = [];
+  const seenCanon = new Set();
+
+  chunks.forEach((chunk) => {
+    const low = chunk.toLowerCase();
+    rawTerms.push(low);
+
+    if (SKILL_ALIAS_MAP[low]) {
+      const canon = SKILL_ALIAS_MAP[low];
+      if (!seenCanon.has(canon)) {
+        seenCanon.add(canon);
+        canonicalSkills.push(canon);
+      }
+      return;
+    }
+
+    let matchedInsideChunk = false;
+    SKILL_EXTRACT_REGEX.lastIndex = 0;
+    let m;
+    while ((m = SKILL_EXTRACT_REGEX.exec(low)) !== null) {
+      const hitKey = m[1].toLowerCase();
+      const canon = SKILL_ALIAS_MAP[hitKey];
+      if (canon) {
+        matchedInsideChunk = true;
+        rawTerms.push(hitKey);
+        if (!seenCanon.has(canon)) {
+          seenCanon.add(canon);
+          canonicalSkills.push(canon);
+        }
+      }
+    }
+
+    if (!matchedInsideChunk && !seenCanon.has(chunk)) {
+      canonicalSkills.push(chunk);
+      seenCanon.add(chunk);
+    }
+  });
+
+  return { chunks, canonicalSkills, rawTerms };
+}
 
 function tokenizeSkillWords(text) {
   return String(text || '')
@@ -1155,6 +1675,13 @@ function matchSkillsAgainstBenchmarks(lowerInputs, benchmarkSkills) {
     if (canon) {
       studentCanonSet.add(canon);
       tokenizeSkillWords(canon).forEach((t) => tokenSet.add(t));
+    }
+    const equivalents = SKILL_BENCHMARK_EQUIVALENTS[low] || SKILL_BENCHMARK_EQUIVALENTS[canon];
+    if (equivalents) {
+      equivalents.forEach((eq) => {
+        studentCanonSet.add(eq);
+        tokenizeSkillWords(eq).forEach((t) => tokenSet.add(t));
+      });
     }
     studentEntryTokenSets.push(tokenSet);
   });
@@ -1195,50 +1722,88 @@ function matchSkillsAgainstBenchmarks(lowerInputs, benchmarkSkills) {
   return { matched, missing };
 }
 
-function buildOfflinePrediction(skillsText, preferredDomain = 'ai', options = {}) {
+function buildOfflinePrediction(skillsText, preferredDomain = '', options = {}) {
   const forcePreferredPrimary = Boolean(options.forcePreferredPrimary);
-  const fallbackKey = OFFLINE_DOMAIN_FALLBACKS[preferredDomain] ? preferredDomain : 'ai';
-  const inputSkills = String(skillsText || '')
-    .split(/[,;\n]+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  const lowerInputs = inputSkills.map((s) => s.toLowerCase());
+  const aliasedPreferred = preferredDomain === 'systems' ? 'iot' : preferredDomain;
+  const fallbackKey = OFFLINE_DOMAIN_FALLBACKS[aliasedPreferred] ? aliasedPreferred : 'ai';
+  const { chunks, canonicalSkills, rawTerms } = extractCanonicalAndRawSkills(skillsText);
+  const lowerInputs = Array.from(
+    new Set([
+      ...chunks.map((s) => s.toLowerCase()),
+      ...canonicalSkills.map((s) => s.toLowerCase()),
+      ...rawTerms,
+    ])
+  );
+
+  // Sum calibrated domain-skill affinity scores across extracted canonical skills
+  const affinityTotals = {};
+  Object.keys(OFFLINE_DOMAIN_FALLBACKS).forEach((k) => {
+    affinityTotals[k] = 0;
+  });
+  let totalAffinityWeight = 0;
+
+  canonicalSkills.forEach((canon) => {
+    const weights = DOMAIN_SKILL_AFFINITY[canon];
+    if (!weights) return;
+    Object.entries(weights).forEach(([domKey, w]) => {
+      if (affinityTotals[domKey] !== undefined) {
+        affinityTotals[domKey] += w;
+        totalAffinityWeight += w;
+      }
+    });
+  });
 
   const scoredDomains = Object.entries(OFFLINE_DOMAIN_FALLBACKS).map(([key, entry]) => {
     const { matched, missing } = matchSkillsAgainstBenchmarks(lowerInputs, entry.benchmark_skills);
-    let weightedScore = 0;
+    let benchmarkScore = 0;
     matched.forEach((sk) => {
       const idx = entry.benchmark_skills.indexOf(sk);
-      weightedScore += 1 + Math.max(0, 15 - idx) * 0.08;
+      benchmarkScore += 0.15 + Math.max(0, 15 - idx) * 0.015;
     });
-    if (key === fallbackKey) weightedScore += 0.25;
+    const affinityScore = affinityTotals[key] || 0;
+    const rawScore = affinityScore > 0 || benchmarkScore > 0
+      ? affinityScore + benchmarkScore
+      : 0;
+
     return {
       key,
       entry,
       matched,
       missing,
-      rawScore: weightedScore,
+      affinityScore,
+      rawScore,
       matchCount: matched.length,
     };
   });
 
-  const hasAnyMatches = scoredDomains.some((d) => d.matchCount > 0);
+  const hasAnySignal = scoredDomains.some((d) => d.rawScore > 0);
   const rankedDomains = [...scoredDomains].sort((a, b) => b.rawScore - a.rawScore);
 
   const primaryItem =
-    forcePreferredPrimary || !hasAnyMatches
+    forcePreferredPrimary || !hasAnySignal
       ? scoredDomains.find((d) => d.key === fallbackKey) || rankedDomains[0]
       : rankedDomains[0];
 
+  // If fewer than 3 domains received non-zero scores, use primaryItem's related domains as tie-breakers
+  const relatedOrder = (primaryItem.entry.top_predictions || []).map((p) => p.canonical_domain_id);
+  const displayRanked = [...scoredDomains].sort((a, b) => {
+    if (b.rawScore !== a.rawScore) return b.rawScore - a.rawScore;
+    const idxA = relatedOrder.indexOf(a.key);
+    const idxB = relatedOrder.indexOf(b.key);
+    const rankA = idxA === -1 ? 99 : idxA;
+    const rankB = idxB === -1 ? 99 : idxB;
+    return rankA - rankB;
+  });
+
   const topPredictions =
-    !forcePreferredPrimary && hasAnyMatches
+    !forcePreferredPrimary && hasAnySignal
       ? (() => {
-          const top3 = rankedDomains.slice(0, 3);
-          const total = top3.reduce((acc, item) => acc + Math.max(item.rawScore, 0.4), 0);
+          const top3 = displayRanked.slice(0, 3);
+          const total = top3.reduce((acc, item) => acc + Math.max(item.rawScore, 0.45), 0);
           return top3.map((item) => ({
             domain_label: item.entry.domain_label,
             canonical_domain_id: item.key,
-            confidence_pct: Number(((Math.max(item.rawScore, 0.4) / total) * 100).toFixed(1)),
+            confidence_pct: Number(((Math.max(item.rawScore, 0.45) / total) * 100).toFixed(1)),
           }));
         })()
       : primaryItem.entry.top_predictions;
@@ -1246,12 +1811,12 @@ function buildOfflinePrediction(skillsText, preferredDomain = 'ai', options = {}
   const base = primaryItem.entry;
   const { matched, missing } = primaryItem;
   let readiness = Math.round((matched.length / base.benchmark_skills.length) * 100);
-  if (inputSkills.length > 0 && readiness === 0) readiness = 10;
+  if (chunks.length > 0 && readiness === 0) readiness = 10;
 
   return {
     status: 'success',
     source: 'offline_fallback',
-    input_skills: inputSkills,
+    input_skills: chunks,
     primary_domain: base.domain_label,
     domain_label: base.domain_label,
     canonical_domain_id: primaryItem.key,
@@ -1270,13 +1835,15 @@ function buildOfflinePrediction(skillsText, preferredDomain = 'ai', options = {}
       })),
     },
     job_listings: base.job_listings,
+    _hasAffinitySignal: totalAffinityWeight > 0,
   };
 }
 
 /**
  * Run ML domain prediction and Indian tech job market analysis via /api/predict-domain.
  */
-export async function predictDomainAndMarket({ skills = '', preferredDomain = 'ai' } = {}) {
+export async function predictDomainAndMarket({ skills = '', preferredDomain = '' } = {}) {
+  const localPred = buildOfflinePrediction(skills, preferredDomain);
   try {
     const response = await fetch(getBackendUrl() + '/api/predict-domain', {
       method: 'POST',
@@ -1289,13 +1856,39 @@ export async function predictDomainAndMarket({ skills = '', preferredDomain = 'a
     if (response.ok) {
       const data = await response.json();
       if (data && data.status === 'success') {
+        const backendMatched = Number(data?.skill_gap?.matched_count || 0);
+        const localMatched = Number(localPred?.skill_gap?.matched_count || 0);
+        const backendTopId = data?.canonical_domain_id;
+        // Prefer calibrated domain affinity whenever backend returns a mismatched domain or missed skills
+        if (localPred._hasAffinitySignal && (localMatched > backendMatched || backendTopId !== localPred.canonical_domain_id)) {
+          return {
+            ...data,
+            primary_domain: localPred.primary_domain,
+            domain_label: localPred.domain_label,
+            canonical_domain_id: localPred.canonical_domain_id,
+            top_predictions: localPred.top_predictions,
+            skill_gap:
+              backendMatched > localMatched && backendTopId === localPred.canonical_domain_id
+                ? data.skill_gap
+                : localPred.skill_gap,
+            market_insights:
+              backendTopId === localPred.canonical_domain_id && data.market_insights
+                ? data.market_insights
+                : localPred.market_insights,
+            job_listings:
+              backendTopId === localPred.canonical_domain_id && data.job_listings?.length
+                ? data.job_listings
+                : localPred.job_listings,
+            source: 'hybrid_calibrated',
+          };
+        }
         return { ...data, source: 'ml_backend' };
       }
     }
   } catch (e) {
     console.warn('Backend predict-domain unavailable, using offline market snapshot:', e);
   }
-  return buildOfflinePrediction(skills, preferredDomain);
+  return localPred;
 }
 
 /**

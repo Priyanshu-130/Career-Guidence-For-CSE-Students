@@ -305,15 +305,15 @@ export default function Progress() {
     return (
       <div style={{
         minHeight: '100vh',
-        backgroundColor: '#F7F7F4',
+        backgroundColor: 'var(--surface-input)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: "'Manrope', sans-serif"
+        fontFamily: 'var(--font-body)'
       }}>
-        <Loader2 className="animate-spin" size={40} color="#E85D3F" />
-        <p style={{ marginTop: '1.25rem', color: '#50545B', fontFamily: "'DM Mono', monospace", fontSize: '0.875rem' }}>
+        <Loader2 className="animate-spin" size={40} color="var(--accent-indigo)" />
+        <p style={{ marginTop: '1.25rem', color: 'var(--ink-secondary)', fontFamily: 'var(--font-mono)', fontSize: '0.875rem' }}>
           SYNCHRONIZING TRAJECTORY DATA...
         </p>
       </div>
@@ -323,9 +323,9 @@ export default function Progress() {
   return (
     <div style={{
       minHeight: '100vh',
-      backgroundColor: '#F7F7F4',
-      color: '#17191C',
-      fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, sans-serif",
+      backgroundColor: 'var(--surface-input)',
+      color: 'var(--ink-primary)',
+      fontFamily: 'var(--font-body)',
       padding: '2.5rem 1.5rem 6rem'
     }}>
       <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
@@ -345,12 +345,12 @@ export default function Progress() {
               alignItems: 'center',
               gap: '0.5rem',
               padding: '0.35rem 0.85rem',
-              backgroundColor: '#FFF0EB',
-              border: '1px solid #E85D3F',
-              color: '#E85D3F',
+              backgroundColor: 'rgba(245, 158, 11, 0.10)',
+              border: '1px solid var(--accent-indigo)',
+              color: 'var(--accent-indigo)',
               fontWeight: 700,
               fontSize: '0.75rem',
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: 'var(--font-mono)',
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               borderRadius: '9999px',
@@ -361,20 +361,20 @@ export default function Progress() {
             </div>
 
             <h1 style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.75rem, 5.5vw, 4.5rem)',
               fontWeight: 800,
               lineHeight: 0.95,
               letterSpacing: '-0.02em',
               textTransform: 'uppercase',
-              color: '#17191C',
+              color: 'var(--ink-primary)',
               margin: '0 0 1rem 0'
             }}>
-              TRACK YOUR <span style={{ fontFamily: "'Instrument Serif', serif", fontStyle: 'italic', color: '#E85D3F', textTransform: 'none' }}>Academic Trajectory</span>.
+              TRACK YOUR <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-indigo)', textTransform: 'none' }}>Academic Trajectory</span>.
             </h1>
 
             <p style={{
-              color: '#50545B',
+              color: 'var(--ink-secondary)',
               fontSize: 'clamp(1rem, 2vw, 1.15rem)',
               maxWidth: '680px',
               lineHeight: 1.6,
@@ -386,8 +386,8 @@ export default function Progress() {
 
           {/* Domain Dropdown Selector */}
           <div style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #D8DAD7',
+            backgroundColor: 'var(--surface-card)',
+            border: '1px solid var(--hairline)',
             borderRadius: '1.25rem',
             padding: '1.25rem 1.5rem',
             display: 'flex',
@@ -397,10 +397,10 @@ export default function Progress() {
             minWidth: '280px'
           }}>
             <label style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: 'var(--font-mono)',
               fontSize: '0.6875rem',
               fontWeight: 800,
-              color: '#646A73',
+              color: 'var(--ink-secondary)',
               textTransform: 'uppercase',
               letterSpacing: '0.08em'
             }}>
@@ -410,20 +410,20 @@ export default function Progress() {
               value={selectedDomainId}
               onChange={(e) => handleDomainChange(e.target.value)}
               style={{
-                backgroundColor: '#F7F7F4',
-                border: '1px solid #D8DAD7',
+                backgroundColor: 'var(--surface-input)',
+                border: '1px solid var(--hairline)',
                 borderRadius: '0.75rem',
                 padding: '0.65rem 1rem',
-                color: '#17191C',
+                color: 'var(--ink-primary)',
                 fontWeight: 700,
                 fontSize: '0.9375rem',
                 cursor: 'pointer',
                 outline: 'none',
-                fontFamily: "'Manrope', sans-serif"
+                fontFamily: 'var(--font-body)'
               }}
             >
               {domainsData.map((d) => (
-                <option key={d.id} value={d.id} style={{ backgroundColor: '#FFFFFF', color: '#17191C' }}>
+                <option key={d.id} value={d.id} style={{ backgroundColor: '#FFFFFF', color: '#0F172A' }}>
                   {d.title} {d.id === primaryDomainId ? '★ (Primary Career Trajectory)' : secondaryDomainIds.includes(d.id) ? '◆ (Secondary Interest)' : d.id === recommendedDomainId ? '(Recommended)' : ''}
                 </option>
               ))}
@@ -434,9 +434,9 @@ export default function Progress() {
         {/* PRIMARY & SECONDARY DESIGNATION BANNER */}
         {primaryDomainId && (
           <div style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #D8DAD7',
-            borderLeft: '4px solid #E85D3F',
+            backgroundColor: 'var(--surface-card)',
+            border: '1px solid var(--hairline)',
+            borderLeft: '4px solid var(--accent-indigo)',
             borderRadius: '1rem',
             padding: '1rem 1.5rem',
             marginBottom: '2.5rem',
@@ -447,26 +447,26 @@ export default function Progress() {
             gap: '1rem'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <Sparkles size={18} color="#E85D3F" />
+              <Sparkles size={18} color="var(--accent-indigo)" />
               <div>
-                <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.75rem', fontWeight: 800, color: '#E85D3F', textTransform: 'uppercase' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: 800, color: 'var(--accent-indigo)', textTransform: 'uppercase' }}>
                   DESIGNATED PRIMARY CAREER TRAJECTORY:
                 </span>{' '}
-                <strong style={{ color: '#17191C', fontSize: '0.9375rem' }}>
+                <strong style={{ color: 'var(--ink-primary)', fontSize: '0.9375rem' }}>
                   {domainsData.find(d => d.id === primaryDomainId)?.title || primaryDomainId.toUpperCase()}
                 </strong>
               </div>
               {secondaryDomainIds && secondaryDomainIds.length > 0 && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginLeft: '0.5rem' }}>
-                  <span style={{ fontSize: '0.75rem', color: '#646A73' }}>Secondary Domains:</span>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>Secondary Domains:</span>
                   {secondaryDomainIds.map(sId => (
                     <span key={sId} style={{
-                      backgroundColor: '#F3F4F6',
+                      backgroundColor: 'var(--surface-input)',
                       padding: '0.2rem 0.5rem',
                       borderRadius: '0.375rem',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      color: '#374151'
+                      color: 'var(--ink-secondary)'
                     }}>
                       {domainsData.find(d => d.id === sId)?.title || sId}
                     </span>
@@ -480,11 +480,11 @@ export default function Progress() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem',
-                color: '#E85D3F',
+                color: 'var(--accent-indigo)',
                 textDecoration: 'none',
                 fontWeight: 700,
                 fontSize: '0.8125rem',
-                fontFamily: "'DM Mono', monospace"
+                fontFamily: 'var(--font-mono)'
               }}
             >
               COMPARE & SWITCH DOMAINS <ChevronRight size={14} />
@@ -495,16 +495,16 @@ export default function Progress() {
         {error && (
           <div style={{
             padding: '1.25rem 1.5rem',
-            backgroundColor: '#FFF0EB',
-            border: '1px solid #E85D3F',
+            backgroundColor: 'rgba(245, 158, 11, 0.10)',
+            border: '1px solid var(--accent-indigo)',
             borderRadius: '1rem',
             marginBottom: '2.5rem',
             display: 'flex',
             alignItems: 'center',
             gap: '1rem'
           }}>
-            <AlertCircle size={20} color="#E85D3F" />
-            <span style={{ fontSize: '0.875rem', color: '#17191C', fontWeight: 600 }}>{error}</span>
+            <AlertCircle size={20} color="var(--accent-indigo)" />
+            <span style={{ fontSize: '0.875rem', color: 'var(--ink-primary)', fontWeight: 600 }}>{error}</span>
           </div>
         )}
 
@@ -517,8 +517,8 @@ export default function Progress() {
         }}>
           
           <div style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #D8DAD7',
+            backgroundColor: 'var(--surface-card)',
+            border: '1px solid var(--hairline)',
             borderRadius: '1.25rem',
             padding: '1.75rem',
             display: 'flex',
@@ -530,28 +530,28 @@ export default function Progress() {
               width: '48px',
               height: '48px',
               borderRadius: '1rem',
-              backgroundColor: '#FFF0EB',
-              color: '#E85D3F',
+              backgroundColor: 'rgba(245, 158, 11, 0.10)',
+              color: 'var(--accent-indigo)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              border: '1px solid #E85D3F'
+              border: '1px solid var(--accent-indigo)'
             }}>
               <Activity size={22} />
             </div>
             <div>
-              <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 700, color: '#646A73', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 700, color: 'var(--ink-secondary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 COMPLETION RATE
               </div>
-              <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '2rem', fontWeight: 800, color: '#17191C' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 800, color: 'var(--ink-primary)' }}>
                 {stats.completionRate}%
               </div>
             </div>
           </div>
 
           <div style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #D8DAD7',
+            backgroundColor: 'var(--surface-card)',
+            border: '1px solid var(--hairline)',
             borderRadius: '1.25rem',
             padding: '1.75rem',
             display: 'flex',
@@ -563,28 +563,28 @@ export default function Progress() {
               width: '48px',
               height: '48px',
               borderRadius: '1rem',
-              backgroundColor: '#F0FDF4',
-              color: '#2EC4B6',
+              backgroundColor: 'rgba(16, 185, 129, 0.10)',
+              color: '#059669',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              border: '1px solid #2EC4B6'
+              border: '1px solid #059669'
             }}>
               <CheckCircle2 size={22} />
             </div>
             <div>
-              <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 700, color: '#646A73', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 700, color: 'var(--ink-secondary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 COMPLETED
               </div>
-              <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '2rem', fontWeight: 800, color: '#17191C' }}>
-                {stats.completed} <span style={{ fontSize: '1.25rem', color: '#646A73', fontWeight: 600 }}>/ 8</span>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 800, color: 'var(--ink-primary)' }}>
+                {stats.completed} <span style={{ fontSize: '1.25rem', color: 'var(--ink-secondary)', fontWeight: 600 }}>/ 8</span>
               </div>
             </div>
           </div>
 
           <div style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #D8DAD7',
+            backgroundColor: 'var(--surface-card)',
+            border: '1px solid var(--hairline)',
             borderRadius: '1.25rem',
             padding: '1.75rem',
             display: 'flex',
@@ -596,28 +596,28 @@ export default function Progress() {
               width: '48px',
               height: '48px',
               borderRadius: '1rem',
-              backgroundColor: '#F0F9FF',
-              color: '#0284C7',
+              backgroundColor: 'rgba(91, 108, 249, 0.10)',
+              color: 'var(--accent-indigo)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              border: '1px solid #0284C7'
+              border: '1px solid var(--accent-indigo)'
             }}>
               <Clock size={22} />
             </div>
             <div>
-              <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 700, color: '#646A73', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 700, color: 'var(--ink-secondary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 IN PROGRESS
               </div>
-              <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '2rem', fontWeight: 800, color: '#17191C' }}>
-                {stats.inProgress} <span style={{ fontSize: '1.25rem', color: '#646A73', fontWeight: 600 }}>/ 8</span>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 800, color: 'var(--ink-primary)' }}>
+                {stats.inProgress} <span style={{ fontSize: '1.25rem', color: 'var(--ink-secondary)', fontWeight: 600 }}>/ 8</span>
               </div>
             </div>
           </div>
 
           <div style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #D8DAD7',
+            backgroundColor: 'var(--surface-card)',
+            border: '1px solid var(--hairline)',
             borderRadius: '1.25rem',
             padding: '1.75rem',
             display: 'flex',
@@ -629,21 +629,21 @@ export default function Progress() {
               width: '48px',
               height: '48px',
               borderRadius: '1rem',
-              backgroundColor: '#F7F7F4',
-              color: '#646A73',
+              backgroundColor: 'var(--surface-input)',
+              color: 'var(--ink-secondary)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              border: '1px solid #D8DAD7'
+              border: '1px solid var(--hairline)'
             }}>
               <ListTodo size={22} />
             </div>
             <div>
-              <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 700, color: '#646A73', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 700, color: 'var(--ink-secondary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 NOT STARTED
               </div>
-              <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '2rem', fontWeight: 800, color: '#17191C' }}>
-                {stats.notStarted} <span style={{ fontSize: '1.25rem', color: '#646A73', fontWeight: 600 }}>/ 8</span>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 800, color: 'var(--ink-primary)' }}>
+                {stats.notStarted} <span style={{ fontSize: '1.25rem', color: 'var(--ink-secondary)', fontWeight: 600 }}>/ 8</span>
               </div>
             </div>
           </div>
@@ -652,8 +652,8 @@ export default function Progress() {
 
         {/* 4. PROGRESS BAR CONTAINER */}
         <div style={{
-          backgroundColor: '#FFFFFF',
-          border: '1px solid #D8DAD7',
+          backgroundColor: 'var(--surface-card)',
+          border: '1px solid var(--hairline)',
           borderRadius: '1.25rem',
           padding: '1.5rem 1.75rem',
           marginBottom: '3.5rem',
@@ -664,24 +664,24 @@ export default function Progress() {
             justifyContent: 'space-between',
             alignItems: 'center',
             marginBottom: '0.75rem',
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: 'var(--font-mono)',
             fontSize: '0.75rem',
             fontWeight: 700
           }}>
-            <span style={{ color: '#17191C' }}>AGGREGATE CURRICULUM SATISFACTION</span>
-            <span style={{ color: '#E85D3F' }}>{stats.completionRate}% COMPLETE</span>
+            <span style={{ color: 'var(--ink-primary)' }}>AGGREGATE CURRICULUM SATISFACTION</span>
+            <span style={{ color: 'var(--accent-indigo)' }}>{stats.completionRate}% COMPLETE</span>
           </div>
           <div style={{
             width: '100%',
             height: '8px',
-            backgroundColor: '#E8EAE6',
+            backgroundColor: 'var(--hairline)',
             borderRadius: '9999px',
             overflow: 'hidden'
           }}>
             <div style={{ 
               width: `${stats.completionRate}%`, 
               height: '100%', 
-              backgroundColor: '#E85D3F',
+              backgroundColor: 'var(--accent-indigo)',
               borderRadius: '9999px',
               transition: 'width 0.4s ease'
             }} />
@@ -706,9 +706,9 @@ export default function Progress() {
               <div 
                 key={sem.semester} 
                 style={{ 
-                  backgroundColor: '#FFFFFF',
+                  backgroundColor: 'var(--surface-card)',
                   borderRadius: '1.25rem',
-                  border: isAllCompleted ? '2px solid #2EC4B6' : '1px solid #D8DAD7',
+                  border: isAllCompleted ? '2px solid #059669' : '1px solid var(--hairline)',
                   padding: '2.25rem',
                   display: 'flex', 
                   flexDirection: 'column', 
@@ -722,10 +722,10 @@ export default function Progress() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
                   <div>
                     <div style={{
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: 'var(--font-mono)',
                       fontSize: '0.75rem',
                       fontWeight: 700,
-                      color: '#E85D3F',
+                      color: 'var(--accent-indigo)',
                       textTransform: 'uppercase',
                       letterSpacing: '0.1em',
                       marginBottom: '0.25rem'
@@ -733,11 +733,11 @@ export default function Progress() {
                       {sem.subtitle || `SEMESTER 0${sem.semester}`}
                     </div>
                     <h3 style={{
-                      fontFamily: "'Barlow Condensed', sans-serif",
+                      fontFamily: 'var(--font-display)',
                       fontSize: '1.65rem',
                       fontWeight: 800,
                       textTransform: 'uppercase',
-                      color: '#17191C',
+                      color: 'var(--ink-primary)',
                       margin: 0
                     }}>
                       {sem.title}
@@ -747,7 +747,7 @@ export default function Progress() {
                   {/* Sync status toast pill */}
                   {saveStatus[sem.semester] && saveStatus[sem.semester] !== 'idle' && (
                     <div style={{
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: 'var(--font-mono)',
                       fontSize: '0.6875rem',
                       fontWeight: 700,
                       textTransform: 'uppercase',
@@ -755,8 +755,8 @@ export default function Progress() {
                       padding: '0.25rem 0.65rem',
                       borderRadius: '9999px',
                       color: '#FFFFFF',
-                      backgroundColor: saveStatus[sem.semester] === 'saving' ? '#0284C7' :
-                                       saveStatus[sem.semester] === 'success' ? '#2EC4B6' : '#E85D3F'
+                      backgroundColor: saveStatus[sem.semester] === 'saving' ? 'var(--accent-indigo)' :
+                                       saveStatus[sem.semester] === 'success' ? 'var(--accent-mint)' : 'var(--accent-indigo)'
                     }}>
                       {saveStatus[sem.semester] === 'saving' ? 'Saving...' :
                        saveStatus[sem.semester] === 'success' ? 'Synced ✓' : 'Sync Error'}
@@ -779,7 +779,7 @@ export default function Progress() {
                         height: '20px',
                         borderRadius: '4px',
                         cursor: 'pointer',
-                        accentColor: '#2EC4B6',
+                        accentColor: '#059669',
                         flexShrink: 0
                       }}
                     />
@@ -787,12 +787,12 @@ export default function Progress() {
                       width: '28px',
                       height: '28px',
                       borderRadius: '8px',
-                      backgroundColor: '#F7F7F4',
+                      backgroundColor: 'var(--surface-input)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#646A73',
-                      border: '1px solid #D8DAD7',
+                      color: 'var(--ink-secondary)',
+                      border: '1px solid var(--hairline)',
                       flexShrink: 0
                     }}>
                       <Terminal size={14} />
@@ -801,14 +801,14 @@ export default function Progress() {
                       fontSize: '1.1rem', 
                       margin: 0, 
                       fontWeight: 700, 
-                      color: isAllCompleted ? '#646A73' : '#17191C',
+                      color: isAllCompleted ? 'var(--ink-secondary)' : 'var(--ink-primary)',
                       textDecoration: isAllCompleted ? 'line-through' : 'none'
                     }}>
                       {sem.course.title}
                     </h4>
                   </div>
 
-                  <p style={{ fontSize: '0.875rem', color: '#50545B', lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
+                  <p style={{ fontSize: '0.875rem', color: 'var(--ink-secondary)', lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
                     {sem.course.desc}
                   </p>
 
@@ -817,20 +817,20 @@ export default function Progress() {
                     display: 'flex', 
                     flexDirection: 'column', 
                     gap: '0.75rem', 
-                    backgroundColor: '#F7F7F4', 
-                    border: '1px solid #D8DAD7', 
+                    backgroundColor: 'var(--surface-input)', 
+                    border: '1px solid var(--hairline)', 
                     borderRadius: '1rem', 
                     padding: '1.25rem',
                     marginBottom: '0.5rem'
                   }}>
                     <div style={{
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: 'var(--font-mono)',
                       fontSize: '0.6875rem',
                       fontWeight: 700,
-                      color: '#646A73',
+                      color: 'var(--ink-secondary)',
                       textTransform: 'uppercase',
                       letterSpacing: '0.08em',
-                      borderBottom: '1px solid #D8DAD7',
+                      borderBottom: '1px solid var(--hairline)',
                       paddingBottom: '0.5rem',
                       marginBottom: '0.25rem'
                     }}>
@@ -840,7 +840,7 @@ export default function Progress() {
                       {subtopics.map((topic, tIdx) => {
                         const isTopicChecked = completedList.includes(topic);
                         return (
-                          <label key={tIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer', fontSize: '0.875rem', color: '#17191C', userSelect: 'none' }}>
+                          <label key={tIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer', fontSize: '0.875rem', color: 'var(--ink-primary)', userSelect: 'none' }}>
                             <input 
                               type="checkbox"
                               checked={isTopicChecked}
@@ -858,7 +858,7 @@ export default function Progress() {
                                 width: '16px',
                                 height: '16px',
                                 borderRadius: '4px',
-                                accentColor: '#2EC4B6',
+                                accentColor: '#059669',
                                 marginTop: '3px',
                                 cursor: 'pointer',
                                 flexShrink: 0
@@ -866,7 +866,7 @@ export default function Progress() {
                             />
                             <span style={{ 
                               textDecoration: isTopicChecked ? 'line-through' : 'none', 
-                              color: isTopicChecked ? '#8E95A0' : '#17191C',
+                              color: isTopicChecked ? 'var(--ink-secondary)' : 'var(--ink-primary)',
                               lineHeight: 1.4
                             }}>
                               {topic}
@@ -881,10 +881,10 @@ export default function Progress() {
                 {/* Progress Status Controller */}
                 <div>
                   <div style={{
-                    fontFamily: "'DM Mono', monospace",
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '0.6875rem',
                     fontWeight: 700,
-                    color: '#646A73',
+                    color: 'var(--ink-secondary)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.08em',
                     marginBottom: '0.65rem'
@@ -895,8 +895,8 @@ export default function Progress() {
                     display: 'grid',
                     gridTemplateColumns: 'repeat(3, 1fr)',
                     gap: '0.5rem',
-                    backgroundColor: '#F7F7F4',
-                    border: '1px solid #D8DAD7',
+                    backgroundColor: 'var(--surface-input)',
+                    border: '1px solid var(--hairline)',
                     borderRadius: '0.75rem',
                     padding: '0.3rem'
                   }}>
@@ -912,9 +912,9 @@ export default function Progress() {
                         fontWeight: 700,
                         fontSize: '0.75rem',
                         cursor: 'pointer',
-                        fontFamily: "'DM Mono', monospace",
-                        background: completedList.length === 0 ? '#17191C' : 'transparent',
-                        color: completedList.length === 0 ? '#FFFFFF' : '#646A73',
+                        fontFamily: 'var(--font-mono)',
+                        background: completedList.length === 0 ? 'var(--accent-indigo)' : 'transparent',
+                        color: completedList.length === 0 ? '#FFFFFF' : 'var(--ink-secondary)',
                         transition: 'all 0.15s ease'
                       }}
                     >
@@ -937,9 +937,9 @@ export default function Progress() {
                         fontWeight: 700,
                         fontSize: '0.75rem',
                         cursor: 'pointer',
-                        fontFamily: "'DM Mono', monospace",
-                        background: (completedList.length > 0 && completedList.length < subtopics.length) ? '#0284C7' : 'transparent',
-                        color: (completedList.length > 0 && completedList.length < subtopics.length) ? '#FFFFFF' : '#646A73',
+                        fontFamily: 'var(--font-mono)',
+                        background: (completedList.length > 0 && completedList.length < subtopics.length) ? 'var(--accent-indigo)' : 'transparent',
+                        color: (completedList.length > 0 && completedList.length < subtopics.length) ? '#FFFFFF' : 'var(--ink-secondary)',
                         transition: 'all 0.15s ease'
                       }}
                     >
@@ -957,9 +957,9 @@ export default function Progress() {
                         fontWeight: 700,
                         fontSize: '0.75rem',
                         cursor: 'pointer',
-                        fontFamily: "'DM Mono', monospace",
-                        background: isAllCompleted ? '#2EC4B6' : 'transparent',
-                        color: isAllCompleted ? '#FFFFFF' : '#646A73',
+                        fontFamily: 'var(--font-mono)',
+                        background: isAllCompleted ? 'var(--accent-mint)' : 'transparent',
+                        color: isAllCompleted ? '#FFFFFF' : 'var(--ink-secondary)',
                         transition: 'all 0.15s ease'
                       }}
                     >
@@ -970,9 +970,9 @@ export default function Progress() {
                 </div>
 
                 {/* Notes and Portfolio Links Section */}
-                <div style={{ borderTop: '1px solid #D8DAD7', paddingTop: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 700, color: '#646A73', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 700, color: 'var(--ink-secondary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                       PROJECT NOTES & REPOSITORIES
                     </div>
                     {!isEditing && (
@@ -982,14 +982,14 @@ export default function Progress() {
                         style={{
                           background: 'transparent',
                           border: 'none',
-                          color: '#E85D3F',
+                          color: 'var(--accent-indigo)',
                           fontSize: '0.75rem',
                           fontWeight: 700,
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.25rem',
-                          fontFamily: "'DM Mono', monospace"
+                          fontFamily: 'var(--font-mono)'
                         }}
                       >
                         <Edit3 size={12} /> {prog.notes ? 'Edit Notes' : '+ Add Notes'}
@@ -1007,12 +1007,12 @@ export default function Progress() {
                           width: '100%',
                           minHeight: '80px',
                           borderRadius: '0.75rem',
-                          border: '1px solid #D8DAD7',
+                          border: '1px solid var(--hairline)',
                           padding: '0.75rem',
                           fontSize: '0.875rem',
-                          backgroundColor: '#F7F7F4',
-                          color: '#17191C',
-                          fontFamily: "'Manrope', sans-serif",
+                          backgroundColor: 'var(--surface-input)',
+                          color: 'var(--ink-primary)',
+                          fontFamily: 'var(--font-body)',
                           outline: 'none',
                           resize: 'vertical'
                         }}
@@ -1023,14 +1023,14 @@ export default function Progress() {
                           onClick={() => setEditingKey(null)}
                           style={{
                             background: 'transparent',
-                            border: '1px solid #D8DAD7',
+                            border: '1px solid var(--hairline)',
                             borderRadius: '9999px',
                             padding: '0.4rem 1rem',
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             cursor: 'pointer',
-                            color: '#50545B',
-                            fontFamily: "'DM Mono', monospace"
+                            color: 'var(--ink-secondary)',
+                            fontFamily: 'var(--font-mono)'
                           }}
                         >
                           Cancel
@@ -1039,7 +1039,7 @@ export default function Progress() {
                           type="button"
                           onClick={() => handleSaveNotes(sem.semester, sem.course.title)}
                           style={{
-                            backgroundColor: '#17191C',
+                            backgroundColor: 'var(--accent-indigo)',
                             border: 'none',
                             color: '#FFFFFF',
                             borderRadius: '9999px',
@@ -1050,7 +1050,7 @@ export default function Progress() {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '0.35rem',
-                            fontFamily: "'DM Mono', monospace"
+                            fontFamily: 'var(--font-mono)'
                           }}
                         >
                           <Save size={12} /> Save Notes
@@ -1061,13 +1061,13 @@ export default function Progress() {
                     <div>
                       {prog.notes ? (
                         <div style={{
-                          backgroundColor: '#F7F7F4',
-                          border: '1px solid #D8DAD7',
+                          backgroundColor: 'var(--surface-input)',
+                          border: '1px solid var(--hairline)',
                           borderRadius: '0.75rem',
                           padding: '0.75rem 1rem',
                           fontSize: '0.875rem',
                           lineHeight: 1.5,
-                          color: '#17191C',
+                          color: 'var(--ink-primary)',
                           wordBreak: 'break-word',
                           whiteSpace: 'pre-wrap'
                         }}>
@@ -1075,7 +1075,7 @@ export default function Progress() {
                             if (word.startsWith('http://') || word.startsWith('https://') || word.startsWith('github.com')) {
                               const url = word.startsWith('github.com') ? `https://${word}` : word;
                               return (
-                                <a key={i} href={url} target="_blank" rel="noopener noreferrer" style={{ color: '#E85D3F', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.15rem', textDecoration: 'none' }}>
+                                <a key={i} href={url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-indigo)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.15rem', textDecoration: 'none' }}>
                                   Link <ExternalLink size={10} />
                                 </a>
                               );
@@ -1084,7 +1084,7 @@ export default function Progress() {
                           })}
                         </div>
                       ) : (
-                        <div style={{ fontSize: '0.8125rem', color: '#8E95A0', fontStyle: 'italic' }}>
+                        <div style={{ fontSize: '0.8125rem', color: 'var(--ink-secondary)', fontStyle: 'italic' }}>
                           No notes or project repositories logged yet.
                         </div>
                       )}
@@ -1099,22 +1099,23 @@ export default function Progress() {
 
         {/* 6. BOTTOM EXPLORE CURRICULUM BANNER */}
         <div style={{
-          backgroundColor: '#17191C',
+          backgroundColor: 'var(--surface-card)',
+          border: '1px solid var(--hairline)',
           borderRadius: '1.5rem',
           padding: '3.5rem 2.5rem',
           textAlign: 'center',
-          color: '#FFFFFF',
-          boxShadow: '0 8px 32px rgba(23, 25, 28, 0.15)'
+          color: 'var(--ink-primary)',
+          boxShadow: 'var(--shadow-soft)'
         }}>
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.35rem 0.85rem',
-            backgroundColor: '#20252B',
-            border: '1px solid rgba(255,255,255,0.15)',
-            color: '#2EC4B6',
-            fontFamily: "'DM Mono', monospace",
+            backgroundColor: 'rgba(91, 108, 249, 0.10)',
+            border: '1px solid rgba(91, 108, 249, 0.28)',
+            color: 'var(--accent-indigo)',
+            fontFamily: 'var(--font-mono)',
             fontSize: '0.75rem',
             fontWeight: 700,
             letterSpacing: '0.1em',
@@ -1127,7 +1128,7 @@ export default function Progress() {
           </div>
 
           <h3 style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: 'var(--font-display)',
             fontSize: 'clamp(2rem, 4vw, 3rem)',
             fontWeight: 800,
             textTransform: 'uppercase',
@@ -1137,7 +1138,7 @@ export default function Progress() {
           </h3>
 
           <p style={{
-            color: '#D8DAD7',
+            color: 'var(--ink-secondary)',
             maxWidth: '560px',
             margin: '0 auto 2.5rem auto',
             fontSize: '1.05rem',
@@ -1152,9 +1153,9 @@ export default function Progress() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.75rem',
-              backgroundColor: '#E85D3F',
+              backgroundColor: 'var(--accent-indigo)',
               color: '#FFFFFF',
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: 'var(--font-display)',
               fontSize: '1.15rem',
               fontWeight: 800,
               letterSpacing: '0.04em',
@@ -1162,7 +1163,7 @@ export default function Progress() {
               padding: '1rem 2.5rem',
               borderRadius: '9999px',
               textDecoration: 'none',
-              boxShadow: '0 4px 16px rgba(232, 93, 63, 0.3)'
+              boxShadow: 'var(--shadow-cta)'
             }}
           >
             <span>Open Domain Curriculum</span>

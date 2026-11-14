@@ -14,7 +14,9 @@ import {
   setStorageMode,
   setBackendBaseUrl,
   setMockSupabaseClient,
-  clearLocalStorage
+  clearLocalStorage,
+  predictDomainAndMarket,
+  getDomainMarketInsights
 } from './apiService.js';
 
 // =========================================================================
@@ -371,4 +373,85 @@ test('Feedback collection stores 1-5 rating without data loss', async () => {
       feels_right_rating: 0 // out of bounds
     }, { mode: 'localstorage' });
   }, /Rating must be between 1 and 5/);
+});
+
+test('Quick Domain Predictor accurately maps CSE subjects and domain skills across all 9 domains', async () => {
+  // 1. Computer Networks & CN must predict Networking (#1), Cloud (#2), Security (#3) — never AI/ML/DL
+  for (const input of ['Computer Networks', 'CN']) {
+    const res = await predictDomainAndMarket({ skills: input });
+    assert.equal(res.canonical_domain_id, 'networking', `${input} must predict networking`);
+    assert.equal(res.primary_domain, 'Networking & Communication Systems');
+    assert.equal(res.top_predictions[1].canonical_domain_id, 'cloud');
+    assert.equal(res.top_predictions[2].canonical_domain_id, 'security');
+    assert.ok(
+      !res.top_predictions.some((p) => p.canonical_domain_id === 'ai'),
+      `${input} must not include AI/ML/DL in top 3`
+    );
+    assert.ok(res.skill_gap.matched_count >= 1, `${input} must match benchmark networking skills`);
+  }
+
+  // 2. Linux must rank Cloud & DevOps (#1) ahead of Cyber Security
+  const linuxRes = await predictDomainAndMarket({ skills: 'Linux' });
+  assert.equal(linuxRes.canonical_domain_id, 'cloud', 'Linux must predict Cloud & DevOps as top domain');
+  assert.equal(linuxRes.top_predictions[0].domain_label, 'Cloud & DevOps');
+  assert.ok(linuxRes.skill_gap.matched_count >= 1, 'Linux must match benchmark Cloud skills');
+
+  // 3. Domain specialization accuracy across remaining canonical CSE domains
+  const cases = [
+    { skills: 'AWS, Docker, Kubernetes, Linux', expectedId: 'cloud' },
+    { skills: 'Verilog, VLSI, FPGA', expectedId: 'vlsi' },
+    { skills: 'Arduino, Embedded C, ESP32', expectedId: 'iot' },
+    { skills: 'ROS, C++, SLAM', expectedId: 'robotics' },
+    { skills: 'Python, Machine Learning, Deep Learning', expectedId: 'ai' },
+    { skills: 'SQL, Pandas, Power BI, Data Analysis', expectedId: 'data' },
+    { skills: 'JavaScript, React, Node.js, HTML/CSS', expectedId: 'web' },
+    { skills: 'Cybersecurity, OWASP, Penetration Testing, SIEM', expectedId: 'security' },
+  ];
+
+  for (const tc of cases) {
+    const res = await predictDomainAndMarket({ skills: tc.skills });
+    assert.equal(res.canonical_domain_id, tc.expectedId, `Skills "${tc.skills}" should predict ${tc.expectedId}`);
+    assert.ok(res.skill_gap.matched_count >= 2, `Skills "${tc.skills}" should match multiple benchmark skills`);
+  }
+
+  // 4. getDomainMarketInsights supports specialized domains without defaulting to AI/ML
+  const netMarket = await getDomainMarketInsights('networking', 'Computer Networks');
+  assert.equal(netMarket.canonical_domain_id, 'networking');
+  assert.ok(netMarket.skill_gap.matched_skills.includes('Computer Networks'));
+});
+
+test('Quick Domain Predictor calibrates noisy ML backend output when skill affinity disagrees', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({
+    ok: true,
+    json: async () => ({
+      status: 'success',
+      primary_domain: 'AI/ML/DL',
+      canonical_domain_id: 'ai',
+      top_predictions: [
+        { domain_label: 'AI/ML/DL', canonical_domain_id: 'ai', confidence_pct: 90.2 },
+        { domain_label: 'Data Science', canonical_domain_id: 'data', confidence_pct: 5.0 },
+        { domain_label: 'Software Engineering', canonical_domain_id: 'web', confidence_pct: 4.8 },
+      ],
+      skill_gap: {
+        readiness_score_pct: 10,
+        matched_count: 0,
+        total_benchmark_skills: 15,
+        matched_skills: [],
+        missing_skills_top3: ['Python', 'Machine Learning', 'Artificial Intelligence'],
+        top_15_domain_skills: [],
+      },
+      market_insights: {},
+      job_listings: [],
+    }),
+  });
+
+  try {
+    const res = await predictDomainAndMarket({ skills: 'Computer Networks' });
+    assert.equal(res.canonical_domain_id, 'networking');
+    assert.equal(res.primary_domain, 'Networking & Communication Systems');
+    assert.ok(res.skill_gap.matched_count >= 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

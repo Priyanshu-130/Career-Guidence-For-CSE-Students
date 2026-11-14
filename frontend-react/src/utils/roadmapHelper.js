@@ -281,28 +281,28 @@ export function getSemesterCurriculum(domain) {
       semester: 1,
       title: "Semester 1",
       subtitle: "Foundational Skills",
-      color: "#6366f1",
+      color: "#7fd4ff",
       course: domain.curriculum?.year1?.[0] || { title: "Foundations Course 1", desc: "Foundational programming and concepts." }
     },
     {
       semester: 2,
       title: "Semester 2",
       subtitle: "Core Paradigms",
-      color: "#4f46e5",
+      color: "#93c5fd",
       course: domain.curriculum?.year1?.[1] || { title: "Foundations Course 2", desc: "Core concepts and programming." }
     },
     {
       semester: 3,
       title: "Semester 3",
       subtitle: "Intermediate Systems",
-      color: "#8b5cf6",
+      color: "#c4b5fd",
       course: domain.curriculum?.year2?.[0] || { title: "Intermediate Course 1", desc: "Algorithms and intermediate engineering." }
     },
     {
       semester: 4,
       title: "Semester 4",
       subtitle: "Consolidation & Practice",
-      color: "#a855f7",
+      color: "#d8b4fe",
       course: miniProjects[domain.id] || defaultMiniProject
     },
     {

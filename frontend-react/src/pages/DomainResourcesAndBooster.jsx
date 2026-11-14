@@ -461,7 +461,7 @@ function ResourcesByLevelPanel({
                               String(res.cost).toLowerCase() === 'free'
                                 ? 'var(--color-success-lt)'
                                 : 'var(--color-amber-lt)',
-                            color: String(res.cost).toLowerCase() === 'free' ? '#0F5132' : '#92400E',
+                            color: String(res.cost).toLowerCase() === 'free' ? '#047857' : '#B45309',
                             fontWeight: 700,
                             textTransform: 'uppercase',
                           }}

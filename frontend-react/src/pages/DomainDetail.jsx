@@ -25,20 +25,20 @@ function getTrendBadgeStyle(trend) {
   if (norm === 'rising') {
     return {
       backgroundColor: 'var(--color-success-lt)',
-      color: '#0F5132',
+      color: '#047857',
       border: '1px solid var(--color-success)',
     };
   }
   if (norm === 'stable') {
     return {
       backgroundColor: 'var(--color-cyan-lt)',
-      color: '#075985',
+      color: '#5B6CF9',
       border: '1px solid var(--color-cyan)',
     };
   }
   return {
     backgroundColor: 'var(--color-amber-lt)',
-    color: '#92400E',
+    color: '#B45309',
     border: '1px solid var(--color-amber)',
   };
 }
@@ -497,14 +497,14 @@ export default function DomainDetail() {
 
                   {/* Live Dataset KPI Strip */}
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px' }}>
-                    <div style={{ padding: '10px 12px', backgroundColor: '#FFFFFF', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
+                    <div style={{ padding: '10px 12px', backgroundColor: 'var(--color-bg-alt)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
                       <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--color-text-3)' }}>TOTAL OPENINGS</div>
                       <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-text)' }}>
                         {Number(stats.total_openings || 0).toLocaleString('en-IN')}
                       </div>
                     </div>
 
-                    <div style={{ padding: '10px 12px', backgroundColor: '#FFFFFF', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
+                    <div style={{ padding: '10px 12px', backgroundColor: 'var(--color-bg-alt)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
                       <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--color-text-3)' }}>FRESHER-FRIENDLY</div>
                       <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-success)' }}>
                         {Number(stats.fresher_friendly_count || 0).toLocaleString('en-IN')}{' '}
@@ -514,7 +514,7 @@ export default function DomainDetail() {
                       </div>
                     </div>
 
-                    <div style={{ padding: '10px 12px', backgroundColor: '#FFFFFF', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
+                    <div style={{ padding: '10px 12px', backgroundColor: 'var(--color-bg-alt)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
                       <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--color-text-3)' }}>MEDIAN LPA</div>
                       <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-accent)' }}>
                         {stats.median_salary_lpa != null ? `₹${stats.median_salary_lpa} LPA` : 'N/A'}
@@ -525,7 +525,7 @@ export default function DomainDetail() {
                   {/* Top Hiring Hubs & Top Demanded Skills */}
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
                     {(stats.top_hiring_hubs || []).length > 0 && (
-                      <div style={{ padding: '12px', backgroundColor: '#FFFFFF', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
+                      <div style={{ padding: '12px', backgroundColor: 'var(--color-bg-alt)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-text-3)', marginBottom: '8px' }}>
                           <MapPin size={13} />
                           <span>TOP INDIAN HIRING HUBS</span>
@@ -551,7 +551,7 @@ export default function DomainDetail() {
                     )}
 
                     {topSkills.length > 0 && (
-                      <div style={{ padding: '12px', backgroundColor: '#FFFFFF', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
+                      <div style={{ padding: '12px', backgroundColor: 'var(--color-bg-alt)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
                         <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-text-3)', marginBottom: '8px' }}>
                           TOP DEMANDED SKILLS (% OF POSTINGS)
                         </div>
@@ -565,7 +565,7 @@ export default function DomainDetail() {
                                 padding: '3px 9px',
                                 borderRadius: '999px',
                                 backgroundColor: 'var(--color-cyan-lt)',
-                                color: '#075985',
+                                color: '#5B6CF9',
                                 border: '1px solid var(--color-cyan)',
                               }}
                             >
@@ -590,7 +590,7 @@ export default function DomainDetail() {
                             key={`${job.job_title}-${job.company_name}-${idx}`}
                             style={{
                               padding: '10px 12px',
-                              backgroundColor: '#FFFFFF',
+                              backgroundColor: 'var(--color-bg-alt)',
                               border: '1px solid var(--color-border)',
                               borderRadius: 'var(--radius-sm)',
                               display: 'flex',
@@ -705,7 +705,7 @@ export default function DomainDetail() {
                       padding: '4px 10px',
                       backgroundColor: 'var(--color-success-lt)',
                       border: '1px solid var(--color-success)',
-                      color: '#0F5132',
+                      color: '#047857',
                       borderRadius: 'var(--radius-full)',
                       fontSize: 'var(--text-xs)',
                       fontWeight: 700,

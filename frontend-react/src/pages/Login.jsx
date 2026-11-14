@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Mail, Lock, Loader2, ArrowRight, Compass, ShieldCheck, Zap, UserCheck } from 'lucide-react';
+import { hasHeroBeenShown } from '../utils/heroSession';
+import { Mail, Lock, Loader2, ArrowRight, ArrowLeft, Compass, ShieldCheck, Zap, UserCheck } from 'lucide-react';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -10,6 +11,10 @@ export default function Login() {
   const [error, setError] = useState('');
   const { login, continuesAsGuest } = useAuth();
   const navigate = useNavigate();
+
+  if (!hasHeroBeenShown()) {
+    return <Navigate to="/" replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -26,7 +31,7 @@ export default function Login() {
       const data = await resp.json();
       if (resp.ok && data.status === 'success') {
         login(data.student);
-        navigate('/');
+        navigate('/dashboard');
       } else {
         setError(data.message || 'Invalid email or password.');
       }
@@ -39,80 +44,101 @@ export default function Login() {
 
   const handleGuestLogin = () => {
     continuesAsGuest();
-    navigate('/');
+    navigate('/dashboard');
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: '1.2fr 1fr', background: 'var(--color-bg)' }}>
+    <div style={{
+      minHeight: '100vh',
+      display: 'grid',
+      gridTemplateColumns: '1.2fr 1fr',
+      backgroundColor: 'var(--bg-page)',
+      color: 'var(--ink-primary)',
+      fontFamily: 'var(--font-body)',
+    }}>
       {/* Visual Side (Left) */}
       <div style={{ 
         position: 'relative', 
-        background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.04) 0%, rgba(139, 92, 246, 0.06) 50%, rgba(255, 255, 255, 1) 100%)', 
+        background: 'var(--bg-left-gradient)',
         display: 'flex', 
         flexDirection: 'column', 
         justifyContent: 'center', 
         padding: '6rem',
         overflow: 'hidden',
-        borderRight: '1px solid var(--color-border)'
+        borderRight: '1px solid var(--hairline)'
       }}>
         {/* Glow Effects */}
         <div style={{ 
           position: 'absolute', top: '10%', left: '10%', width: '400px', height: '400px', 
-          background: 'radial-gradient(circle, rgba(79, 70, 229, 0.08) 0%, transparent 70%)', 
+          background: 'radial-gradient(circle, rgba(91, 108, 249, 0.14) 0%, transparent 70%)', 
           filter: 'blur(60px)' 
         }}></div>
 
         <div style={{ position: 'relative', zIndex: 1 }} className="animate-in">
-          <div style={{ 
-            width: '64px', height: '64px', background: '#17191C', 
-            borderRadius: '0px', display: 'flex', alignItems: 'center', justifyContent: 'center', 
-            color: '#fff', marginBottom: '2.5rem'
-          }}>
-            <Compass size={32} />
-          </div>
+          <Link
+            to="/"
+            aria-label="Back to CSE PathFinder home"
+            style={{ 
+              width: '56px', height: '56px', background: 'var(--ink-primary)',
+              border: '1px solid var(--hairline)',
+              boxShadow: 'var(--shadow-soft)',
+              borderRadius: '8px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', 
+              color: '#FFFFFF', marginBottom: '2.5rem', textDecoration: 'none'
+            }}
+          >
+            <Compass size={28} />
+          </Link>
           
-          <h1 style={{ fontSize: '4.5rem', fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1, marginBottom: '2rem', color: '#17191C', fontFamily: "'Barlow Condensed', sans-serif", textTransform: 'uppercase' }}>
-            Engineer Your <span style={{ color: '#E85D3F' }}>Potential.</span>
+          <h1 style={{ fontSize: '4.25rem', fontWeight: 700, letterSpacing: '-0.028em', lineHeight: 0.98, marginBottom: '1.75rem', color: 'var(--ink-primary)', fontFamily: 'var(--font-display)', textTransform: 'uppercase' }}>
+            Engineer Your <span style={{ color: 'var(--accent-coral)' }}>Potential.</span>
           </h1>
 
-          <p style={{ fontSize: '1.25rem', color: '#50545B', maxWidth: '500px', lineHeight: 1.7, marginBottom: '4rem' }}>
+          <p style={{ fontSize: '1.125rem', fontWeight: 400, color: 'var(--ink-secondary)', maxWidth: '500px', lineHeight: 1.45, letterSpacing: '-0.008em', textWrap: 'balance', marginBottom: '3.5rem' }}>
             The professional diagnostic platform for CSE students to identify their ideal career trajectory using situational logic.
           </p>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
             <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
-              <div style={{ padding: '0.75rem', background: '#FFF0EB', border: '1px solid #E85D3F', color: '#E85D3F' }}>
-                <Zap size={24} />
+              <div style={{ padding: '0.75rem', background: 'var(--accent-coral-soft)', border: '1px solid rgba(242, 100, 64, 0.28)', borderRadius: '8px', color: 'var(--accent-coral)' }}>
+                <Zap size={22} />
               </div>
               <div>
-                <h4 style={{ fontSize: '1.125rem', marginBottom: '0.25rem', color: '#17191C', fontFamily: "'Barlow Condensed', sans-serif", textTransform: 'uppercase' }}>Precision Diagnostics</h4>
-                <p style={{ color: '#50545B', fontSize: '0.9375rem', margin: 0 }}>Evaluate interest, aptitude, and orientation across 9 domains.</p>
+                <h4 style={{ fontSize: '12.5px', fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.25rem', color: 'var(--ink-primary)', fontFamily: 'var(--font-display)' }}>Precision Diagnostics</h4>
+                <p style={{ color: 'var(--ink-secondary)', fontSize: '0.9375rem', fontWeight: 400, lineHeight: 1.45, letterSpacing: '-0.008em', margin: 0 }}>Evaluate interest, aptitude, and orientation across 9 domains.</p>
               </div>
             </div>
 
             <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
-              <div style={{ padding: '0.75rem', background: '#F0FDF4', border: '1px solid #2EC4B6', color: '#2EC4B6' }}>
-                <ShieldCheck size={24} />
+              <div style={{ padding: '0.75rem', background: 'var(--accent-mint-soft)', border: '1px solid rgba(16, 185, 129, 0.28)', borderRadius: '8px', color: 'var(--accent-mint)' }}>
+                <ShieldCheck size={22} />
               </div>
               <div>
-                <h4 style={{ fontSize: '1.125rem', marginBottom: '0.25rem', color: '#17191C', fontFamily: "'Barlow Condensed', sans-serif", textTransform: 'uppercase' }}>Persistent Dashboard</h4>
-                <p style={{ color: '#50545B', fontSize: '0.9375rem', margin: 0 }}>Save assessment history and track your semester-by-semester course progress.</p>
+                <h4 style={{ fontSize: '12.5px', fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.25rem', color: 'var(--ink-primary)', fontFamily: 'var(--font-display)' }}>Persistent Dashboard</h4>
+                <p style={{ color: 'var(--ink-secondary)', fontSize: '0.9375rem', fontWeight: 400, lineHeight: 1.45, letterSpacing: '-0.008em', margin: 0 }}>Save assessment history and track your semester-by-semester course progress.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div style={{ position: 'absolute', bottom: '3rem', left: '6rem', color: '#646A73', fontSize: '0.8125rem', fontWeight: 600, fontFamily: "'DM Mono', monospace" }}>
+        <div style={{ position: 'absolute', bottom: '3rem', left: '6rem', color: 'var(--ink-muted)', fontSize: '0.8125rem', fontWeight: 500, letterSpacing: '0.02em', fontFamily: 'var(--font-mono)' }}>
           &copy; 2026 CSE PATHFINDER // VERSION 2.0
         </div>
       </div>
 
       {/* Form Side (Right) */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3rem 2rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3rem 2rem', position: 'relative', backgroundColor: 'var(--bg-page)' }}>
         <div style={{ width: '100%', maxWidth: '420px' }} className="animate-in">
+          <div style={{ marginBottom: '1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Link
+              to="/"
+              className="btn-top-pill"
+            >
+              <ArrowLeft size={16} /> Back to Home
+            </Link>
+          </div>
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <h2 style={{ fontSize: '2.25rem', marginBottom: '0.5rem', color: '#17191C', fontFamily: "'Barlow Condensed', sans-serif", textTransform: 'uppercase' }}>Welcome Back</h2>
-            <p style={{ color: '#50545B', lineHeight: 1.6 }}>
+            <h2 style={{ fontSize: '2.25rem', fontWeight: 500, letterSpacing: '-0.025em', textTransform: 'uppercase', marginBottom: '0.5rem', color: 'var(--ink-primary)', fontFamily: 'var(--font-display)' }}>Welcome Back</h2>
+            <p style={{ color: 'var(--ink-secondary)', fontWeight: 400, lineHeight: 1.45, letterSpacing: '-0.008em', textWrap: 'balance', fontSize: '1rem' }}>
               Sign in to your CSE Pathfinder account to continue your career journey.
             </p>
           </div>
@@ -120,8 +146,8 @@ export default function Login() {
           <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1.25rem' }}>
             {error && (
               <div style={{ 
-                padding: '1rem', background: '#FFF0EB', border: '1px solid #E85D3F', 
-                color: '#E85D3F', fontSize: '0.875rem', fontWeight: 600
+                padding: '1rem', background: 'rgba(217, 119, 6, 0.10)', border: '1px solid rgba(217, 119, 6, 0.35)', 
+                borderRadius: '6px', color: '#92400E', fontSize: '0.875rem', fontWeight: 500
               }}>
                 {error}
               </div>
@@ -161,9 +187,9 @@ export default function Login() {
           </form>
 
           <div style={{ margin: '2rem 0', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ flex: 1, height: '1px', background: 'var(--color-border)' }}></div>
-            <span style={{ fontSize: '0.75rem', color: '#646A73', fontWeight: 700, fontFamily: "'DM Mono', monospace" }}>OR</span>
-            <div style={{ flex: 1, height: '1px', background: 'var(--color-border)' }}></div>
+            <div style={{ flex: 1, height: '1px', background: 'var(--hairline)' }}></div>
+            <span style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', fontWeight: 500, fontFamily: 'var(--font-mono)' }}>OR</span>
+            <div style={{ flex: 1, height: '1px', background: 'var(--hairline)' }}></div>
           </div>
 
           <button 
@@ -175,8 +201,8 @@ export default function Login() {
             <UserCheck size={18} /> Continue as Guest
           </button>
 
-          <p style={{ textAlign: 'center', marginTop: '2.5rem', fontSize: '0.875rem', color: '#50545B' }}>
-            Don't have an account? <Link to="/register" style={{ color: '#E85D3F', fontWeight: 800 }}>Create Profile</Link>
+          <p style={{ textAlign: 'center', marginTop: '2.5rem', fontSize: '0.875rem', color: 'var(--ink-secondary)' }}>
+            Don&apos;t have an account? <Link to="/register" style={{ fontSize: '14px', color: 'var(--accent-coral)', fontWeight: 500, letterSpacing: '-0.02em', textDecoration: 'underline' }}>Create Profile</Link>
           </p>
         </div>
       </div>
@@ -184,4 +210,4 @@ export default function Login() {
   );
 }
 
-const iconStyle = { position: 'absolute', left: '1.25rem', top: '50%', transform: 'translateY(-50%)', color: '#646A73' };
+const iconStyle = { position: 'absolute', left: '1.25rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--ink-muted)' };

@@ -25,7 +25,7 @@ export default function Home() {
   const [mlResult, setMlResult] = useState(null);
   const [mlLoading, setMlLoading] = useState(false);
 
-  const runPrediction = async (skillsText, preferredDomain = 'ai') => {
+  const runPrediction = async (skillsText, preferredDomain = '') => {
     const trimmed = String(skillsText || '').trim();
     if (!trimmed) return;
     setMlLoading(true);
@@ -44,7 +44,7 @@ export default function Home() {
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
-    runPrediction(skillsInput, 'ai');
+    runPrediction(skillsInput, '');
   };
 
   const primaryDomainId = mlResult?.canonical_domain_id || 'ai';
@@ -70,21 +70,19 @@ export default function Home() {
           }}>
             {STEPS.map((step, i) => (
               <li key={step.title} style={{
-                background: 'var(--glass)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                border: '1px solid var(--edge)',
-                boxShadow: '0 10px 40px rgba(21, 36, 78, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6)',
+                background: 'var(--surface-card)',
+                border: '1px solid var(--hairline)',
+                boxShadow: 'var(--shadow-soft)',
                 borderRadius: '12px',
                 padding: '1.5rem'
               }}>
                 <div style={{
-                  width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(11, 22, 54, 0.72)', color: '#FFFFFF',
+                  width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(91, 108, 249, 0.12)', border: '1px solid var(--hairline)', color: 'var(--accent-indigo)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: '14px',
                   marginBottom: '1rem'
                 }}>{i + 1}</div>
-                <h3 style={{ fontSize: '19px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)', margin: '0 0 0.5rem 0' }}>{step.title}</h3>
-                <p style={{ color: 'var(--ink-capsule)', margin: 0 }}>{step.text}</p>
+                <h3 style={{ fontSize: '19px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink-primary)', margin: '0 0 0.5rem 0' }}>{step.title}</h3>
+                <p style={{ color: 'var(--ink-secondary)', margin: 0 }}>{step.text}</p>
               </li>
             ))}
           </ol>
@@ -186,7 +184,7 @@ export default function Home() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
                 {/* Top 3 Predicted Domains */}
-                <div style={{ padding: '1rem', borderRadius: '10px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <div style={{ padding: '1rem', borderRadius: '10px', border: '1px solid var(--hairline)', backgroundColor: 'var(--surface-input)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                     <h3 style={{ margin: 0, fontSize: '1.125rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <TrendingUp size={16} />
@@ -225,13 +223,13 @@ export default function Home() {
                               </span>
                             </div>
                           </div>
-                          <div style={{ width: '100%', height: '8px', borderRadius: '999px', backgroundColor: 'rgba(255, 255, 255, 0.55)', border: '1px solid var(--edge)', overflow: 'hidden' }}>
+                          <div style={{ width: '100%', height: '8px', borderRadius: '999px', backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', overflow: 'hidden' }}>
                             <div
                               style={{
                                 width: `${pct}%`,
                                 height: '100%',
                                 borderRadius: '999px',
-                                backgroundColor: idx === 0 ? 'var(--color-accent)' : 'var(--color-cyan)',
+                                backgroundColor: idx === 0 ? 'var(--accent-indigo)' : 'rgba(91, 108, 249, 0.55)',
                                 transition: 'width 0.3s ease',
                               }}
                             />
@@ -253,19 +251,19 @@ export default function Home() {
 
                 {/* Skill-Gap Readiness */}
                 {mlResult.skill_gap && (
-                  <div style={{ padding: '1rem', borderRadius: '10px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  <div style={{ padding: '1rem', borderRadius: '10px', border: '1px solid var(--hairline)', backgroundColor: 'var(--surface-input)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <h3 style={{ margin: 0, fontSize: '1.125rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <CheckCircle2 size={16} style={{ color: 'var(--color-success)' }} />
                         <span>Skill-Gap Readiness</span>
                       </h3>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '1.05rem', fontWeight: 800, color: 'var(--color-success)' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '1.05rem', fontWeight: 800, color: '#047857' }}>
                         {Number(mlResult.skill_gap.readiness_score_pct || 0).toFixed(0)}%
                       </span>
                     </div>
 
                     <div>
-                      <div style={{ width: '100%', height: '8px', borderRadius: '999px', backgroundColor: 'rgba(255, 255, 255, 0.55)', border: '1px solid var(--edge)', overflow: 'hidden' }}>
+                      <div style={{ width: '100%', height: '8px', borderRadius: '999px', backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', overflow: 'hidden' }}>
                         <div
                           style={{
                             width: `${Math.max(0, Math.min(100, Number(mlResult.skill_gap.readiness_score_pct || 0)))}%`,
@@ -295,7 +293,7 @@ export default function Home() {
                                 padding: '2px 8px',
                                 borderRadius: '999px',
                                 backgroundColor: 'var(--color-success-lt)',
-                                color: '#0F5132',
+                                color: '#047857',
                                 border: '1px solid var(--color-success)',
                               }}
                             >
@@ -321,8 +319,8 @@ export default function Home() {
                               padding: '3px 9px',
                               borderRadius: '999px',
                               backgroundColor: 'var(--color-accent-lt)',
-                              border: '1px solid var(--color-accent)',
-                              color: 'var(--color-text)',
+                              border: '1px solid var(--hairline-hover)',
+                              color: 'var(--accent-indigo-hover)',
                               fontWeight: 600,
                             }}
                           >

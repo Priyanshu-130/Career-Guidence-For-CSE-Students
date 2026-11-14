@@ -102,7 +102,7 @@ export default function QuizSelection() {
               padding: 'var(--space-3)',
               textAlign: 'left',
               border: selectedTrack === 'software' ? '2px solid var(--color-accent)' : '2px solid var(--color-border)',
-              backgroundColor: selectedTrack === 'software' ? 'var(--color-accent-lt)' : '#FFFFFF'
+              backgroundColor: selectedTrack === 'software' ? 'var(--color-accent-lt)' : 'var(--color-surface)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: 'var(--space-1)' }}>
@@ -122,7 +122,7 @@ export default function QuizSelection() {
               padding: 'var(--space-3)',
               textAlign: 'left',
               border: selectedTrack === 'hardware' ? '2px solid var(--color-accent)' : '2px solid var(--color-border)',
-              backgroundColor: selectedTrack === 'hardware' ? 'var(--color-accent-lt)' : '#FFFFFF'
+              backgroundColor: selectedTrack === 'hardware' ? 'var(--color-accent-lt)' : 'var(--color-surface)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: 'var(--space-1)' }}>
@@ -178,7 +178,7 @@ export default function QuizSelection() {
                       textAlign: 'left',
                       padding: 'var(--space-2)',
                       border: active ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
-                      backgroundColor: active ? 'var(--color-accent-lt)' : '#FFFFFF'
+                      backgroundColor: active ? 'var(--color-accent-lt)' : 'var(--color-surface)'
                     }}
                   >
                     <div style={{ fontWeight: 800, fontSize: 'var(--text-base)', color: active ? 'var(--color-accent)' : 'var(--color-text)' }}>
@@ -208,7 +208,7 @@ export default function QuizSelection() {
                   textAlign: 'left',
                   padding: 'var(--space-3)',
                   border: prereqMode === 'zero' ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
-                  backgroundColor: prereqMode === 'zero' ? 'var(--color-accent-lt)' : '#FFFFFF'
+                  backgroundColor: prereqMode === 'zero' ? 'var(--color-accent-lt)' : 'var(--color-surface)'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>
@@ -217,7 +217,7 @@ export default function QuizSelection() {
                     height: '18px',
                     borderRadius: '50%',
                     border: `2px solid ${prereqMode === 'zero' ? 'var(--color-accent)' : 'var(--color-border)'}`,
-                    backgroundColor: prereqMode === 'zero' ? 'var(--color-accent)' : '#FFFFFF',
+                    backgroundColor: prereqMode === 'zero' ? 'var(--color-accent)' : 'transparent',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
@@ -239,7 +239,7 @@ export default function QuizSelection() {
                   textAlign: 'left',
                   padding: 'var(--space-3)',
                   border: prereqMode === 'prerequisites' ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
-                  backgroundColor: prereqMode === 'prerequisites' ? 'var(--color-accent-lt)' : '#FFFFFF'
+                  backgroundColor: prereqMode === 'prerequisites' ? 'var(--color-accent-lt)' : 'var(--color-surface)'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>
@@ -248,7 +248,7 @@ export default function QuizSelection() {
                     height: '18px',
                     borderRadius: '50%',
                     border: `2px solid ${prereqMode === 'prerequisites' ? 'var(--color-accent)' : 'var(--color-border)'}`,
-                    backgroundColor: prereqMode === 'prerequisites' ? 'var(--color-accent)' : '#FFFFFF',
+                    backgroundColor: prereqMode === 'prerequisites' ? 'var(--color-accent)' : 'transparent',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
@@ -285,7 +285,7 @@ export default function QuizSelection() {
                         gap: 'var(--space-2)',
                         padding: 'var(--space-2)',
                         border: isChecked ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
-                        backgroundColor: isChecked ? 'var(--color-accent-lt)' : '#FFFFFF',
+                        backgroundColor: isChecked ? 'var(--color-accent-lt)' : 'var(--color-surface)',
                         margin: 0
                       }}
                     >

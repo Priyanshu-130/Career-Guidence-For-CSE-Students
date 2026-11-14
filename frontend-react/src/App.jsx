@@ -19,10 +19,11 @@ import AdminDashboard from './pages/AdminDashboard';
 import DomainAssessmentRunner from './pages/DomainAssessmentRunner';
 import DomainComparisonDashboard from './pages/DomainComparisonDashboard';
 import DomainResourcesAndBooster from './pages/DomainResourcesAndBooster';
+import LandingHero from './pages/LandingHero';
 
 function ProtectedLayout({ children }) {
   const { user } = useAuth();
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/" replace />;
 
   return (
     <div className="app-container">
@@ -73,11 +74,12 @@ function App() {
       <HashRouter>
         <Routes>
           {/* Public / Auth routes */}
+          <Route path="/" element={<LandingHero />} />
+          <Route path="/hero" element={<LandingHero />} />
           <Route path="/login" element={<PublicLayout><Login /></PublicLayout>} />
           <Route path="/register" element={<PublicLayout><Register /></PublicLayout>} />
 
           {/* Multi-Page Application Core Routes inside persistent Sidebar + TopNav */}
-          <Route path="/" element={<ProtectedLayout><Home /></ProtectedLayout>} />
           <Route path="/dashboard" element={<ProtectedLayout><Home /></ProtectedLayout>} />
           
           {/* DOM-03: Domains & Specializations */}

@@ -110,9 +110,9 @@ export default function AdminDashboard() {
   return (
     <div style={{
       minHeight: '100vh',
-      backgroundColor: '#F7F7F4',
-      color: '#17191C',
-      fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, sans-serif",
+      backgroundColor: 'transparent',
+      color: 'var(--ink-primary)',
+      fontFamily: 'var(--font-body)',
       padding: '2.5rem 1.5rem 6rem'
     }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
@@ -124,12 +124,12 @@ export default function AdminDashboard() {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.35rem 0.85rem',
-            backgroundColor: '#FFF0EB',
-            border: '1px solid #E85D3F',
-            color: '#E85D3F',
+            backgroundColor: 'rgba(245, 158, 11, 0.10)',
+            border: '1px solid var(--accent-indigo)',
+            color: 'var(--accent-indigo)',
             fontWeight: 700,
             fontSize: '0.75rem',
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: 'var(--font-mono)',
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
             marginBottom: '1rem'
@@ -137,16 +137,16 @@ export default function AdminDashboard() {
             <ShieldCheck size={16} /> CURRICULUM ADMINISTRATION & EXPLAINABILITY
           </div>
           <h1 style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: 'var(--font-display)',
             fontSize: 'clamp(2.5rem, 5vw, 4rem)',
             fontWeight: 800,
             textTransform: 'uppercase',
-            color: '#17191C',
+            color: 'var(--ink-primary)',
             margin: '0 0 1rem 0'
           }}>
-            ADAPTIVE ENGINE <span style={{ fontFamily: "'Instrument Serif', serif", fontStyle: 'italic', color: '#E85D3F', textTransform: 'none' }}>Console & Analytics</span>
+            ADAPTIVE ENGINE <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent-indigo)', textTransform: 'none' }}>Console & Analytics</span>
           </h1>
-          <p style={{ color: '#50545B', fontSize: '1.0625rem', maxWidth: '820px', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--ink-secondary)', fontSize: '1.0625rem', maxWidth: '820px', margin: 0, lineHeight: 1.6 }}>
             Inspect question status, psychometric analytics, audit event logs, and review the transparent mathematical derivations behind student topic levels and domain recommendations.
           </p>
         </div>
@@ -154,9 +154,9 @@ export default function AdminDashboard() {
         {statusMessage && (
           <div style={{
             padding: '1rem 1.5rem',
-            backgroundColor: '#F0FDF4',
-            border: '1px solid #2EC4B6',
-            color: '#2EC4B6',
+            backgroundColor: 'rgba(16, 185, 129, 0.10)',
+            border: '1px solid #059669',
+            color: '#059669',
             marginBottom: '2rem',
             fontWeight: 700,
             fontSize: '0.875rem'
@@ -167,8 +167,8 @@ export default function AdminDashboard() {
 
         {/* SECTION 1: LIVE EXPLAIN MY RESULT SCREEN (DEMO SCENARIOS) */}
         <div style={{
-          backgroundColor: '#FFFFFF',
-          border: '1px solid #D8DAD7',
+          backgroundColor: 'var(--surface-card)',
+          border: '1px solid var(--hairline)',
           borderRadius: '1.25rem',
           padding: '2.5rem',
           marginBottom: '3rem',
@@ -177,16 +177,16 @@ export default function AdminDashboard() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
             <div>
               <h2 style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: '1.75rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
-                color: '#17191C',
+                color: 'var(--ink-primary)',
                 margin: '0 0 0.35rem 0'
               }}>
                 🔍 "Explain My Result" Inspection View
               </h2>
-              <p style={{ fontSize: '0.875rem', color: '#50545B', margin: 0 }}>
+              <p style={{ fontSize: '0.875rem', color: 'var(--ink-secondary)', margin: 0 }}>
                 Select any benchmark demo scenario to inspect its full transparent derivation report.
               </p>
             </div>
@@ -196,10 +196,10 @@ export default function AdminDashboard() {
               style={{
                 minWidth: '320px',
                 padding: '0.75rem 1rem',
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #D8DAD7',
-                color: '#17191C',
-                fontFamily: "'DM Mono', monospace",
+                backgroundColor: 'var(--surface-card)',
+                border: '1px solid var(--hairline)',
+                color: 'var(--ink-primary)',
+                fontFamily: 'var(--font-mono)',
                 fontSize: '0.875rem',
                 outline: 'none'
               }}
@@ -214,14 +214,14 @@ export default function AdminDashboard() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
               <div style={{
                 padding: '1.25rem 1.5rem',
-                backgroundColor: '#F8F8F6',
-                border: '1px solid #D8DAD7',
-                borderLeft: '4px solid #E85D3F'
+                backgroundColor: 'var(--surface-input)',
+                border: '1px solid var(--hairline)',
+                borderLeft: '4px solid var(--accent-indigo)'
               }}>
-                <div style={{ fontWeight: 800, color: '#17191C', fontSize: '1rem', marginBottom: '0.35rem' }}>
+                <div style={{ fontWeight: 800, color: 'var(--ink-primary)', fontSize: '1rem', marginBottom: '0.35rem' }}>
                   Student Dossier: {scenarioExplanation.studentEmail}
                 </div>
-                <div style={{ fontSize: '0.8125rem', color: '#50545B', fontFamily: "'DM Mono', monospace" }}>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--ink-secondary)', fontFamily: 'var(--font-mono)' }}>
                   Rules Version: {scenarioExplanation.modelRuleVersion} · Hypothesis Version: {scenarioExplanation.mappingVersion}
                 </div>
               </div>
@@ -229,29 +229,29 @@ export default function AdminDashboard() {
               {/* Topic Level Derivations */}
               <div>
                 <h4 style={{
-                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontFamily: 'var(--font-display)',
                   fontSize: '1.25rem',
                   fontWeight: 800,
                   textTransform: 'uppercase',
-                  color: '#17191C',
+                  color: 'var(--ink-primary)',
                   margin: '0 0 1rem 0'
                 }}>
                   Topic Mastery Placements
                 </h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
                   {Object.values(scenarioExplanation.topicExplanations).map(exp => (
-                    <div key={exp.topic} style={{ padding: '1.25rem', backgroundColor: '#FFFFFF', border: '1px solid #D8DAD7' }}>
-                      <div style={{ textTransform: 'uppercase', fontWeight: 800, fontSize: '1rem', color: '#E85D3F', fontFamily: "'DM Mono', monospace", marginBottom: '0.35rem' }}>
+                    <div key={exp.topic} style={{ padding: '1.25rem', backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)' }}>
+                      <div style={{ textTransform: 'uppercase', fontWeight: 800, fontSize: '1rem', color: 'var(--accent-indigo)', fontFamily: 'var(--font-mono)', marginBottom: '0.35rem' }}>
                         {exp.topic}
                       </div>
-                      <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#17191C', marginBottom: '0.5rem' }}>
+                      <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--ink-primary)', marginBottom: '0.5rem' }}>
                         Assigned Level: 0{exp.finalLevel} / 04 (Confidence: {exp.confidence})
                       </div>
-                      <p style={{ fontSize: '0.8125rem', color: '#50545B', lineHeight: 1.5, marginBottom: '0.75rem' }}>
+                      <p style={{ fontSize: '0.8125rem', color: 'var(--ink-secondary)', lineHeight: 1.5, marginBottom: '0.75rem' }}>
                         {exp.summaryText}
                       </p>
                       {exp.ladderTransitions.length > 0 && (
-                        <div style={{ borderTop: '1px dashed #D8DAD7', paddingTop: '0.5rem', fontSize: '0.75rem', color: '#646A73' }}>
+                        <div style={{ borderTop: '1px dashed var(--hairline)', paddingTop: '0.5rem', fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
                           <strong>Ladder Events:</strong>
                           <ul style={{ margin: '0.25rem 0 0 1rem', padding: 0 }}>
                             {exp.ladderTransitions.map((evt, i) => (
@@ -268,34 +268,34 @@ export default function AdminDashboard() {
               {/* Domain Score Derivations */}
               <div>
                 <h4 style={{
-                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontFamily: 'var(--font-display)',
                   fontSize: '1.25rem',
                   fontWeight: 800,
                   textTransform: 'uppercase',
-                  color: '#17191C',
+                  color: 'var(--ink-primary)',
                   margin: '0 0 1rem 0'
                 }}>
                   Domain Affinity Formula Derivations
                 </h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem' }}>
                   {scenarioExplanation.domainExplanations.map(dom => (
-                    <div key={dom.domainId} style={{ padding: '1.25rem', backgroundColor: '#FFFFFF', border: '1px solid #D8DAD7' }}>
+                    <div key={dom.domainId} style={{ padding: '1.25rem', backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                        <span style={{ fontWeight: 800, color: '#17191C' }}>Rank #{dom.rank}: {dom.title}</span>
-                        <span style={{ fontWeight: 800, color: '#E85D3F' }}>{dom.compositeScore}%</span>
+                        <span style={{ fontWeight: 800, color: 'var(--ink-primary)' }}>Rank #{dom.rank}: {dom.title}</span>
+                        <span style={{ fontWeight: 800, color: 'var(--accent-indigo)' }}>{dom.compositeScore}%</span>
                       </div>
                       <div style={{
                         fontSize: '0.75rem',
-                        color: '#17191C',
-                        fontFamily: "'DM Mono', monospace",
+                        color: 'var(--ink-primary)',
+                        fontFamily: 'var(--font-mono)',
                         marginBottom: '0.75rem',
-                        backgroundColor: '#F8F8F6',
-                        border: '1px solid #D8DAD7',
+                        backgroundColor: 'var(--surface-input)',
+                        border: '1px solid var(--hairline)',
                         padding: '0.5rem'
                       }}>
                         {dom.derivationFormula}
                       </div>
-                      <p style={{ fontSize: '0.8125rem', color: '#50545B', margin: 0, lineHeight: 1.5 }}>
+                      <p style={{ fontSize: '0.8125rem', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.5 }}>
                         {dom.reasoning}
                       </p>
                     </div>
@@ -309,8 +309,8 @@ export default function AdminDashboard() {
 
         {/* SECTION 2: QUESTION BANK MANAGEMENT & PSYCHOMETRIC ANALYTICS */}
         <div style={{
-          backgroundColor: '#FFFFFF',
-          border: '1px solid #D8DAD7',
+          backgroundColor: 'var(--surface-card)',
+          border: '1px solid var(--hairline)',
           borderRadius: '1.25rem',
           padding: '2.5rem',
           marginBottom: '3rem',
@@ -319,16 +319,16 @@ export default function AdminDashboard() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
             <div>
               <h2 style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: '1.75rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
-                color: '#17191C',
+                color: 'var(--ink-primary)',
                 margin: '0 0 0.35rem 0'
               }}>
                 📊 Item Bank Diagnostics & Lifecycle Management
               </h2>
-              <p style={{ fontSize: '0.875rem', color: '#50545B', margin: 0 }}>
+              <p style={{ fontSize: '0.875rem', color: 'var(--ink-secondary)', margin: 0 }}>
                 Audit % correct (facility), 'I don't know' rates, skip rates, and retire or approve items using automated psychometric flags.
               </p>
             </div>
@@ -337,7 +337,7 @@ export default function AdminDashboard() {
               <select
                 value={selectedTopic}
                 onChange={(e) => setSelectedTopic(e.target.value)}
-                style={{ padding: '0.65rem 1rem', backgroundColor: '#FFFFFF', border: '1px solid #D8DAD7', color: '#17191C', fontFamily: "'DM Mono', monospace", fontSize: '0.8125rem' }}
+                style={{ padding: '0.65rem 1rem', backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', color: 'var(--ink-primary)', fontFamily: 'var(--font-mono)', fontSize: '0.8125rem' }}
               >
                 <option value="all">All Topics</option>
                 <option value="python">Python</option>
@@ -351,7 +351,7 @@ export default function AdminDashboard() {
               <select
                 value={filterFlag}
                 onChange={(e) => setFilterFlag(e.target.value)}
-                style={{ padding: '0.65rem 1rem', backgroundColor: '#FFFFFF', border: '1px solid #D8DAD7', color: '#17191C', fontFamily: "'DM Mono', monospace", fontSize: '0.8125rem' }}
+                style={{ padding: '0.65rem 1rem', backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', color: 'var(--ink-primary)', fontFamily: 'var(--font-mono)', fontSize: '0.8125rem' }}
               >
                 <option value="all">All Statuses & Flags</option>
                 <option value="flagged">Any Warning Flag</option>
@@ -368,7 +368,7 @@ export default function AdminDashboard() {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem', textAlign: 'left' }}>
               <thead>
-                <tr style={{ borderBottom: '2px solid #D8DAD7', color: '#17191C', fontFamily: "'DM Mono', monospace", fontSize: '0.75rem' }}>
+                <tr style={{ borderBottom: '2px solid var(--hairline)', color: 'var(--accent-indigo)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
                   <th style={{ padding: '0.85rem' }}>ID & TOPIC</th>
                   <th style={{ padding: '0.85rem' }}>QUESTION SNIPPET</th>
                   <th style={{ padding: '0.85rem' }}>DIFF</th>
@@ -387,51 +387,51 @@ export default function AdminDashboard() {
                   const flags = itemStat?.flags || [];
 
                   return (
-                    <tr key={item.id} style={{ borderBottom: '1px solid #D8DAD7', opacity: isRetired ? 0.6 : 1.0, backgroundColor: isRetired ? '#F8F8F6' : '#FFFFFF' }}>
+                    <tr key={item.id} style={{ borderBottom: '1px solid var(--hairline)', opacity: isRetired ? 0.6 : 1.0, backgroundColor: isRetired ? 'var(--surface-input)' : 'var(--surface-card)' }}>
                       <td style={{ padding: '0.85rem', fontWeight: 700 }}>
-                        <div style={{ color: '#17191C' }}>{item.id}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#E85D3F', fontFamily: "'DM Mono', monospace" }}>{item.topic}</div>
+                        <div style={{ color: 'var(--ink-primary)' }}>{item.id}</div>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--accent-indigo)', fontFamily: 'var(--font-mono)' }}>{item.topic}</div>
                       </td>
                       <td style={{ padding: '0.85rem', maxWidth: '300px' }}>
-                        <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: '#17191C' }}>
+                        <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--ink-primary)' }}>
                           {item.questionText}
                         </div>
-                        <div style={{ fontSize: '0.7rem', color: '#646A73', fontFamily: "'DM Mono', monospace" }}>{item.license}</div>
+                        <div style={{ fontSize: '0.7rem', color: 'var(--ink-secondary)', fontFamily: 'var(--font-mono)' }}>{item.license}</div>
                       </td>
-                      <td style={{ padding: '0.85rem', fontFamily: "'DM Mono', monospace" }}>L0{item.difficulty}</td>
+                      <td style={{ padding: '0.85rem', fontFamily: 'var(--font-mono)' }}>L0{item.difficulty}</td>
                       <td style={{ padding: '0.85rem' }}>
                         <span style={{ 
                           padding: '0.2rem 0.6rem',
                           fontSize: '0.75rem',
                           fontWeight: 700,
-                          fontFamily: "'DM Mono', monospace",
-                          background: isRetired ? '#FFF0EB' : '#F0FDF4',
-                          border: `1px solid ${isRetired ? '#E85D3F' : '#2EC4B6'}`,
-                          color: isRetired ? '#E85D3F' : '#2EC4B6'
+                          fontFamily: 'var(--font-mono)',
+                          background: isRetired ? 'rgba(245, 158, 11, 0.10)' : 'rgba(16, 185, 129, 0.10)',
+                          border: `1px solid ${isRetired ? 'var(--accent-indigo)' : '#059669'}`,
+                          color: isRetired ? 'var(--accent-indigo)' : '#059669'
                         }}>
                           {item.status.toUpperCase()}
                         </span>
                       </td>
-                      <td style={{ padding: '0.85rem', fontFamily: "'DM Mono', monospace", fontWeight: 600 }}>
+                      <td style={{ padding: '0.85rem', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
                         {itemStat?.facility !== null ? `${Math.round(itemStat.facility * 100)}%` : '—'}
                       </td>
-                      <td style={{ padding: '0.85rem', fontFamily: "'DM Mono', monospace", fontWeight: 600 }}>
+                      <td style={{ padding: '0.85rem', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
                         {itemStat?.idkRate !== null ? `${Math.round(itemStat.idkRate * 100)}%` : '—'}
                       </td>
-                      <td style={{ padding: '0.85rem', fontFamily: "'DM Mono', monospace", fontWeight: 600 }}>
+                      <td style={{ padding: '0.85rem', fontFamily: 'var(--font-mono)', fontWeight: 600 }}>
                         {itemStat?.skipRate !== null && itemStat?.skipRate !== undefined ? `${Math.round(itemStat.skipRate * 100)}%` : '—'}
                       </td>
                       <td style={{ padding: '0.85rem' }}>
                         {flags.length > 0 ? (
                           <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
                             {flags.map(f => (
-                              <span key={f} style={{ padding: '0.15rem 0.45rem', backgroundColor: '#FEF3C7', border: '1px solid #D97706', color: '#92400E', fontSize: '0.7rem', fontWeight: 700, fontFamily: "'DM Mono', monospace" }}>
+                              <span key={f} style={{ padding: '0.15rem 0.45rem', backgroundColor: 'rgba(245, 158, 11, 0.10)', border: '1px solid #B45309', color: '#B45309', fontSize: '0.7rem', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
                                 {f}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <span style={{ color: '#2EC4B6', fontSize: '0.75rem', fontWeight: 700 }}>✓ Healthy</span>
+                          <span style={{ color: '#059669', fontSize: '0.75rem', fontWeight: 700 }}>✓ Healthy</span>
                         )}
                       </td>
                       <td style={{ padding: '0.85rem' }}>
@@ -442,11 +442,11 @@ export default function AdminDashboard() {
                             padding: '0.4rem 0.85rem',
                             fontSize: '0.75rem',
                             fontWeight: 700,
-                            fontFamily: "'DM Mono', monospace",
+                            fontFamily: 'var(--font-mono)',
                             cursor: 'pointer',
-                            background: isRetired ? '#FFF0EB' : '#FFFFFF',
-                            color: isRetired ? '#E85D3F' : '#17191C',
-                            border: `1px solid ${isRetired ? '#E85D3F' : '#D8DAD7'}`
+                            background: isRetired ? 'rgba(245, 158, 11, 0.10)' : 'var(--surface-card)',
+                            color: isRetired ? 'var(--accent-indigo)' : 'var(--ink-primary)',
+                            border: `1px solid ${isRetired ? 'var(--accent-indigo)' : 'var(--hairline)'}`
                           }}
                         >
                           {isRetired ? 'RE-APPROVE' : 'RETIRE'}
@@ -462,32 +462,32 @@ export default function AdminDashboard() {
 
         {/* SECTION 3: VERSIONED CONFIGURATIONS & METHODOLOGY NOTICE */}
         <div style={{
-          backgroundColor: '#FFFFFF',
-          border: '1px solid #D8DAD7',
+          backgroundColor: 'var(--surface-card)',
+          border: '1px solid var(--hairline)',
           borderRadius: '1.25rem',
           padding: '2.5rem',
           boxShadow: '0 4px 20px rgba(0,0,0,0.02)'
         }}>
           <h2 style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: 'var(--font-display)',
             fontSize: '1.75rem',
             fontWeight: 800,
             textTransform: 'uppercase',
-            color: '#17191C',
+            color: 'var(--ink-primary)',
             margin: '0 0 1.25rem 0'
           }}>
             ⚙️ Active Versioned Configs & Honest Academic Disclosure
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
-            <div style={{ backgroundColor: '#F8F8F6', border: '1px solid #D8DAD7', padding: '1.5rem' }}>
-              <h4 style={{ fontWeight: 800, color: '#17191C', margin: '0 0 0.5rem 0' }}>Rules Engine: {rulesConfig.rules_version}</h4>
-              <p style={{ fontSize: '0.875rem', color: '#50545B', lineHeight: 1.6, margin: 0 }}>
+            <div style={{ backgroundColor: 'var(--surface-input)', border: '1px solid var(--hairline)', padding: '1.5rem' }}>
+              <h4 style={{ fontWeight: 800, color: 'var(--ink-primary)', margin: '0 0 0.5rem 0' }}>Rules Engine: {rulesConfig.rules_version}</h4>
+              <p style={{ fontSize: '0.875rem', color: 'var(--ink-secondary)', lineHeight: 1.6, margin: 0 }}>
                 Governs ladder promotion (2 consecutive correct), demotion (2 consecutive wrong), and topic question mix percentages.
               </p>
             </div>
-            <div style={{ backgroundColor: '#F8F8F6', border: '1px solid #D8DAD7', padding: '1.5rem' }}>
-              <h4 style={{ fontWeight: 800, color: '#17191C', margin: '0 0 0.5rem 0' }}>Hypothesis Mapping: {mappingConfig.mapping_version}</h4>
-              <p style={{ fontSize: '0.875rem', color: '#50545B', lineHeight: 1.6, margin: 0 }}>
+            <div style={{ backgroundColor: 'var(--surface-input)', border: '1px solid var(--hairline)', padding: '1.5rem' }}>
+              <h4 style={{ fontWeight: 800, color: 'var(--ink-primary)', margin: '0 0 0.5rem 0' }}>Hypothesis Mapping: {mappingConfig.mapping_version}</h4>
+              <p style={{ fontSize: '0.875rem', color: 'var(--ink-secondary)', lineHeight: 1.6, margin: 0 }}>
                 {mappingConfig.disclaimer}. O*NET career exploration vectors are experimental hypotheses subject to student feedback recalibration.
               </p>
             </div>

@@ -36,33 +36,33 @@ const NODE_TYPE_META = {
   recommended: {
     label: 'Recommended Path',
     shortLabel: 'Recommended',
-    bg: '#FEF3C7',
+    bg: 'rgba(245, 158, 11, 0.10)',
     color: '#B45309',
-    border: '#FCD34D',
+    border: 'rgba(245, 158, 11, 0.45)',
     dot: '#F59E0B',
   },
   alternative: {
     label: 'Alternative Option',
     shortLabel: 'Alternative',
-    bg: '#E0F2FE',
-    color: '#0369A1',
-    border: '#BAE6FD',
-    dot: '#0284C7',
+    bg: 'rgba(91, 108, 249, 0.10)',
+    color: 'var(--accent-indigo)',
+    border: 'rgba(91, 108, 249, 0.35)',
+    dot: 'var(--accent-indigo)',
   },
   good_to_know: {
     label: 'Good to Know',
     shortLabel: 'Good to Know',
-    bg: '#F3F4F6',
-    color: '#4B5563',
-    border: '#E5E7EB',
-    dot: '#6B7280',
+    bg: 'var(--surface-input)',
+    color: 'var(--ink-secondary)',
+    border: 'var(--hairline)',
+    dot: 'var(--ink-secondary)',
   },
 };
 
 const LEARNING_STATUS_OPTIONS = [
-  { key: 'to_learn', label: 'To Learn', color: '#475569', bg: '#FFFFFF', border: '#CBD5E1' },
-  { key: 'in_progress', label: 'In Progress', color: '#B45309', bg: '#FEF3C7', border: '#F59E0B' },
-  { key: 'done', label: 'Done', color: '#047857', bg: '#ECFDF5', border: '#10B981' },
+  { key: 'to_learn', label: 'To Learn', color: 'var(--ink-secondary)', bg: 'var(--surface-card)', border: 'var(--hairline)' },
+  { key: 'in_progress', label: 'In Progress', color: '#B45309', bg: 'rgba(245, 158, 11, 0.10)', border: '#F59E0B' },
+  { key: 'done', label: 'Done', color: '#047857', bg: 'rgba(16, 185, 129, 0.10)', border: '#10B981' },
 ];
 
 function getNodeTypeMeta(type) {
@@ -283,19 +283,19 @@ export default function Roadmap() {
     return (
       <div style={{
         minHeight: '100vh',
-        backgroundColor: '#F7F7F4',
+        backgroundColor: 'var(--surface-input)',
         padding: '5rem 1.5rem',
         textAlign: 'center',
-        fontFamily: "'Manrope', sans-serif"
+        fontFamily: 'var(--font-body)'
       }}>
-        <h2 style={{ fontSize: '2rem', marginBottom: '1.5rem', color: '#17191C' }}>Roadmap Not Found</h2>
+        <h2 style={{ fontSize: '2rem', marginBottom: '1.5rem', color: 'var(--ink-primary)' }}>Roadmap Not Found</h2>
         <Link 
           to="/domains" 
           style={{
             display: 'inline-flex',
             alignItems: 'center',
             padding: '0.85rem 2rem',
-            backgroundColor: '#17191C',
+            backgroundColor: 'var(--accent-indigo)',
             color: '#FFFFFF',
             textDecoration: 'none',
             fontWeight: 700
@@ -349,9 +349,9 @@ export default function Roadmap() {
   return (
     <div style={{
       minHeight: '100vh',
-      backgroundColor: '#F7F7F4',
-      color: '#17191C',
-      fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, sans-serif",
+      backgroundColor: 'var(--surface-input)',
+      color: 'var(--ink-primary)',
+      fontFamily: 'var(--font-body)',
       padding: '2.5rem 1.5rem 6rem'
     }}>
       <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
@@ -365,16 +365,16 @@ export default function Roadmap() {
           gap: '1rem',
           marginBottom: '2rem',
           fontSize: '1rem',
-          color: '#50545B'
+          color: 'var(--ink-secondary)'
         }}>
           <Link
             to="/results"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#50545B', textDecoration: 'none', fontWeight: 600 }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--ink-secondary)', textDecoration: 'none', fontWeight: 600 }}
           >
             <ChevronLeft size={16} />
             <span>Back to my result</span>
           </Link>
-          <span>Topics done: <strong style={{ color: '#17191C' }}>{doneNodesCount} of {flowNodes.length}</strong> ({flowProgressPct}%)</span>
+          <span>Topics done: <strong style={{ color: 'var(--ink-primary)' }}>{doneNodesCount} of {flowNodes.length}</strong> ({flowProgressPct}%)</span>
         </div>
 
         {/* 2. HERO HEADER */}
@@ -385,9 +385,9 @@ export default function Roadmap() {
             gap: '0.5rem',
             padding: '0.35rem 0.75rem',
             border: '1px solid #F59E0B',
-            backgroundColor: '#FEF3C7',
+            backgroundColor: 'rgba(245, 158, 11, 0.10)',
             color: '#B45309',
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: 'var(--font-mono)',
             fontSize: '0.75rem',
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
@@ -400,21 +400,21 @@ export default function Roadmap() {
           </div>
 
           <h1 style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: 'var(--font-display)',
             fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
             fontWeight: 800,
             lineHeight: 1,
             letterSpacing: '-0.02em',
             textTransform: 'uppercase',
             marginBottom: '0.75rem',
-            color: '#17191C'
+            color: 'var(--ink-primary)'
           }}>
             {domain.title} Developer Roadmap
           </h1>
 
           <p style={{
             fontSize: '1.0625rem',
-            color: '#50545B',
+            color: 'var(--ink-secondary)',
             maxWidth: '840px',
             lineHeight: 1.6,
             margin: '0 0 1.5rem 0'
@@ -429,16 +429,16 @@ export default function Roadmap() {
               flexWrap: 'wrap',
               gap: '0.75rem',
               marginBottom: '1.5rem',
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem'
             }}>
-              <span style={{ padding: '0.3rem 0.65rem', backgroundColor: '#FFFFFF', border: '1px solid #D8DAD7', color: '#17191C' }}>
+              <span style={{ padding: '0.3rem 0.65rem', backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', color: 'var(--ink-primary)' }}>
                 SOURCE A: <strong>{aiPersonalizedRoadmap.intelligenceSourcesUsed.sourceA_InitialDiagnostic.interestScore}% Initial Interest</strong>
               </span>
-              <span style={{ padding: '0.3rem 0.65rem', backgroundColor: '#FFFFFF', border: '1px solid #D8DAD7', color: '#0284C7' }}>
+              <span style={{ padding: '0.3rem 0.65rem', backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', color: 'var(--accent-indigo)' }}>
                 SOURCE B: <strong>{aiPersonalizedRoadmap.intelligenceSourcesUsed.sourceB_DomainAssessment.knowledgeScore}% Verified Knowledge</strong>
               </span>
-              <span style={{ padding: '0.3rem 0.65rem', backgroundColor: '#FFFFFF', border: '1px solid #D8DAD7', color: '#10B981' }}>
+              <span style={{ padding: '0.3rem 0.65rem', backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', color: '#10B981' }}>
                 SOURCE C: <strong>{aiPersonalizedRoadmap.studentAcademicProfile?.academicYear} (Sem {aiPersonalizedRoadmap.studentAcademicProfile?.currentSemester})</strong>
               </span>
             </div>
@@ -446,8 +446,8 @@ export default function Roadmap() {
 
           {/* Progress Bar Container */}
           <div style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #D8DAD7',
+            backgroundColor: 'var(--surface-card)',
+            border: '1px solid var(--hairline)',
             padding: '1.25rem 1.5rem',
             marginBottom: '2rem',
             borderRadius: '8px'
@@ -455,29 +455,29 @@ export default function Roadmap() {
             <div style={{
               display: 'flex',
               justifyContent: 'space-between',
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem',
               marginBottom: '0.6rem'
             }}>
-              <span style={{ color: '#17191C', fontWeight: 700 }}>
+              <span style={{ color: 'var(--ink-primary)', fontWeight: 700 }}>
                 {activeTab === 'visual_flow' ? 'ROADMAP TOPIC MASTERY' : 'CURRICULUM MILESTONE PROGRESSION'}
               </span>
-              <span style={{ color: '#E85D3F', fontWeight: 700 }}>
+              <span style={{ color: 'var(--accent-indigo)', fontWeight: 700 }}>
                 {activeTab === 'visual_flow' ? `${flowProgressPct}% COMPLETE (${doneNodesCount}/${flowNodes.length} Topics)` : `${progressPct}% COMPLETE (${completedSemesters.length}/8 Semesters)`}
               </span>
             </div>
-            <div style={{ width: '100%', height: '8px', backgroundColor: '#E8EAE6', overflow: 'hidden', borderRadius: '4px' }}>
+            <div style={{ width: '100%', height: '8px', backgroundColor: 'var(--hairline)', overflow: 'hidden', borderRadius: '4px' }}>
               <div style={{
                 width: `${activeTab === 'visual_flow' ? flowProgressPct : progressPct}%`,
                 height: '100%',
-                backgroundColor: '#E85D3F',
+                backgroundColor: 'var(--accent-indigo)',
                 transition: 'width 0.4s ease'
               }} />
             </div>
           </div>
 
           {/* THREE VIEW TABS */}
-          <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '2px solid #D8DAD7', paddingBottom: '0.5rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '2px solid var(--hairline)', paddingBottom: '0.5rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => setActiveTab('visual_flow')}
               style={{
@@ -485,19 +485,19 @@ export default function Roadmap() {
                 alignItems: 'center',
                 gap: '0.5rem',
                 padding: '0.65rem 1.5rem',
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: '1.1rem',
                 fontWeight: 800,
                 letterSpacing: '0.04em',
                 textTransform: 'uppercase',
                 border: 'none',
-                backgroundColor: activeTab === 'visual_flow' ? '#17191C' : '#FFFFFF',
-                color: activeTab === 'visual_flow' ? '#FFFFFF' : '#50545B',
+                backgroundColor: activeTab === 'visual_flow' ? 'var(--accent-indigo)' : 'var(--surface-card)',
+                color: activeTab === 'visual_flow' ? '#FFFFFF' : 'var(--ink-secondary)',
                 cursor: 'pointer',
                 borderRadius: '6px'
               }}
             >
-              <Sparkles size={16} color={activeTab === 'visual_flow' ? '#F59E0B' : '#50545B'} />
+              <Sparkles size={16} color={activeTab === 'visual_flow' ? '#F59E0B' : 'var(--ink-secondary)'} />
               <span>roadmap.sh Visual Path</span>
             </button>
 
@@ -508,14 +508,14 @@ export default function Roadmap() {
                 alignItems: 'center',
                 gap: '0.5rem',
                 padding: '0.65rem 1.5rem',
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: '1.1rem',
                 fontWeight: 800,
                 letterSpacing: '0.04em',
                 textTransform: 'uppercase',
                 border: 'none',
-                backgroundColor: activeTab === 'roadmap' ? '#17191C' : '#FFFFFF',
-                color: activeTab === 'roadmap' ? '#FFFFFF' : '#50545B',
+                backgroundColor: activeTab === 'roadmap' ? 'var(--accent-indigo)' : 'var(--surface-card)',
+                color: activeTab === 'roadmap' ? '#FFFFFF' : 'var(--ink-secondary)',
                 cursor: 'pointer',
                 borderRadius: '6px'
               }}
@@ -531,14 +531,14 @@ export default function Roadmap() {
                 alignItems: 'center',
                 gap: '0.5rem',
                 padding: '0.65rem 1.5rem',
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: '1.1rem',
                 fontWeight: 800,
                 letterSpacing: '0.04em',
                 textTransform: 'uppercase',
                 border: 'none',
-                backgroundColor: activeTab === 'trajectory' ? '#17191C' : '#FFFFFF',
-                color: activeTab === 'trajectory' ? '#FFFFFF' : '#50545B',
+                backgroundColor: activeTab === 'trajectory' ? 'var(--accent-indigo)' : 'var(--surface-card)',
+                color: activeTab === 'trajectory' ? '#FFFFFF' : 'var(--ink-secondary)',
                 cursor: 'pointer',
                 borderRadius: '6px'
               }}
@@ -561,15 +561,15 @@ export default function Roadmap() {
               alignItems: 'center',
               flexWrap: 'wrap',
               gap: '1rem',
-              backgroundColor: '#FFFFFF',
-              border: '1px solid #D8DAD7',
+              backgroundColor: 'var(--surface-card)',
+              border: '1px solid var(--hairline)',
               padding: '1rem 1.25rem',
               marginBottom: '2rem',
               borderRadius: '8px'
             }}>
               {/* Search Box */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: '260px', flex: 1 }}>
-                <Search size={16} color="#646A73" />
+                <Search size={16} color="var(--ink-secondary)" />
                 <input
                   type="text"
                   placeholder="Search topics (e.g. Python, Docker, SQL, Git)..."
@@ -580,19 +580,19 @@ export default function Roadmap() {
                     outline: 'none',
                     fontSize: '0.875rem',
                     width: '100%',
-                    fontFamily: "'Manrope', sans-serif"
+                    fontFamily: 'var(--font-body)'
                   }}
                 />
                 {searchQuery && (
                   <button onClick={() => setSearchQuery('')} style={{ border: 'none', background: 'transparent', cursor: 'pointer' }}>
-                    <X size={14} color="#646A73" />
+                    <X size={14} color="var(--ink-secondary)" />
                   </button>
                 )}
               </div>
 
               {/* Filter Pills */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-                <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', color: '#646A73', marginRight: '0.25rem' }}>FILTER:</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: 'var(--ink-secondary)', marginRight: '0.25rem' }}>FILTER:</span>
                 {[
                   { key: 'all', label: 'All' },
                   { key: 'recommended', label: '🌟 Recommended Only' },
@@ -606,11 +606,11 @@ export default function Roadmap() {
                     style={{
                       padding: '0.3rem 0.75rem',
                       fontSize: '0.75rem',
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: 'var(--font-mono)',
                       fontWeight: 700,
-                      border: filterType === f.key ? '1px solid #17191C' : '1px solid #E5E7EB',
-                      backgroundColor: filterType === f.key ? '#17191C' : '#FFFFFF',
-                      color: filterType === f.key ? '#FFFFFF' : '#4B5563',
+                      border: filterType === f.key ? '1px solid var(--accent-indigo)' : '1px solid var(--hairline)',
+                      backgroundColor: filterType === f.key ? 'var(--accent-indigo)' : 'var(--surface-card)',
+                      color: filterType === f.key ? '#FFFFFF' : 'var(--ink-secondary)',
                       cursor: 'pointer',
                       borderRadius: '9999px'
                     }}
@@ -623,10 +623,10 @@ export default function Roadmap() {
 
             {/* Dotted Canvas Flowchart Container */}
             <div style={{
-              background: 'radial-gradient(circle, #D8DAD7 1.5px, transparent 1.5px)',
+              background: 'radial-gradient(circle, var(--hairline) 1.5px, transparent 1.5px)',
               backgroundSize: '24px 24px',
-              backgroundColor: '#FDFDFB',
-              border: '1px solid #D8DAD7',
+              backgroundColor: 'var(--surface-input)',
+              border: '1px solid var(--hairline)',
               borderRadius: '12px',
               padding: '2.5rem 2rem',
               position: 'relative'
@@ -641,24 +641,24 @@ export default function Roadmap() {
                 flexWrap: 'wrap',
                 marginBottom: '2.5rem',
                 padding: '0.7rem 1.25rem',
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #E5E7EB',
+                backgroundColor: 'var(--surface-card)',
+                border: '1px solid var(--hairline)',
                 borderRadius: '10px',
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: 'var(--font-mono)',
                 fontSize: '0.75rem',
-                color: '#374151'
+                color: 'var(--ink-secondary)'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <span style={{ width: 9, height: 9, backgroundColor: '#F59E0B', borderRadius: '50%' }} />
-                  <span><strong style={{ color: '#17191C' }}>Recommended Path</strong> (Core sequence)</span>
+                  <span><strong style={{ color: 'var(--ink-primary)' }}>Recommended Path</strong> (Core sequence)</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ width: 9, height: 9, backgroundColor: '#0284C7', borderRadius: '50%' }} />
-                  <span><strong style={{ color: '#17191C' }}>Alternative Option</strong></span>
+                  <span style={{ width: 9, height: 9, backgroundColor: 'var(--accent-indigo)', borderRadius: '50%' }} />
+                  <span><strong style={{ color: 'var(--ink-primary)' }}>Alternative Option</strong></span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ width: 9, height: 9, backgroundColor: '#6B7280', borderRadius: '50%' }} />
-                  <span><strong style={{ color: '#17191C' }}>Good to Know</strong> (Flexible order)</span>
+                  <span style={{ width: 9, height: 9, backgroundColor: 'var(--ink-secondary)', borderRadius: '50%' }} />
+                  <span><strong style={{ color: 'var(--ink-primary)' }}>Good to Know</strong> (Flexible order)</span>
                 </div>
               </div>
 
@@ -690,9 +690,9 @@ export default function Roadmap() {
                             width: '34px',
                             height: '34px',
                             borderRadius: '50%',
-                            backgroundColor: stageAllDone ? '#047857' : '#17191C',
+                            backgroundColor: stageAllDone ? '#047857' : 'var(--accent-indigo)',
                             color: '#FFFFFF',
-                            fontFamily: "'DM Mono', monospace",
+                            fontFamily: 'var(--font-mono)',
                             fontSize: '0.875rem',
                             fontWeight: 800,
                             flexShrink: 0,
@@ -701,11 +701,11 @@ export default function Roadmap() {
                             {stageAllDone ? <Check size={16} /> : stageNum}
                           </div>
                           <h3 style={{
-                            fontFamily: "'Barlow Condensed', sans-serif",
+                            fontFamily: 'var(--font-display)',
                             fontSize: '1.65rem',
                             fontWeight: 800,
                             textTransform: 'uppercase',
-                            color: '#17191C',
+                            color: 'var(--ink-primary)',
                             margin: 0,
                             letterSpacing: '0.02em'
                           }}>
@@ -714,14 +714,14 @@ export default function Roadmap() {
                         </div>
 
                         <span style={{
-                          fontFamily: "'DM Mono', monospace",
+                          fontFamily: 'var(--font-mono)',
                           fontSize: '0.7rem',
                           fontWeight: 700,
                           padding: '0.25rem 0.65rem',
                           borderRadius: '9999px',
-                          backgroundColor: stageAllDone ? '#ECFDF5' : '#FFFFFF',
-                          color: stageAllDone ? '#047857' : '#64748B',
-                          border: stageAllDone ? '1px solid #A7F3D0' : '1px solid #E2E8F0'
+                          backgroundColor: stageAllDone ? 'rgba(16, 185, 129, 0.10)' : 'var(--surface-card)',
+                          color: stageAllDone ? '#047857' : 'var(--ink-secondary)',
+                          border: stageAllDone ? '1px solid rgba(16, 185, 129, 0.40)' : '1px solid var(--hairline)'
                         }}>
                           {stageDoneCount}/{stageData.nodes.length} DONE
                         </span>
@@ -731,7 +731,7 @@ export default function Roadmap() {
                       <div style={{
                         marginLeft: '16px',
                         paddingLeft: '1.5rem',
-                        borderLeft: `2px solid ${stageAllDone ? '#86EFAC' : '#E2E5E0'}`,
+                        borderLeft: `2px solid ${stageAllDone ? 'rgba(16, 185, 129, 0.40)' : 'var(--hairline)'}`,
                         display: 'grid',
                         gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
                         gap: '1.25rem',
@@ -754,8 +754,8 @@ export default function Roadmap() {
                               key={node.id}
                               onClick={() => setSelectedNode(node)}
                               style={{
-                                backgroundColor: '#FFFFFF',
-                                border: isDone ? '1.5px solid #10B981' : (isInProgress ? '1.5px solid #F59E0B' : (node.type === 'recommended' ? '1.5px solid #FCD34D' : '1px solid #D8DAD7')),
+                                backgroundColor: 'var(--surface-card)',
+                                border: isDone ? '1.5px solid #10B981' : (isInProgress ? '1.5px solid #F59E0B' : (node.type === 'recommended' ? '1.5px solid rgba(245, 158, 11, 0.45)' : '1px solid var(--hairline)')),
                                 borderRadius: '14px',
                                 padding: '1.25rem',
                                 boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
@@ -781,7 +781,7 @@ export default function Roadmap() {
                                   display: 'inline-flex',
                                   alignItems: 'center',
                                   gap: '0.35rem',
-                                  fontFamily: "'DM Mono', monospace",
+                                  fontFamily: 'var(--font-mono)',
                                   fontSize: '0.6875rem',
                                   fontWeight: 700,
                                   textTransform: 'uppercase',
@@ -807,16 +807,16 @@ export default function Roadmap() {
                                     borderRadius: '9999px',
                                     border: 'none',
                                     cursor: 'pointer',
-                                    fontFamily: "'DM Mono', monospace",
+                                    fontFamily: 'var(--font-mono)',
                                     fontSize: '0.6875rem',
                                     fontWeight: 800,
-                                    backgroundColor: isDone ? '#ECFDF5' : (isInProgress ? '#FEF3C7' : '#F1F5F9'),
-                                    color: isDone ? '#047857' : (isInProgress ? '#B45309' : '#64748B')
+                                    backgroundColor: isDone ? 'rgba(16, 185, 129, 0.10)' : (isInProgress ? 'rgba(245, 158, 11, 0.10)' : 'var(--surface-input)'),
+                                    color: isDone ? '#047857' : (isInProgress ? '#B45309' : 'var(--ink-secondary)')
                                   }}
                                 >
                                   {isDone && <Check size={12} color="#047857" />}
                                   {isInProgress && <Clock size={12} color="#B45309" />}
-                                  {!isDone && !isInProgress && <Circle size={12} color="#64748B" />}
+                                  {!isDone && !isInProgress && <Circle size={12} color="var(--ink-secondary)" />}
                                   <span>{isDone ? 'DONE' : (isInProgress ? 'IN PROGRESS' : 'TO LEARN')}</span>
                                 </button>
                               </div>
@@ -824,17 +824,17 @@ export default function Roadmap() {
                               {/* Title & Description */}
                               <div style={{ marginBottom: '1rem' }}>
                                 <h4 style={{
-                                  fontFamily: "'Manrope', sans-serif",
+                                  fontFamily: 'var(--font-body)',
                                   fontSize: '1.125rem',
                                   fontWeight: 800,
-                                  color: '#17191C',
+                                  color: 'var(--ink-primary)',
                                   margin: '0 0 0.4rem 0'
                                 }}>
                                   {node.title}
                                 </h4>
                                 <p style={{
                                   fontSize: '0.84rem',
-                                  color: '#50545B',
+                                  color: 'var(--ink-secondary)',
                                   lineHeight: 1.55,
                                   margin: 0,
                                   display: '-webkit-box',
@@ -851,7 +851,7 @@ export default function Roadmap() {
                                 <div style={{
                                   width: '100%',
                                   height: '4px',
-                                  backgroundColor: '#F1F5F9',
+                                  backgroundColor: 'var(--surface-input)',
                                   borderRadius: '9999px',
                                   overflow: 'hidden',
                                   marginBottom: '0.7rem'
@@ -859,7 +859,7 @@ export default function Roadmap() {
                                   <div style={{
                                     width: `${subProgressPct}%`,
                                     height: '100%',
-                                    backgroundColor: subProgressPct === 100 ? '#10B981' : '#E85D3F',
+                                    backgroundColor: subProgressPct === 100 ? '#10B981' : 'var(--accent-indigo)',
                                     transition: 'width 0.25s ease'
                                   }} />
                                 </div>
@@ -868,13 +868,13 @@ export default function Roadmap() {
                                   display: 'flex',
                                   alignItems: 'center',
                                   justifyContent: 'space-between',
-                                  fontFamily: "'DM Mono', monospace",
+                                  fontFamily: 'var(--font-mono)',
                                   fontSize: '0.6875rem'
                                 }}>
-                                  <span style={{ color: completedSubCount > 0 ? '#047857' : '#646A73', fontWeight: 700 }}>
+                                  <span style={{ color: completedSubCount > 0 ? '#047857' : 'var(--ink-secondary)', fontWeight: 700 }}>
                                     {completedSubCount} / {subtopics.length} CONCEPTS
                                   </span>
-                                  <span style={{ color: '#0284C7', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                                  <span style={{ color: 'var(--accent-indigo)', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
                                     OPEN GUIDE <ArrowRight size={12} />
                                   </span>
                                 </div>
@@ -918,8 +918,8 @@ export default function Roadmap() {
                 <div
                   key={semNum}
                   style={{
-                    backgroundColor: '#FFFFFF',
-                    border: isDone ? '2px solid #10B981' : (sem.isCurrentSemester ? '2px solid #E85D3F' : '1px solid #D8DAD7'),
+                    backgroundColor: 'var(--surface-card)',
+                    border: isDone ? '2px solid #10B981' : (sem.isCurrentSemester ? '2px solid var(--accent-indigo)' : '1px solid var(--hairline)'),
                     padding: '2rem 2.5rem',
                     boxShadow: '0 4px 20px rgba(0,0,0,0.03)',
                     position: 'relative',
@@ -935,33 +935,33 @@ export default function Roadmap() {
                     gap: '1rem',
                     marginBottom: '1.25rem',
                     paddingBottom: '1rem',
-                    borderBottom: '1px solid #E5E7EB'
+                    borderBottom: '1px solid var(--hairline)'
                   }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.35rem' }}>
                         <span style={{
-                          fontFamily: "'DM Mono', monospace",
+                          fontFamily: 'var(--font-mono)',
                           fontSize: '0.75rem',
                           fontWeight: 800,
-                          backgroundColor: '#17191C',
+                          backgroundColor: 'var(--accent-indigo)',
                           color: '#FFFFFF',
                           padding: '0.2rem 0.6rem',
                           borderRadius: '4px'
                         }}>
                           SEMESTER 0{semNum}
                         </span>
-                        <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.75rem', color: '#646A73' }}>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
                           {sem.year || (semNum <= 2 ? 'Year 1' : (semNum <= 4 ? 'Year 2' : (semNum <= 6 ? 'Year 3' : 'Year 4')))}
                         </span>
                         {sem.semesterPacing && (
                           <span style={{
-                            fontFamily: "'DM Mono', monospace",
+                            fontFamily: 'var(--font-mono)',
                             fontSize: '0.6875rem',
                             fontWeight: 700,
-                            backgroundColor: sem.semesterPacing.includes('Accelerated') ? '#ECFDF5' : '#F1F5F9',
-                            color: sem.semesterPacing.includes('Accelerated') ? '#047857' : '#475569',
+                            backgroundColor: sem.semesterPacing.includes('Accelerated') ? 'rgba(16, 185, 129, 0.10)' : 'var(--surface-input)',
+                            color: sem.semesterPacing.includes('Accelerated') ? '#047857' : 'var(--ink-secondary)',
                             padding: '0.15rem 0.5rem',
-                            border: '1px solid #CBD5E1',
+                            border: '1px solid var(--hairline)',
                             borderRadius: '4px'
                           }}>
                             {sem.semesterPacing.toUpperCase()}
@@ -970,11 +970,11 @@ export default function Roadmap() {
                       </div>
 
                       <h2 style={{
-                        fontFamily: "'Barlow Condensed', sans-serif",
+                        fontFamily: 'var(--font-display)',
                         fontSize: '2rem',
                         fontWeight: 800,
                         textTransform: 'uppercase',
-                        color: '#17191C',
+                        color: 'var(--ink-primary)',
                         margin: 0
                       }}>
                         {sem.title}
@@ -988,17 +988,17 @@ export default function Roadmap() {
                         alignItems: 'center',
                         gap: '0.4rem',
                         padding: '0.5rem 1rem',
-                        backgroundColor: isDone ? '#ECFDF5' : '#FFFFFF',
-                        color: isDone ? '#047857' : '#17191C',
-                        border: isDone ? '1px solid #10B981' : '1px solid #D8DAD7',
-                        fontFamily: "'DM Mono', monospace",
+                        backgroundColor: isDone ? 'rgba(16, 185, 129, 0.10)' : 'var(--surface-card)',
+                        color: isDone ? '#047857' : 'var(--ink-primary)',
+                        border: isDone ? '1px solid #10B981' : '1px solid var(--hairline)',
+                        fontFamily: 'var(--font-mono)',
                         fontSize: '0.75rem',
                         fontWeight: 700,
                         cursor: 'pointer',
                         borderRadius: '6px'
                       }}
                     >
-                      {isDone ? <Check size={14} color="#10B981" /> : <div style={{ width: 12, height: 12, border: '1px solid #646A73' }} />}
+                      {isDone ? <Check size={14} color="#10B981" /> : <div style={{ width: 12, height: 12, border: '1px solid var(--ink-secondary)' }} />}
                       <span>{isDone ? 'COMPLETED' : 'MARK AS COMPLETED'}</span>
                     </button>
                   </div>
@@ -1006,12 +1006,12 @@ export default function Roadmap() {
                   {/* Adaptation Note if Available */}
                   {sem.adaptationNote && (
                     <div style={{
-                      backgroundColor: '#F8F8F6',
-                      borderLeft: '3px solid #0284C7',
+                      backgroundColor: 'var(--surface-input)',
+                      borderLeft: '3px solid var(--accent-indigo)',
                       padding: '0.75rem 1rem',
                       marginBottom: '1.5rem',
                       fontSize: '0.8125rem',
-                      color: '#0369A1',
+                      color: 'var(--accent-indigo)',
                       lineHeight: 1.5
                     }}>
                       <strong>Adaptive Intelligence:</strong> {sem.adaptationNote}
@@ -1022,11 +1022,11 @@ export default function Roadmap() {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '1.5rem' }}>
                     
                     {/* 1. Learning Objectives */}
-                    <div style={{ backgroundColor: '#FAFAFA', padding: '1.25rem', border: '1px solid #E5E7EB', borderRadius: '6px' }}>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#E85D3F', marginBottom: '0.5rem' }}>
+                    <div style={{ backgroundColor: 'var(--surface-input)', padding: '1.25rem', border: '1px solid var(--hairline)', borderRadius: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: 'var(--accent-indigo)', marginBottom: '0.5rem' }}>
                         1. LEARNING OBJECTIVES
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: '#374151', lineHeight: 1.6 }}>
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
                         {(sem.learningObjectives || ['Master core domain fundamentals', 'Complete semester implementation labs']).map((obj, i) => (
                           <li key={i}>{obj}</li>
                         ))}
@@ -1034,11 +1034,11 @@ export default function Roadmap() {
                     </div>
 
                     {/* 2. Technical Subjects & Concepts */}
-                    <div style={{ backgroundColor: '#FAFAFA', padding: '1.25rem', border: '1px solid #E5E7EB', borderRadius: '6px' }}>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#0284C7', marginBottom: '0.5rem' }}>
+                    <div style={{ backgroundColor: 'var(--surface-input)', padding: '1.25rem', border: '1px solid var(--hairline)', borderRadius: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: 'var(--accent-indigo)', marginBottom: '0.5rem' }}>
                         2. TECHNICAL SUBJECTS & CONCEPTS
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: '#374151', lineHeight: 1.6 }}>
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
                         {(sem.technicalSubjects || [sem.course?.title || 'Core Domain Studies']).map((subj, i) => (
                           <li key={i}>{subj}</li>
                         ))}
@@ -1046,19 +1046,19 @@ export default function Roadmap() {
                     </div>
 
                     {/* 3. Required Tools & Languages */}
-                    <div style={{ backgroundColor: '#FAFAFA', padding: '1.25rem', border: '1px solid #E5E7EB', borderRadius: '6px' }}>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#10B981', marginBottom: '0.5rem' }}>
+                    <div style={{ backgroundColor: 'var(--surface-input)', padding: '1.25rem', border: '1px solid var(--hairline)', borderRadius: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: '#10B981', marginBottom: '0.5rem' }}>
                         3. PROGRAMMING LANGUAGES & TOOLS
                       </div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.4rem' }}>
                         {(sem.toolsAndLanguages || ['Python', 'Git', 'VS Code']).map((tool, i) => (
                           <span key={i} style={{
                             padding: '0.2rem 0.5rem',
-                            backgroundColor: '#FFFFFF',
-                            border: '1px solid #D8DAD7',
+                            backgroundColor: 'var(--surface-card)',
+                            border: '1px solid var(--hairline)',
                             fontSize: '0.75rem',
-                            fontFamily: "'DM Mono', monospace",
-                            color: '#17191C',
+                            fontFamily: 'var(--font-mono)',
+                            color: 'var(--ink-primary)',
                             borderRadius: '4px'
                           }}>
                             {tool}
@@ -1068,11 +1068,11 @@ export default function Roadmap() {
                     </div>
 
                     {/* 4. Domain-Specific Skills */}
-                    <div style={{ backgroundColor: '#FAFAFA', padding: '1.25rem', border: '1px solid #E5E7EB', borderRadius: '6px' }}>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#8B5CF6', marginBottom: '0.5rem' }}>
+                    <div style={{ backgroundColor: 'var(--surface-input)', padding: '1.25rem', border: '1px solid var(--hairline)', borderRadius: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: '#8B5CF6', marginBottom: '0.5rem' }}>
                         4. DOMAIN-SPECIFIC SKILLS
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: '#374151', lineHeight: 1.6 }}>
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
                         {(sem.domainSkills || ['Algorithmic Reasoning', 'System Design']).map((skill, i) => (
                           <li key={i}>{skill}</li>
                         ))}
@@ -1080,11 +1080,11 @@ export default function Roadmap() {
                     </div>
 
                     {/* 5. Recommended Courses & Resources */}
-                    <div style={{ backgroundColor: '#FAFAFA', padding: '1.25rem', border: '1px solid #E5E7EB', borderRadius: '6px' }}>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#D97706', marginBottom: '0.5rem' }}>
+                    <div style={{ backgroundColor: 'var(--surface-input)', padding: '1.25rem', border: '1px solid var(--hairline)', borderRadius: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: '#B45309', marginBottom: '0.5rem' }}>
                         5. RECOMMENDED COURSES & RESOURCES
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: '#374151', lineHeight: 1.6 }}>
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
                         {(sem.recommendedResources || [{ title: 'CS Foundation Course', type: 'Course' }]).map((res, i) => (
                           <li key={i}>
                             <strong>{res.title || res}</strong> {res.type && `(${res.type})`}
@@ -1094,24 +1094,24 @@ export default function Roadmap() {
                     </div>
 
                     {/* 6. Practical Projects & Milestones */}
-                    <div style={{ backgroundColor: '#FAFAFA', padding: '1.25rem', border: '1px solid #E5E7EB', borderRadius: '6px' }}>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#DC2626', marginBottom: '0.5rem' }}>
+                    <div style={{ backgroundColor: 'var(--surface-input)', padding: '1.25rem', border: '1px solid var(--hairline)', borderRadius: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: '#DC2626', marginBottom: '0.5rem' }}>
                         6. PRACTICAL IMPLEMENTATION PROJECTS
                       </div>
                       {(sem.practicalProjects || [{ title: 'Semester Capstone Prototype', description: 'Functional implementation' }]).map((proj, i) => (
-                        <div key={i} style={{ marginBottom: '0.5rem', fontSize: '0.8125rem', color: '#374151' }}>
+                        <div key={i} style={{ marginBottom: '0.5rem', fontSize: '0.8125rem', color: 'var(--ink-secondary)' }}>
                           <strong>{proj.title || proj}</strong>
-                          {proj.description && <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.75rem', color: '#646A73' }}>{proj.description}</p>}
+                          {proj.description && <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>{proj.description}</p>}
                         </div>
                       ))}
                     </div>
 
                     {/* 7. DSA & Core CS Preparation */}
-                    <div style={{ backgroundColor: '#FAFAFA', padding: '1.25rem', border: '1px solid #E5E7EB', borderRadius: '6px' }}>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#059669', marginBottom: '0.5rem' }}>
+                    <div style={{ backgroundColor: 'var(--surface-input)', padding: '1.25rem', border: '1px solid var(--hairline)', borderRadius: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: '#047857', marginBottom: '0.5rem' }}>
                         7. DSA & CORE CS PREPARATION
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: '#374151', lineHeight: 1.6 }}>
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
                         {(sem.dsaAndCoreCS || ['Arrays & Strings', 'Big-O Complexity']).map((dsa, i) => (
                           <li key={i}>{dsa}</li>
                         ))}
@@ -1119,11 +1119,11 @@ export default function Roadmap() {
                     </div>
 
                     {/* 8. Internship & Placement Milestones */}
-                    <div style={{ backgroundColor: '#FAFAFA', padding: '1.25rem', border: '1px solid #E5E7EB', borderRadius: '6px' }}>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#2563EB', marginBottom: '0.5rem' }}>
+                    <div style={{ backgroundColor: 'var(--surface-input)', padding: '1.25rem', border: '1px solid var(--hairline)', borderRadius: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: 'var(--accent-indigo)', marginBottom: '0.5rem' }}>
                         8. INTERNSHIP & CAREER TARGETS
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: '#374151', lineHeight: 1.6 }}>
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
                         {(sem.internshipPlacementMilestones || ['Update GitHub with semester lab projects', 'Solve 50 LeetCode problems']).map((car, i) => (
                           <li key={i}>{car}</li>
                         ))}
@@ -1131,11 +1131,11 @@ export default function Roadmap() {
                     </div>
 
                     {/* 9. Expected Outcomes & Criteria */}
-                    <div style={{ backgroundColor: '#FAFAFA', padding: '1.25rem', border: '1px solid #E5E7EB', borderRadius: '6px' }}>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#475569', marginBottom: '0.5rem' }}>
+                    <div style={{ backgroundColor: 'var(--surface-input)', padding: '1.25rem', border: '1px solid var(--hairline)', borderRadius: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: 'var(--ink-secondary)', marginBottom: '0.5rem' }}>
                         9. MEASURABLE OUTCOMES
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: '#374151', lineHeight: 1.6 }}>
+                      <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.8125rem', color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
                         {(sem.expectedOutcomes || ['Working project demo committed to GitHub', 'Passing grade in domain course']).map((out, i) => (
                           <li key={i}>{out}</li>
                         ))}
@@ -1154,17 +1154,17 @@ export default function Roadmap() {
         {activeTab === 'trajectory' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <div style={{
-              backgroundColor: '#FFFFFF',
-              border: '1px solid #D8DAD7',
+              backgroundColor: 'var(--surface-card)',
+              border: '1px solid var(--hairline)',
               padding: '1.5rem',
               borderRadius: '8px'
             }}>
               <h3 style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: '1.5rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
-                color: '#17191C',
+                color: 'var(--ink-primary)',
                 margin: '0 0 1rem 0'
               }}>
                 Four-Year Placement & Capstone Trajectory
@@ -1177,19 +1177,19 @@ export default function Roadmap() {
                   { phase: 'Year 3 (Sem 5-6)', focus: 'Summer Internship & High-Impact Open Source Portfolio', status: completedSemesters.length >= 6 ? 'Achieved' : 'Upcoming' },
                   { phase: 'Year 4 (Sem 7-8)', focus: 'Campus Placements, System Design & Capstone Launch', status: completedSemesters.length >= 8 ? 'Achieved' : 'Upcoming' }
                 ]).map((car, i) => (
-                  <div key={i} style={{ padding: '1rem', border: '1px solid #E5E7EB', backgroundColor: '#FBFBF9', borderRadius: '6px' }}>
+                  <div key={i} style={{ padding: '1rem', border: '1px solid var(--hairline)', backgroundColor: 'var(--surface-input)', borderRadius: '6px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                      <strong style={{ fontSize: '0.875rem', color: '#17191C' }}>{car.phase}</strong>
+                      <strong style={{ fontSize: '0.875rem', color: 'var(--ink-primary)' }}>{car.phase}</strong>
                       <span style={{
                         fontSize: '0.6875rem',
                         fontWeight: 800,
-                        fontFamily: "'DM Mono', monospace",
-                        color: car.status === 'Achieved' ? '#047857' : (car.status === 'In Progress' ? '#B45309' : '#64748B')
+                        fontFamily: 'var(--font-mono)',
+                        color: car.status === 'Achieved' ? '#047857' : (car.status === 'In Progress' ? '#B45309' : 'var(--ink-secondary)')
                       }}>
                         {car.status}
                       </span>
                     </div>
-                    <p style={{ margin: 0, fontSize: '0.75rem', color: '#50545B', lineHeight: 1.4 }}>{car.focus}</p>
+                    <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--ink-secondary)', lineHeight: 1.4 }}>{car.focus}</p>
                   </div>
                 ))}
               </div>
@@ -1215,20 +1215,20 @@ export default function Roadmap() {
                 <div
                   key={traj.id}
                   style={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #D8DAD7',
+                    backgroundColor: 'var(--surface-card)',
+                    border: '1px solid var(--hairline)',
                     padding: '1.5rem',
                     borderRadius: '8px'
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.75rem', fontWeight: 800, backgroundColor: '#17191C', color: '#FFFFFF', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: 800, backgroundColor: 'var(--accent-indigo)', color: '#FFFFFF', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
                         SEM {traj.semesterNum}
                       </span>
-                      <strong style={{ fontSize: '1.05rem', color: '#17191C' }}>{traj.semesterTitle}</strong>
+                      <strong style={{ fontSize: '1.05rem', color: 'var(--ink-primary)' }}>{traj.semesterTitle}</strong>
                     </div>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.75rem', color: '#646A73' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
                       {traj.academicYear}
                     </span>
                   </div>
@@ -1247,8 +1247,8 @@ export default function Roadmap() {
                             alignItems: 'center',
                             gap: '0.75rem',
                             padding: '0.65rem 0.85rem',
-                            backgroundColor: isChecked ? '#F0FDF4' : '#F9FAFB',
-                            border: isChecked ? '1px solid #86EFAC' : '1px solid #E5E7EB',
+                            backgroundColor: isChecked ? 'rgba(16, 185, 129, 0.10)' : 'var(--surface-input)',
+                            border: isChecked ? '1px solid rgba(16, 185, 129, 0.40)' : '1px solid var(--hairline)',
                             borderRadius: '6px',
                             cursor: 'pointer'
                           }}
@@ -1257,18 +1257,18 @@ export default function Roadmap() {
                             width: '18px',
                             height: '18px',
                             borderRadius: '4px',
-                            border: isChecked ? '2px solid #10B981' : '2px solid #9CA3AF',
-                            backgroundColor: isChecked ? '#10B981' : '#FFFFFF',
+                            border: isChecked ? '2px solid #10B981' : '2px solid var(--ink-secondary)',
+                            backgroundColor: isChecked ? '#10B981' : 'var(--surface-card)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center'
                           }}>
                             {isChecked && <Check size={12} color="#FFFFFF" />}
                           </div>
-                          <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.6875rem', fontWeight: 800, color: '#646A73', minWidth: '130px' }}>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', fontWeight: 800, color: 'var(--ink-secondary)', minWidth: '130px' }}>
                             [{km.type.toUpperCase()}]
                           </span>
-                          <span style={{ fontSize: '0.8125rem', color: isChecked ? '#047857' : '#1F2937', textDecoration: isChecked ? 'line-through' : 'none' }}>
+                          <span style={{ fontSize: '0.8125rem', color: isChecked ? '#047857' : 'var(--ink-primary)', textDecoration: isChecked ? 'line-through' : 'none' }}>
                             {km.text}
                           </span>
                         </div>
@@ -1325,7 +1325,7 @@ function TopicGuideModal({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.56)',
+        backgroundColor: 'rgba(15, 23, 42, 0.45)',
         backdropFilter: 'blur(6px)',
         display: 'flex',
         justifyContent: 'center',
@@ -1341,7 +1341,7 @@ function TopicGuideModal({
         aria-labelledby="topic-guide-title"
         onClick={(e) => e.stopPropagation()}
         style={{
-          backgroundColor: '#FFFFFF',
+          backgroundColor: 'var(--surface-card)',
           width: '100%',
           maxWidth: '780px',
           maxHeight: '90vh',
@@ -1350,8 +1350,8 @@ function TopicGuideModal({
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
-          border: '1px solid #D8DAD7',
-          fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, sans-serif",
+          border: '1px solid var(--hairline)',
+          fontFamily: 'var(--font-body)',
           animation: 'drawerSlideIn 0.22s ease-out',
         }}
       >
@@ -1359,12 +1359,12 @@ function TopicGuideModal({
         <div
           style={{
             padding: '1.35rem 1.75rem',
-            borderBottom: '1px solid #E5E7EB',
+            borderBottom: '1px solid var(--hairline)',
             display: 'flex',
             alignItems: 'flex-start',
             justifyContent: 'space-between',
             gap: '1rem',
-            backgroundColor: '#FBFBF9',
+            backgroundColor: 'var(--surface-input)',
           }}
         >
           <div style={{ minWidth: 0 }}>
@@ -1382,7 +1382,7 @@ function TopicGuideModal({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.35rem',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: 'var(--font-mono)',
                   fontSize: '0.6875rem',
                   fontWeight: 700,
                   textTransform: 'uppercase',
@@ -1409,17 +1409,17 @@ function TopicGuideModal({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.35rem',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: 'var(--font-mono)',
                   fontSize: '0.72rem',
                   fontWeight: 600,
-                  color: '#475569',
-                  backgroundColor: '#F1F5F9',
+                  color: 'var(--ink-secondary)',
+                  backgroundColor: 'var(--surface-input)',
                   padding: '0.22rem 0.6rem',
                   borderRadius: '6px',
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid var(--hairline)',
                 }}
               >
-                <strong style={{ color: '#17191C' }}>Stage {node.stage}</strong>
+                <strong style={{ color: 'var(--ink-primary)' }}>Stage {node.stage}</strong>
                 <span>·</span>
                 <span>{node.stageTitle}</span>
               </span>
@@ -1428,12 +1428,12 @@ function TopicGuideModal({
             <h2
               id="topic-guide-title"
               style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(1.65rem, 3vw, 2.15rem)',
                 fontWeight: 800,
                 textTransform: 'uppercase',
                 letterSpacing: '0.01em',
-                color: '#17191C',
+                color: 'var(--ink-primary)',
                 lineHeight: 1.1,
                 margin: 0,
               }}
@@ -1445,12 +1445,12 @@ function TopicGuideModal({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
             <span
               style={{
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: 'var(--font-mono)',
                 fontSize: '0.6875rem',
                 fontWeight: 700,
-                color: '#64748B',
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #D8DAD7',
+                color: 'var(--ink-secondary)',
+                backgroundColor: 'var(--surface-card)',
+                border: '1px solid var(--hairline)',
                 borderRadius: '6px',
                 padding: '0.2rem 0.45rem',
               }}
@@ -1462,8 +1462,8 @@ function TopicGuideModal({
               onClick={onClose}
               aria-label="Close topic guide"
               style={{
-                background: '#FFFFFF',
-                border: '1px solid #D8DAD7',
+                background: 'var(--surface-card)',
+                border: '1px solid var(--hairline)',
                 width: '34px',
                 height: '34px',
                 borderRadius: '50%',
@@ -1471,7 +1471,7 @@ function TopicGuideModal({
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                color: '#374151',
+                color: 'var(--ink-secondary)',
               }}
             >
               <X size={17} />
@@ -1497,21 +1497,21 @@ function TopicGuideModal({
               justifyContent: 'space-between',
               flexWrap: 'wrap',
               gap: '1rem',
-              backgroundColor: '#F8FAFC',
+              backgroundColor: 'var(--surface-input)',
               padding: '1rem 1.25rem',
               borderRadius: '12px',
-              border: '1px solid #E2E8F0',
+              border: '1px solid var(--hairline)',
             }}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
               <span
                 style={{
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: 'var(--font-mono)',
                   fontSize: '0.6875rem',
                   fontWeight: 800,
                   textTransform: 'uppercase',
                   letterSpacing: '0.06em',
-                  color: '#475569',
+                  color: 'var(--ink-secondary)',
                 }}
               >
                 Learning Status
@@ -1520,7 +1520,7 @@ function TopicGuideModal({
                 style={{
                   display: 'inline-flex',
                   padding: '0.22rem',
-                  backgroundColor: '#E2E8F0',
+                  backgroundColor: 'var(--hairline)',
                   borderRadius: '8px',
                   gap: '0.22rem',
                 }}
@@ -1537,8 +1537,8 @@ function TopicGuideModal({
                         borderRadius: '6px',
                         border: isCurrent ? `1px solid ${opt.border}` : '1px solid transparent',
                         backgroundColor: isCurrent ? opt.bg : 'transparent',
-                        color: isCurrent ? opt.color : '#475569',
-                        fontFamily: "'DM Mono', monospace",
+                        color: isCurrent ? opt.color : 'var(--ink-secondary)',
+                        fontFamily: 'var(--font-mono)',
                         fontSize: '0.75rem',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -1566,10 +1566,10 @@ function TopicGuideModal({
                 >
                   <span
                     style={{
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: 'var(--font-mono)',
                       fontSize: '0.72rem',
                       fontWeight: 700,
-                      color: '#334155',
+                      color: 'var(--ink-secondary)',
                     }}
                   >
                     {completedCount} / {subtopics.length} concepts mastered
@@ -1581,10 +1581,10 @@ function TopicGuideModal({
                       border: 'none',
                       background: 'transparent',
                       padding: 0,
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: 'var(--font-mono)',
                       fontSize: '0.72rem',
                       fontWeight: 800,
-                      color: '#0284C7',
+                      color: 'var(--accent-indigo)',
                       cursor: 'pointer',
                       textDecoration: 'underline',
                     }}
@@ -1596,7 +1596,7 @@ function TopicGuideModal({
                   style={{
                     width: '100%',
                     height: '6px',
-                    backgroundColor: '#E2E8F0',
+                    backgroundColor: 'var(--hairline)',
                     borderRadius: '9999px',
                     overflow: 'hidden',
                   }}
@@ -1605,7 +1605,7 @@ function TopicGuideModal({
                     style={{
                       width: `${subProgressPct}%`,
                       height: '100%',
-                      backgroundColor: subProgressPct === 100 ? '#10B981' : '#E85D3F',
+                      backgroundColor: subProgressPct === 100 ? '#10B981' : 'var(--accent-indigo)',
                       transition: 'width 0.25s ease',
                     }}
                   />
@@ -1624,8 +1624,8 @@ function TopicGuideModal({
           >
             <div
               style={{
-                backgroundColor: '#FAF9F6',
-                border: '1px solid #E6E4DD',
+                backgroundColor: 'var(--surface-input)',
+                border: '1px solid var(--hairline)',
                 borderRadius: '12px',
                 padding: '1.1rem 1.25rem',
               }}
@@ -1643,8 +1643,8 @@ function TopicGuideModal({
                     width: '28px',
                     height: '28px',
                     borderRadius: '8px',
-                    backgroundColor: '#E0F2FE',
-                    color: '#0284C7',
+                    backgroundColor: 'rgba(91, 108, 249, 0.10)',
+                    color: 'var(--accent-indigo)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -1657,7 +1657,7 @@ function TopicGuideModal({
                     margin: 0,
                     fontSize: '0.875rem',
                     fontWeight: 800,
-                    color: '#17191C',
+                    color: 'var(--ink-primary)',
                   }}
                 >
                   What is this topic?
@@ -1666,7 +1666,7 @@ function TopicGuideModal({
               <p
                 style={{
                   fontSize: '0.9rem',
-                  color: '#374151',
+                  color: 'var(--ink-secondary)',
                   lineHeight: 1.6,
                   margin: 0,
                 }}
@@ -1677,8 +1677,8 @@ function TopicGuideModal({
 
             <div
               style={{
-                backgroundColor: '#F0FDF7',
-                border: '1px solid #BBF7D0',
+                backgroundColor: 'rgba(16, 185, 129, 0.10)',
+                border: '1px solid rgba(16, 185, 129, 0.40)',
                 borderRadius: '12px',
                 padding: '1.1rem 1.25rem',
               }}
@@ -1696,7 +1696,7 @@ function TopicGuideModal({
                     width: '28px',
                     height: '28px',
                     borderRadius: '8px',
-                    backgroundColor: '#DCFCE7',
+                    backgroundColor: 'rgba(16, 185, 129, 0.10)',
                     color: '#047857',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -1710,7 +1710,7 @@ function TopicGuideModal({
                     margin: 0,
                     fontSize: '0.875rem',
                     fontWeight: 800,
-                    color: '#065F46',
+                    color: '#047857',
                   }}
                 >
                   Why it matters in industry
@@ -1719,7 +1719,7 @@ function TopicGuideModal({
               <p
                 style={{
                   fontSize: '0.9rem',
-                  color: '#1F2937',
+                  color: 'var(--ink-primary)',
                   lineHeight: 1.6,
                   margin: 0,
                 }}
@@ -1743,12 +1743,12 @@ function TopicGuideModal({
               <h4
                 style={{
                   margin: 0,
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: 'var(--font-mono)',
                   fontSize: '0.75rem',
                   fontWeight: 800,
                   textTransform: 'uppercase',
                   letterSpacing: '0.05em',
-                  color: '#17191C',
+                  color: 'var(--ink-primary)',
                 }}
               >
                 Key Skills &amp; Concepts Checklist
@@ -1758,13 +1758,13 @@ function TopicGuideModal({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.3rem',
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: 'var(--font-mono)',
                   fontSize: '0.7rem',
                   fontWeight: 700,
                   padding: '0.2rem 0.55rem',
                   borderRadius: '9999px',
-                  backgroundColor: allSubtopicsChecked ? '#ECFDF5' : '#F1F5F9',
-                  color: allSubtopicsChecked ? '#047857' : '#475569',
+                  backgroundColor: allSubtopicsChecked ? 'rgba(16, 185, 129, 0.10)' : 'var(--surface-input)',
+                  color: allSubtopicsChecked ? '#047857' : 'var(--ink-secondary)',
                 }}
               >
                 <CheckCircle2 size={12} />
@@ -1792,8 +1792,8 @@ function TopicGuideModal({
                       justifyContent: 'space-between',
                       gap: '0.75rem',
                       padding: '0.72rem 0.95rem',
-                      backgroundColor: checked ? '#F0FDF4' : '#FFFFFF',
-                      border: checked ? '1px solid #86EFAC' : '1px solid #E2E8F0',
+                      backgroundColor: checked ? 'rgba(16, 185, 129, 0.10)' : 'var(--surface-card)',
+                      border: checked ? '1px solid rgba(16, 185, 129, 0.40)' : '1px solid var(--hairline)',
                       borderRadius: '10px',
                       cursor: 'pointer',
                       transition: 'background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease',
@@ -1811,8 +1811,8 @@ function TopicGuideModal({
                           width: '20px',
                           height: '20px',
                           borderRadius: '6px',
-                          border: checked ? '2px solid #10B981' : '2px solid #94A3B8',
-                          backgroundColor: checked ? '#10B981' : '#FFFFFF',
+                          border: checked ? '2px solid #10B981' : '2px solid var(--ink-secondary)',
+                          backgroundColor: checked ? '#10B981' : 'var(--surface-card)',
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1824,10 +1824,10 @@ function TopicGuideModal({
                       </span>
                       <span
                         style={{
-                          fontFamily: "'DM Mono', monospace",
+                          fontFamily: 'var(--font-mono)',
                           fontSize: '0.7rem',
                           fontWeight: 700,
-                          color: checked ? '#047857' : '#94A3B8',
+                          color: checked ? '#047857' : 'var(--ink-secondary)',
                           flexShrink: 0,
                         }}
                       >
@@ -1836,7 +1836,7 @@ function TopicGuideModal({
                       <span
                         style={{
                           fontSize: '0.885rem',
-                          color: checked ? '#065F46' : '#1F2937',
+                          color: checked ? '#047857' : 'var(--ink-primary)',
                           textDecoration: checked ? 'line-through' : 'none',
                           fontWeight: checked ? 600 : 500,
                         }}
@@ -1848,11 +1848,11 @@ function TopicGuideModal({
                     {checked && (
                       <span
                         style={{
-                          fontFamily: "'DM Mono', monospace",
+                          fontFamily: 'var(--font-mono)',
                           fontSize: '0.68rem',
                           fontWeight: 700,
                           color: '#047857',
-                          backgroundColor: '#DCFCE7',
+                          backgroundColor: 'rgba(16, 185, 129, 0.10)',
                           padding: '0.15rem 0.45rem',
                           borderRadius: '4px',
                           flexShrink: 0,
@@ -1899,7 +1899,7 @@ function TopicGuideModal({
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.35rem',
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: 'var(--font-mono)',
                       fontSize: '0.72rem',
                       fontWeight: 700,
                       color: '#38BDF8',
@@ -1911,10 +1911,10 @@ function TopicGuideModal({
                 </div>
                 <span
                   style={{
-                    fontFamily: "'DM Mono', monospace",
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '0.68rem',
                     fontWeight: 700,
-                    color: '#94A3B8',
+                    color: 'rgba(235, 242, 255, 0.92)',
                     textTransform: 'uppercase',
                   }}
                 >
@@ -1922,7 +1922,7 @@ function TopicGuideModal({
                 </span>
               </div>
               <div style={{ padding: '1.1rem 1.25rem' }}>
-                <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.65, color: '#E2E8F0' }}>
+                <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.65, color: 'rgba(226, 233, 255, 0.88)' }}>
                   {node.challenge}
                 </p>
               </div>
@@ -1943,21 +1943,21 @@ function TopicGuideModal({
                 <h4
                   style={{
                     margin: 0,
-                    fontFamily: "'DM Mono', monospace",
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '0.75rem',
                     fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: '0.05em',
-                    color: '#17191C',
+                    color: 'var(--ink-primary)',
                   }}
                 >
                   Curated Free Resources
                 </h4>
                 <span
                   style={{
-                    fontFamily: "'DM Mono', monospace",
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '0.7rem',
-                    color: '#64748B',
+                    color: 'var(--ink-secondary)',
                     fontWeight: 700,
                   }}
                 >
@@ -1984,20 +1984,20 @@ function TopicGuideModal({
                       justifyContent: 'space-between',
                       gap: '0.55rem',
                       padding: '0.9rem 1rem',
-                      backgroundColor: '#FFFFFF',
-                      border: '1px solid #D8DAD7',
+                      backgroundColor: 'var(--surface-card)',
+                      border: '1px solid var(--hairline)',
                       borderRadius: '10px',
                       textDecoration: 'none',
-                      color: '#17191C',
+                      color: 'var(--ink-primary)',
                       transition: 'border-color 0.15s ease, background-color 0.15s ease',
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = '#0284C7';
-                      e.currentTarget.style.backgroundColor = '#F0F9FF';
+                      e.currentTarget.style.borderColor = 'var(--accent-indigo)';
+                      e.currentTarget.style.backgroundColor = 'rgba(91, 108, 249, 0.10)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = '#D8DAD7';
-                      e.currentTarget.style.backgroundColor = '#FFFFFF';
+                      e.currentTarget.style.borderColor = 'var(--hairline)';
+                      e.currentTarget.style.backgroundColor = 'var(--surface-card)';
                     }}
                   >
                     <div
@@ -2010,11 +2010,11 @@ function TopicGuideModal({
                     >
                       <span
                         style={{
-                          fontFamily: "'DM Mono', monospace",
+                          fontFamily: 'var(--font-mono)',
                           fontSize: '0.6875rem',
                           padding: '0.18rem 0.5rem',
-                          backgroundColor: '#F1F5F9',
-                          color: '#475569',
+                          backgroundColor: 'var(--surface-input)',
+                          color: 'var(--ink-secondary)',
                           borderRadius: '5px',
                           fontWeight: 700,
                         }}
@@ -2026,8 +2026,8 @@ function TopicGuideModal({
                           width: '26px',
                           height: '26px',
                           borderRadius: '6px',
-                          backgroundColor: '#E0F2FE',
-                          color: '#0284C7',
+                          backgroundColor: 'rgba(91, 108, 249, 0.10)',
+                          color: 'var(--accent-indigo)',
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -2038,14 +2038,14 @@ function TopicGuideModal({
                     </div>
 
                     <div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#17191C', marginBottom: '0.2rem' }}>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--ink-primary)', marginBottom: '0.2rem' }}>
                         {res.title}
                       </div>
                       <div
                         style={{
-                          fontFamily: "'DM Mono', monospace",
+                          fontFamily: 'var(--font-mono)',
                           fontSize: '0.72rem',
-                          color: '#64748B',
+                          color: 'var(--ink-secondary)',
                         }}
                       >
                         {getHostLabel(res.url)}
@@ -2062,8 +2062,8 @@ function TopicGuideModal({
         <div
           style={{
             padding: '0.95rem 1.75rem',
-            backgroundColor: '#FBFBF9',
-            borderTop: '1px solid #E5E7EB',
+            backgroundColor: 'var(--surface-input)',
+            borderTop: '1px solid var(--hairline)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -2083,10 +2083,10 @@ function TopicGuideModal({
                 gap: '0.35rem',
                 padding: '0.5rem 0.9rem',
                 borderRadius: '8px',
-                border: '1px solid #D8DAD7',
-                backgroundColor: prevNode ? '#FFFFFF' : '#F3F4F6',
-                color: prevNode ? '#17191C' : '#9CA3AF',
-                fontFamily: "'DM Mono', monospace",
+                border: '1px solid var(--hairline)',
+                backgroundColor: prevNode ? 'var(--surface-card)' : 'var(--surface-input)',
+                color: prevNode ? 'var(--ink-primary)' : 'var(--ink-secondary)',
+                fontFamily: 'var(--font-mono)',
                 fontSize: '0.75rem',
                 fontWeight: 700,
                 cursor: prevNode ? 'pointer' : 'not-allowed',
@@ -2107,10 +2107,10 @@ function TopicGuideModal({
                 gap: '0.35rem',
                 padding: '0.5rem 0.9rem',
                 borderRadius: '8px',
-                border: '1px solid #D8DAD7',
-                backgroundColor: nextNode ? '#FFFFFF' : '#F3F4F6',
-                color: nextNode ? '#17191C' : '#9CA3AF',
-                fontFamily: "'DM Mono', monospace",
+                border: '1px solid var(--hairline)',
+                backgroundColor: nextNode ? 'var(--surface-card)' : 'var(--surface-input)',
+                color: nextNode ? 'var(--ink-primary)' : 'var(--ink-secondary)',
+                fontFamily: 'var(--font-mono)',
                 fontSize: '0.75rem',
                 fontWeight: 700,
                 cursor: nextNode ? 'pointer' : 'not-allowed',
@@ -2123,9 +2123,9 @@ function TopicGuideModal({
             {currentIdx !== -1 && (
               <span
                 style={{
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: 'var(--font-mono)',
                   fontSize: '0.72rem',
-                  color: '#64748B',
+                  color: 'var(--ink-secondary)',
                   marginLeft: '0.25rem',
                 }}
               >
@@ -2139,11 +2139,11 @@ function TopicGuideModal({
             onClick={onClose}
             style={{
               padding: '0.6rem 1.4rem',
-              backgroundColor: '#17191C',
+              backgroundColor: 'var(--accent-indigo)',
               color: '#FFFFFF',
               border: 'none',
               borderRadius: '8px',
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: 'var(--font-mono)',
               fontSize: '0.8125rem',
               fontWeight: 700,
               cursor: 'pointer',

@@ -46,23 +46,23 @@ export default function CareerFinder() {
     return (
       <div style={{
         minHeight: '100vh',
-        backgroundColor: '#F7F7F4',
-        color: '#17191C',
-        fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, sans-serif",
+        backgroundColor: 'var(--surface-input)',
+        color: 'var(--ink-primary)',
+        fontFamily: 'var(--font-body)',
         padding: '3rem 1.5rem 6rem'
       }}>
         <div style={{ maxWidth: '820px', margin: '0 auto', textAlign: 'center' }}>
           <div style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #D8DAD7',
+            backgroundColor: 'var(--surface-card)',
+            border: '1px solid var(--hairline)',
             padding: '4rem 2.5rem'
           }}>
             <div style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem',
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
-              color: '#E85D3F',
+              color: 'var(--accent-indigo)',
               fontWeight: 700,
               marginBottom: '1.5rem'
             }}>
@@ -72,18 +72,18 @@ export default function CareerFinder() {
             <div style={{ fontSize: '4.5rem', marginBottom: '1.5rem' }}>{finalDomain.icon}</div>
             
             <h1 style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.5rem, 5vw, 4rem)',
               fontWeight: 800,
               textTransform: 'uppercase',
-              color: '#17191C',
+              color: 'var(--ink-primary)',
               margin: '0 0 1rem 0'
             }}>
               {finalDomain.name}
             </h1>
 
             <p style={{
-              color: '#50545B',
+              color: 'var(--ink-secondary)',
               fontSize: '1.125rem',
               lineHeight: 1.7,
               maxWidth: '620px',
@@ -99,25 +99,25 @@ export default function CareerFinder() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.65rem',
-                  backgroundColor: '#17191C',
+                  backgroundColor: 'var(--accent-indigo)',
                   color: '#FFFFFF',
-                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontFamily: 'var(--font-display)',
                   fontSize: '1.125rem',
                   fontWeight: 700,
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
                   padding: '1rem 2.5rem',
                   textDecoration: 'none',
-                  border: '1px solid #17191C',
+                  border: '1px solid var(--accent-indigo)',
                   transition: 'all 0.15s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#E85D3F';
-                  e.currentTarget.style.borderColor = '#E85D3F';
+                  e.currentTarget.style.backgroundColor = 'var(--accent-indigo)';
+                  e.currentTarget.style.borderColor = 'var(--accent-indigo)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = '#17191C';
-                  e.currentTarget.style.borderColor = '#17191C';
+                  e.currentTarget.style.backgroundColor = 'var(--accent-indigo)';
+                  e.currentTarget.style.borderColor = 'var(--accent-indigo)';
                 }}
               >
                 <span>EXPLORE THIS PATH</span>
@@ -130,25 +130,25 @@ export default function CareerFinder() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.65rem',
-                  backgroundColor: '#FFFFFF',
-                  color: '#17191C',
-                  fontFamily: "'Barlow Condensed', sans-serif",
+                  backgroundColor: 'var(--surface-card)',
+                  color: 'var(--ink-primary)',
+                  fontFamily: 'var(--font-display)',
                   fontSize: '1.125rem',
                   fontWeight: 700,
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
                   padding: '1rem 2rem',
-                  border: '1px solid #D8DAD7',
+                  border: '1px solid var(--hairline)',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#17191C';
-                  e.currentTarget.style.backgroundColor = '#F8F8F6';
+                  e.currentTarget.style.borderColor = 'var(--accent-indigo)';
+                  e.currentTarget.style.backgroundColor = 'var(--surface-input)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#D8DAD7';
-                  e.currentTarget.style.backgroundColor = '#FFFFFF';
+                  e.currentTarget.style.borderColor = 'var(--hairline)';
+                  e.currentTarget.style.backgroundColor = 'var(--surface-card)';
                 }}
               >
                 <RefreshCw size={16} />
@@ -166,9 +166,9 @@ export default function CareerFinder() {
   return (
     <div style={{
       minHeight: '100vh',
-      backgroundColor: '#F7F7F4',
-      color: '#17191C',
-      fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, sans-serif",
+      backgroundColor: 'var(--surface-input)',
+      color: 'var(--ink-primary)',
+      fontFamily: 'var(--font-body)',
       padding: '2rem 1.5rem 6rem'
     }}>
       {/* Top progress track */}
@@ -178,14 +178,14 @@ export default function CareerFinder() {
           justifyContent: 'space-between',
           alignItems: 'center',
           paddingBottom: '1rem',
-          borderBottom: '1px solid #D8DAD7',
+          borderBottom: '1px solid var(--hairline)',
           marginBottom: '1rem',
-          fontFamily: "'DM Mono', monospace",
+          fontFamily: 'var(--font-mono)',
           fontSize: '0.75rem',
-          color: '#646A73'
+          color: 'var(--ink-secondary)'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#17191C' }}>
-            <Zap size={14} style={{ color: '#E85D3F' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--ink-primary)' }}>
+            <Zap size={14} style={{ color: 'var(--accent-indigo)' }} />
             <span style={{ fontWeight: 700 }}>RAPID CAREER DIAGNOSTIC</span>
           </div>
           <div>
@@ -193,11 +193,11 @@ export default function CareerFinder() {
           </div>
         </div>
 
-        <div style={{ height: '4px', width: '100%', backgroundColor: '#E8EAE6' }}>
+        <div style={{ height: '4px', width: '100%', backgroundColor: 'var(--hairline)' }}>
           <div style={{ 
             height: '100%', 
             width: `${progress}%`, 
-            backgroundColor: '#E85D3F',
+            backgroundColor: 'var(--accent-indigo)',
             transition: 'width 0.3s ease'
           }} />
         </div>
@@ -208,10 +208,10 @@ export default function CareerFinder() {
         {/* Question Header */}
         <div style={{ marginBottom: '3rem' }}>
           <div style={{
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: 'var(--font-mono)',
             fontSize: '0.75rem',
             fontWeight: 700,
-            color: '#E85D3F',
+            color: 'var(--accent-indigo)',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             marginBottom: '0.5rem'
@@ -219,12 +219,12 @@ export default function CareerFinder() {
             QUESTION 0{currentIdx + 1} // SITUATIONAL PREFERENCE
           </div>
           <h2 style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: 'var(--font-display)',
             fontSize: 'clamp(2.2rem, 5vw, 3.25rem)',
             fontWeight: 800,
             textTransform: 'uppercase',
             lineHeight: 1.05,
-            color: '#17191C',
+            color: 'var(--ink-primary)',
             margin: 0
           }}>
             {currentQ.text}
@@ -247,8 +247,8 @@ export default function CareerFinder() {
                 style={{ 
                   padding: '2rem', 
                   textAlign: 'left',
-                  border: isSelected ? '2px solid #E85D3F' : '1px solid #D8DAD7',
-                  backgroundColor: isSelected ? '#FFF0EB' : '#FFFFFF',
+                  border: isSelected ? '2px solid var(--accent-indigo)' : '1px solid var(--hairline)',
+                  backgroundColor: isSelected ? 'rgba(245, 158, 11, 0.10)' : 'var(--surface-card)',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                   display: 'flex',
@@ -258,14 +258,14 @@ export default function CareerFinder() {
                 }}
                 onMouseEnter={(e) => {
                   if (!isSelected) {
-                    e.currentTarget.style.borderColor = '#17191C';
-                    e.currentTarget.style.backgroundColor = '#F8F8F6';
+                    e.currentTarget.style.borderColor = 'var(--accent-indigo)';
+                    e.currentTarget.style.backgroundColor = 'var(--surface-input)';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!isSelected) {
-                    e.currentTarget.style.borderColor = '#D8DAD7';
-                    e.currentTarget.style.backgroundColor = '#FFFFFF';
+                    e.currentTarget.style.borderColor = 'var(--hairline)';
+                    e.currentTarget.style.backgroundColor = 'var(--surface-card)';
                   }
                 }}
               >
@@ -279,17 +279,17 @@ export default function CareerFinder() {
                     <div style={{
                       fontWeight: 800,
                       fontSize: '1.25rem',
-                      fontFamily: "'Barlow Condensed', sans-serif",
+                      fontFamily: 'var(--font-display)',
                       textTransform: 'uppercase',
-                      color: '#17191C'
+                      color: 'var(--ink-primary)'
                     }}>
                       {opt.title}
                     </div>
                     <div style={{
                       width: '18px',
                       height: '18px',
-                      border: `2px solid ${isSelected ? '#E85D3F' : '#D8DAD7'}`,
-                      backgroundColor: isSelected ? '#E85D3F' : 'transparent',
+                      border: `2px solid ${isSelected ? 'var(--accent-indigo)' : 'var(--hairline)'}`,
+                      backgroundColor: isSelected ? 'var(--accent-indigo)' : 'transparent',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -301,9 +301,9 @@ export default function CareerFinder() {
 
                   <div style={{
                     fontSize: '0.9375rem',
-                    color: isSelected ? '#17191C' : '#50545B',
+                    color: isSelected ? 'var(--ink-primary)' : 'var(--ink-secondary)',
                     lineHeight: 1.6,
-                    fontFamily: "'Manrope', sans-serif"
+                    fontFamily: 'var(--font-body)'
                   }}>
                     {opt.desc}
                   </div>
@@ -325,10 +325,10 @@ export default function CareerFinder() {
               gap: '0.5rem',
               background: 'transparent',
               border: 'none',
-              color: '#50545B',
+              color: 'var(--ink-secondary)',
               cursor: currentIdx === 0 ? 'default' : 'pointer',
               opacity: currentIdx === 0 ? 0 : 1,
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: 'var(--font-mono)',
               fontSize: '0.8125rem',
               fontWeight: 600,
               padding: '0.5rem 0'

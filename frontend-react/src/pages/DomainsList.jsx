@@ -92,10 +92,9 @@ export default function DomainsList() {
   return (
     <div style={{
       minHeight: '100%',
-      backgroundColor: 'var(--tide)',
-      backgroundImage: 'radial-gradient(circle at 50% 50%, transparent 40%, rgba(116, 139, 255, 0.35) 100%)',
+      backgroundColor: 'transparent',
       color: 'var(--ink)',
-      fontFamily: 'Manrope, system-ui, sans-serif',
+      fontFamily: 'var(--font-body)',
       padding: '1.5rem 1rem 5rem'
     }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
@@ -114,10 +113,10 @@ export default function DomainsList() {
               alignItems: 'center',
               gap: '0.5rem',
               padding: '0.35rem 0.85rem',
-              backgroundColor: 'rgba(116, 139, 255, 0.16)',
+              backgroundColor: 'var(--color-accent-lt)',
               border: '1px solid var(--edge)',
               color: 'var(--ink-soft)',
-              fontFamily: 'Manrope, system-ui, sans-serif',
+              fontFamily: 'var(--font-mono)',
               fontSize: '11px',
               fontWeight: 400,
               letterSpacing: '0.02em',
@@ -129,7 +128,7 @@ export default function DomainsList() {
             </div>
 
             <h1 style={{
-              fontFamily: 'Manrope, system-ui, sans-serif',
+              fontFamily: 'var(--font-body)',
               fontSize: 'clamp(34px, 3.6vw, 48px)',
               fontWeight: 400,
               lineHeight: 1.12,
@@ -141,11 +140,11 @@ export default function DomainsList() {
             }}>
               Explore CSE{' '}
               <span style={{
-                fontFamily: 'Manrope, system-ui, sans-serif',
+                fontFamily: 'var(--font-display)',
                 fontStyle: 'italic',
-                fontWeight: 400,
+                fontWeight: 500,
                 textTransform: 'none',
-                color: 'var(--signal-deep)'
+                color: 'var(--accent-indigo)'
               }}>
                 specializations
               </span>
@@ -175,14 +174,14 @@ export default function DomainsList() {
               style={{
                 width: '100%',
                 padding: '0.85rem 1rem 0.85rem 2.75rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.55)',
+                backgroundColor: 'var(--surface-card)',
                 border: '1px solid var(--edge)',
                 borderRadius: '9999px',
-                fontFamily: 'Manrope, system-ui, sans-serif',
+                fontFamily: 'var(--font-body)',
                 fontSize: '14px',
                 color: 'var(--ink)',
                 outline: 'none',
-                boxShadow: '0 4px 16px rgba(21, 36, 78, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6)'
+                boxShadow: 'var(--shadow-soft)'
               }}
             />
           </div>
@@ -210,15 +209,15 @@ export default function DomainsList() {
                 onClick={() => setFilter(tab.id)}
                 style={{
                   padding: '0.6rem 1.4rem',
-                  backgroundColor: isActive ? 'var(--signal)' : 'var(--glass)',
+                  backgroundColor: isActive ? 'var(--accent-indigo)' : 'var(--surface-card)',
                   color: isActive ? '#FFFFFF' : 'var(--ink-soft)',
-                  border: '1px solid var(--edge)',
+                  border: `1px solid ${isActive ? 'var(--accent-indigo)' : 'var(--edge)'}`,
                   borderRadius: '9999px',
-                  fontFamily: 'Manrope, system-ui, sans-serif',
+                  fontFamily: 'var(--font-body)',
                   fontSize: '14px',
                   fontWeight: 500,
                   cursor: 'pointer',
-                  boxShadow: isActive ? '0 8px 24px rgba(116, 139, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35)' : 'none',
+                  boxShadow: isActive ? '0 0 0 4px var(--accent-indigo-ring), var(--shadow-cta)' : 'var(--shadow-soft)',
                   transition: 'all 0.15s ease'
                 }}
               >
@@ -243,31 +242,29 @@ export default function DomainsList() {
               <div 
                 key={dom.id}
                 style={{
-                  backgroundColor: 'var(--glass)',
-                  backdropFilter: 'blur(16px)',
-                  WebkitBackdropFilter: 'blur(16px)',
+                  backgroundColor: 'var(--surface-card)',
                   border: '1px solid var(--edge)',
                   borderRadius: '24px',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  boxShadow: '0 10px 40px rgba(21, 36, 78, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6)',
+                  boxShadow: 'var(--shadow-soft)',
                   transition: 'all 0.25s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--signal)';
+                  e.currentTarget.style.borderColor = 'var(--hairline-hover)';
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 10px 40px rgba(21, 36, 78, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6)';
+                  e.currentTarget.style.boxShadow = '0 16px 36px -8px rgba(15, 23, 42, 0.14), 0 0 0 1px var(--accent-indigo-ring)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = 'var(--edge)';
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 10px 40px rgba(21, 36, 78, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-soft)';
                 }}
               >
                 {/* Visual Header */}
-                <div style={{ position: 'relative', height: '210px', overflow: 'hidden', backgroundColor: 'rgba(169, 200, 255, 0.25)' }}>
+                <div style={{ position: 'relative', height: '210px', overflow: 'hidden', backgroundColor: '#E9EEFD' }}>
                   <img
                     src={img}
                     alt={dom.title}
@@ -287,7 +284,7 @@ export default function DomainsList() {
                       color: '#FFFFFF',
                       padding: '4px 10px',
                       borderRadius: '9999px',
-                      fontFamily: 'Manrope, system-ui, sans-serif',
+                      fontFamily: 'var(--font-body)',
                       fontSize: '9px',
                       fontWeight: 600,
                       textTransform: 'uppercase'
@@ -299,7 +296,7 @@ export default function DomainsList() {
                       color: '#FFFFFF',
                       padding: '4px 10px',
                       borderRadius: '9999px',
-                      fontFamily: 'Manrope, system-ui, sans-serif',
+                      fontFamily: 'var(--font-body)',
                       fontSize: '9px',
                       fontWeight: 600
                     }}>
@@ -312,7 +309,7 @@ export default function DomainsList() {
                 <div style={{ padding: '1.75rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
                     <h3 style={{
-                      fontFamily: 'Manrope, system-ui, sans-serif',
+                      fontFamily: 'var(--font-body)',
                       fontSize: '19px',
                       fontWeight: 500,
                       letterSpacing: '-0.02em',
@@ -349,7 +346,7 @@ export default function DomainsList() {
                       color: 'var(--ink-soft)'
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                        <TrendingUp size={14} style={{ color: 'var(--signal-deep)', flexShrink: 0 }} />
+                        <TrendingUp size={14} style={{ color: 'var(--accent-indigo)', flexShrink: 0 }} />
                         <span>{comp.split('(')[0].trim()}</span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -362,7 +359,7 @@ export default function DomainsList() {
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.5rem' }}>
                       {dom.tools?.slice(0, 4).map((tool, tIdx) => (
                         <span key={tIdx} style={{
-                          fontFamily: 'Manrope, system-ui, sans-serif',
+                          fontFamily: 'var(--font-body)',
                           fontSize: '11px',
                           fontWeight: 400,
                           letterSpacing: '0.02em',
@@ -394,7 +391,7 @@ export default function DomainsList() {
                         backgroundColor: 'var(--glass)',
                         border: '1px solid var(--edge)',
                         borderRadius: '9999px',
-                        fontFamily: 'Manrope, system-ui, sans-serif',
+                        fontFamily: 'var(--font-body)',
                         fontSize: '14px',
                         fontWeight: 400,
                         textTransform: 'none',
@@ -416,7 +413,7 @@ export default function DomainsList() {
                         padding: '0.6rem 0.9rem',
                         backgroundColor: 'transparent',
                         border: 'none',
-                        fontFamily: 'Manrope, system-ui, sans-serif',
+                        fontFamily: 'var(--font-body)',
                         fontSize: '14px',
                         fontWeight: 400,
                         color: 'var(--ink-soft)',
@@ -430,15 +427,16 @@ export default function DomainsList() {
                       to={`/roadmap/${dom.id}`}
                       style={{
                         padding: '0.6rem 1.25rem',
-                        backgroundColor: 'var(--signal)',
-                        border: '1px solid var(--edge)',
-                        borderRadius: '9999px',
-                        fontFamily: 'Manrope, system-ui, sans-serif',
+                        backgroundColor: 'var(--accent-indigo)',
+                        border: 'none',
+                        borderRadius: '6px',
+                        fontFamily: 'var(--font-body)',
                         fontSize: '14px',
-                        fontWeight: 400,
+                        fontWeight: 500,
+                        letterSpacing: '-0.02em',
                         textTransform: 'none',
                         color: '#FFFFFF',
-                        boxShadow: '0 8px 24px rgba(116, 139, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35)',
+                        boxShadow: 'var(--shadow-cta)',
                         textDecoration: 'none',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -466,18 +464,18 @@ export default function DomainsList() {
           alignItems: 'center',
           justifyContent: 'center',
           padding: '1.5rem',
-          backgroundColor: 'rgba(11, 22, 54, 0.55)',
+          backgroundColor: 'rgba(15, 23, 42, 0.45)',
           backdropFilter: 'blur(8px)'
         }}>
           <div style={{
-            backgroundColor: 'var(--tide)',
+            backgroundColor: 'var(--surface-card)',
             borderRadius: '24px',
             maxWidth: '680px',
             width: '100%',
             maxHeight: '90vh',
             overflowY: 'auto',
             border: '1px solid var(--edge)',
-            boxShadow: '0 10px 40px rgba(21, 36, 78, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6)',
+            boxShadow: 'var(--shadow-soft)',
             position: 'relative',
             padding: '2.5rem'
           }}>
@@ -503,7 +501,7 @@ export default function DomainsList() {
             </button>
 
             <span style={{
-              fontFamily: 'Manrope, system-ui, sans-serif',
+              fontFamily: 'var(--font-body)',
               fontSize: '11px',
               fontWeight: 400,
               color: 'var(--ink-soft)',
@@ -516,7 +514,7 @@ export default function DomainsList() {
             </span>
 
             <h3 style={{
-              fontFamily: 'Manrope, system-ui, sans-serif',
+              fontFamily: 'var(--font-body)',
               fontSize: 'clamp(24px, 3vw, 32px)',
               fontWeight: 500,
               letterSpacing: '-0.02em',
@@ -533,14 +531,14 @@ export default function DomainsList() {
 
             {/* Prerequisites */}
             <div style={{ marginBottom: '1.5rem' }}>
-              <h4 style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '11px', fontWeight: 500, letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--ink-soft)', marginBottom: '0.5rem' }}>
+              <h4 style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 500, letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--ink-soft)', marginBottom: '0.5rem' }}>
                 Prerequisites & Foundational Math
               </h4>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                 {selectedDomain.prerequisites?.map((pre, pIdx) => (
                   <span key={pIdx} style={{
                     fontSize: '11px',
-                    fontFamily: 'Manrope, system-ui, sans-serif',
+                    fontFamily: 'var(--font-body)',
                     backgroundColor: 'var(--glass)',
                     border: '1px solid var(--edge)',
                     padding: '4px 10px',
@@ -555,14 +553,14 @@ export default function DomainsList() {
 
             {/* Target Roles */}
             <div style={{ marginBottom: '2rem' }}>
-              <h4 style={{ fontFamily: 'Manrope, system-ui, sans-serif', fontSize: '11px', fontWeight: 500, letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--ink-soft)', marginBottom: '0.5rem' }}>
+              <h4 style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 500, letterSpacing: '0.02em', textTransform: 'uppercase', color: 'var(--ink-soft)', marginBottom: '0.5rem' }}>
                 Target Engineering Titles
               </h4>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                 {selectedDomain.roles?.map((role, rIdx) => (
                   <span key={rIdx} style={{
                     fontSize: '11px',
-                    fontFamily: 'Manrope, system-ui, sans-serif',
+                    fontFamily: 'var(--font-body)',
                     backgroundColor: 'rgba(169, 200, 255, 0.28)',
                     border: '1px solid var(--edge)',
                     padding: '4px 10px',
@@ -587,7 +585,7 @@ export default function DomainsList() {
                   border: '1px solid var(--edge)',
                   color: 'var(--ink)',
                   borderRadius: '9999px',
-                  fontFamily: 'Manrope, system-ui, sans-serif',
+                  fontFamily: 'var(--font-body)',
                   fontSize: '16px',
                   fontWeight: 400,
                   textTransform: 'none',
@@ -606,14 +604,15 @@ export default function DomainsList() {
                 to={`/roadmap/${selectedDomain.id}`}
                 style={{
                   padding: '0.85rem 1.75rem',
-                  backgroundColor: 'var(--signal)',
-                  border: '1px solid var(--edge)',
+                  backgroundColor: 'var(--accent-indigo)',
+                  border: 'none',
                   color: '#FFFFFF',
-                  boxShadow: '0 8px 24px rgba(116, 139, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35)',
-                  borderRadius: '9999px',
-                  fontFamily: 'Manrope, system-ui, sans-serif',
+                  boxShadow: 'var(--shadow-cta)',
+                  borderRadius: '6px',
+                  fontFamily: 'var(--font-body)',
                   fontSize: '16px',
-                  fontWeight: 400,
+                  fontWeight: 500,
+                  letterSpacing: '-0.0265em',
                   textTransform: 'none',
                   textDecoration: 'none',
                   display: 'flex',

@@ -192,7 +192,7 @@ export const DOMAIN_METADATA = {
     name: 'Full Stack Web, Mobile & UX Engineering',
     clusterKey: 'C',
     icon: 'Layers',
-    color: '#0284C7',
+    color: '#7fd4ff',
     plainSummary: 'Designing interactive, scalable applications, mobile software, and seamless user experiences enjoyed by millions.',
     careers: ['Full Stack Developer', 'Frontend Architect', 'Mobile App Creator (iOS/Android)', 'UI/UX Technologist']
   },
