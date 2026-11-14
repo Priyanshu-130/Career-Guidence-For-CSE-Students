@@ -10,7 +10,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: local("Google Sans"), local("Google Sans Regular"), url("/assets/google-sans-400.woff2") format("woff2");
+  src: local("Google Sans"), local("Google Sans Regular"), local("Product Sans"), local("Plus Jakarta Sans");
 }
 
 @font-face {
@@ -18,7 +18,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: block;
-  src: local("Google Sans Medium"), local("Google Sans"), url("/assets/google-sans-500.woff2") format("woff2");
+  src: local("Google Sans Medium"), local("Google Sans"), local("Product Sans Medium"), local("Plus Jakarta Sans Medium");
 }
 
 *, *::before, *::after {
@@ -102,9 +102,9 @@
   --space-10:  80px;
 
   /* Vexel Typographic Scale (Google Sans / Product Sans + Geometric Fallbacks) */
-  --font-display: "Google Sans", "Product Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Plus Jakarta Sans", "Inter", sans-serif;
-  --font-body:    "Google Sans", "Product Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Plus Jakarta Sans", "Inter", sans-serif;
-  --font-mono:    "Google Sans", "Product Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Google Sans", "Product Sans", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body:    "Google Sans", "Product Sans", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:    "Google Sans", "Product Sans", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   --text-xs:   11px;
   --text-sm:   14px;
@@ -185,7 +185,7 @@ h1, h2, h3, h4, h5, h6 {
 h1 {
   font-size: clamp(34px, 3.6vw, 48px);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.08;
   letter-spacing: -0.028em;
   color: var(--ink-primary);
   text-wrap: balance;

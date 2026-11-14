@@ -34,7 +34,7 @@
       --signal-accent: #748BFF;
       --signal-glow: rgba(116, 139, 255, 0.25);
       
-      --font-stack: "Manrope", "Plus Jakarta Sans", "Google Sans", "Product Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-stack: "Google Sans", "Product Sans", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     *, *::before, *::after {
@@ -191,7 +191,7 @@
     .headline {
       font-weight: 400;
       font-size: max(calc(68 * var(--u)), 34px);
-      line-height: 0.9559;
+      line-height: 1.08;
       letter-spacing: -0.0279em;
       white-space: nowrap;
       color: var(--ink);
@@ -203,7 +203,14 @@
     .headline .l {
       display: block;
       overflow: hidden;
-      padding-bottom: 0.05em;
+      padding-top: 0.04em;
+      padding-bottom: 0.22em;
+      margin-bottom: -0.14em;
+    }
+
+    body:not(.intro) .headline .l,
+    html[data-intro="done"] .headline .l {
+      overflow: visible;
     }
 
     .headline .l.l2 {
@@ -374,7 +381,7 @@
       overflow: hidden;
     }
     .intro .headline .l .li {
-      transform: translateY(104%);
+      transform: translateY(115%);
     }
     .intro .subhead {
       opacity: 0;
@@ -798,10 +805,10 @@
           });
         }
 
-        // 4. Headline Lines: rise from translateY(104%) to 0, 1100ms, expo. Line 1 delay 200ms, Line 2 delay 290ms
+        // 4. Headline Lines: rise from translateY(115%) to 0, 1100ms, expo. Line 1 delay 200ms, Line 2 delay 290ms
         if (headlineLines[0]) {
           anims.push(headlineLines[0].animate([
-            { transform: 'translateY(104%)' },
+            { transform: 'translateY(115%)' },
             { transform: 'translateY(0%)' }
           ], {
             duration: 1100,
@@ -812,7 +819,7 @@
         }
         if (headlineLines[1]) {
           anims.push(headlineLines[1].animate([
-            { transform: 'translateY(104%)' },
+            { transform: 'translateY(115%)' },
             { transform: 'translateY(0%)' }
           ], {
             duration: 1100,

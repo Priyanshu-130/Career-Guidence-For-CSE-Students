@@ -18,7 +18,7 @@ const HERO_STYLES = `
     --hero-hairline: rgba(190, 222, 255, 0.30);
     --hero-button-bg: #ffffff;
     --hero-button-ink: #0a0a0a;
-    --hero-font: "Manrope", "Plus Jakarta Sans", "Google Sans", "Product Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --hero-font: "Google Sans", "Product Sans", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
     position: relative;
     width: 100vw;
@@ -162,7 +162,7 @@ const HERO_STYLES = `
     margin: 0;
     font-weight: 400;
     font-size: max(calc(68 * var(--u)), 34px);
-    line-height: 0.9559;
+    line-height: 1.08;
     letter-spacing: -0.0279em;
     white-space: nowrap;
     color: var(--hero-ink);
@@ -175,7 +175,13 @@ const HERO_STYLES = `
   .hero-screen-root .hero-headline .l {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.05em;
+    padding-top: 0.04em;
+    padding-bottom: 0.22em;
+    margin-bottom: -0.14em;
+  }
+
+  .hero-screen-root:not(.intro) .hero-headline .l {
+    overflow: visible;
   }
 
   .hero-screen-root .hero-headline .l.l2 {
@@ -335,7 +341,7 @@ const HERO_STYLES = `
     transform: scaleX(0);
   }
   .hero-screen-root.intro .hero-headline .l .li {
-    transform: translateY(104%);
+    transform: translateY(115%);
   }
   .hero-screen-root.intro .hero-btn {
     opacity: 0;
@@ -624,7 +630,7 @@ export default function LandingHero() {
       if (lines[0]) {
         activeAnims.push(
           lines[0].animate(
-            [{ transform: 'translateY(104%)' }, { transform: 'translateY(0%)' }],
+            [{ transform: 'translateY(115%)' }, { transform: 'translateY(0%)' }],
             { duration: 1100, delay: 200, easing: expo, fill: 'both' }
           )
         );
@@ -632,7 +638,7 @@ export default function LandingHero() {
       if (lines[1]) {
         activeAnims.push(
           lines[1].animate(
-            [{ transform: 'translateY(104%)' }, { transform: 'translateY(0%)' }],
+            [{ transform: 'translateY(115%)' }, { transform: 'translateY(0%)' }],
             { duration: 1100, delay: 290, easing: expo, fill: 'both' }
           )
         );
