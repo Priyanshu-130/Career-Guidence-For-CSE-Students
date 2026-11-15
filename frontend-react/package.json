@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node ../scripts/sync_docs.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "validate:data": "node ../scripts/validate_data.js",
