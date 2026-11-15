@@ -51,7 +51,7 @@ export default function Progress() {
         try {
           const rawSec = localStorage.getItem('pathfinder_secondary_domains');
           if (rawSec) designatedSecondaries = JSON.parse(rawSec);
-        } catch (e) {}
+        } catch { /* ignore storage error */ }
 
         // Check backend domain selection if authenticated or local
         try {
@@ -129,7 +129,7 @@ export default function Progress() {
     };
 
     fetchData();
-  }, [user]);
+  }, [user, apiBase]);
 
   // Load progress if user changes selected domain
   const handleDomainChange = async (domainId) => {
@@ -175,7 +175,7 @@ export default function Progress() {
       if (statusVal.startsWith('[') && statusVal.endsWith(']')) {
         return JSON.parse(statusVal);
       }
-    } catch (e) {
+    } catch {
       // fallback
     }
     if (statusVal === 'Completed') return subtopicsList;

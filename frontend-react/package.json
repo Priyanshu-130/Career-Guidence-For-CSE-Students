@@ -12,10 +12,8 @@
     "test": "node --test src/data/adaptive/adaptiveEngine.test.js src/data/adaptive/analyticsEngine.test.js src/services/apiService.test.js src/pages/endToEndFlow.test.js src/services/phase5Honesty.test.js src/data/adaptive/domainAdvisorAgent.test.js src/data/adaptive/domainAssessmentAgent.test.js src/data/phase4DataFoundation.test.js src/data/phase5DomainPage.test.js src/data/adaptive/phase6Recommendation.test.js src/pages/phase7EndToEndPolish.test.js"
   },
   "dependencies": {
-    "chart.js": "^4.5.1",
     "lucide-react": "^1.8.0",
     "react": "^19.2.4",
-    "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.14.0"
   },

@@ -176,9 +176,7 @@ test('Phase 6 integration with DiagnosticAgent, explainResult, and Results.jsx s
   assert.match(resultsSource, /Why this one/);
   assert.match(resultsSource, /\.slice\(0,\s*3\)/);
   assert.match(resultsSource, /to=\{`\/domain\/\$\{topDomain\.domainId\}`\}/);
-  assert.match(resultsSource, /Explain my result/);
-  assert.match(resultsSource, /id="explain-score-breakdown"/);
-  assert.match(resultsSource, /id="explain-lower-ranked-domains"/);
+  assert.equal(resultsSource.includes('Explain my result'), false);
   assert.equal(resultsSource.includes('shortlist.map'), false);
   assert.equal(resultsSource.includes('<Bar '), false);
 });

@@ -31,7 +31,6 @@ export const DomainAssessmentAgent = {
   initSession({
     domainId,
     initialResults = null,
-    academicProfile = null,
     alreadyAskedQuestionIds = []
   }) {
     const domainQuestions = DOMAIN_QUESTION_BANK[domainId] || [];
@@ -284,7 +283,7 @@ export const SkillMappingAgent = {
    * Maps student's demonstrated competencies against the formal curriculum
    * and requirements for the domain.
    */
-  mapSkills({ domainId, evaluationResults, verifiedMastery = {}, declaredPrerequisites = [] }) {
+  mapSkills({ domainId, evaluationResults, declaredPrerequisites = [] }) {
     const domain = domainsData.find(d => d.id === domainId) || domainsData[0];
     const domainPrereqs = domain.prerequisites || [
       'Programming Fundamentals',
@@ -360,7 +359,6 @@ export const RoadmapGenerationAgent = {
     domainId,
     initialProfile = {},
     domainEvaluation = {},
-    skillMapping = {},
     academicProfile = {}
   }) {
     const domain = domainsData.find(d => d.id === domainId) || domainsData[0];
@@ -593,7 +591,7 @@ export const DomainComparisonEngine = {
    * Compares multiple evaluated domains side-by-side, providing
    * transparent AI trade-off analysis instead of naive quiz score sorting.
    */
-  compare({ domainReports = [], studentProfile = {} }) {
+  compare({ domainReports = [] }) {
     if (domainReports.length === 0) {
       return { comparisons: [], aiSynthesis: "No domains evaluated yet." };
     }

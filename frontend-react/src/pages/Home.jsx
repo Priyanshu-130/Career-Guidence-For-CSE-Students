@@ -54,7 +54,7 @@ export default function Home() {
       <div style={{ maxWidth: '960px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '3rem' }}>
 
         <section style={{ textAlign: 'center' }}>
-          <h1 style={{ fontSize: 'clamp(34px, 3.6vw, 48px)', fontWeight: 400, lineHeight: 1.12, letterSpacing: '-0.035em', color: 'var(--ink)', margin: '0 0 1rem 0' }}>
+          <h1 style={{ fontSize: 'clamp(34px, 3.6vw, 48px)', fontWeight: 500, lineHeight: 1.18, letterSpacing: '-0.01em', fontVariantLigatures: 'none', color: 'var(--ink)', margin: '0 0 1rem 0' }}>
             Find the CSE domain that fits you
           </h1>
           <p style={{ margin: '0 auto', maxWidth: '620px', color: 'var(--ink-capsule)' }}>

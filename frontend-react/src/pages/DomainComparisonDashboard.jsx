@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { DomainComparisonEngine } from '../data/adaptive/domainAssessmentAgent';
 import { getAllDomainAssessments, saveDomainSelection, getDomainSelection } from '../services/apiService';
@@ -13,9 +13,7 @@ import {
 
 export default function DomainComparisonDashboard() {
   const { user } = useAuth();
-  const navigate = useNavigate();
 
-  const [assessments, setAssessments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [comparisonData, setComparisonData] = useState(null);
   const [primaryDomain, setPrimaryDomain] = useState('');
@@ -46,8 +44,6 @@ export default function DomainComparisonDashboard() {
             }
           }
         });
-
-        setAssessments(items);
 
         // Transform into comparison format
         const reports = items.map(item => {

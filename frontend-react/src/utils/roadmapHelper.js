@@ -7,7 +7,7 @@
  * - Tri-component rule-based engine: Interest (35%) + Self-Report (35%) + Technical Readiness (30%)
  */
 
-import { calculateCompositeDomainScore, getMetricLabel } from './configHandler.js';
+import { calculateCompositeDomainScore } from './configHandler.js';
 
 export const getApiBaseUrl = () => {
   if (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) {
@@ -174,7 +174,7 @@ export function calculateTriComponentDomainFit(domainId, interestScore, selfRepo
  * - Starting depth per course dynamically adjusts based on verified topic levels.
  * - E.g. Level 3 Python promotes student to "Accelerated Deep Dive" in foundational courses.
  */
-export function getCustomizedRoadmap(domain, verifiedMastery = {}, interestScores = {}) {
+export function getCustomizedRoadmap(domain, verifiedMastery = {}) {
   if (!domain) return [];
 
   const baseCurriculum = getSemesterCurriculum(domain);

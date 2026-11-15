@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ShieldCheck, 
@@ -15,15 +15,13 @@ import mappingConfig from '../data/adaptive/domain_mapping_version.json';
 
 export default function AdminDashboard() {
   const [bank, setBank] = useState(itemBankData.questions || []);
-  const [analytics, setAnalytics] = useState([]);
   const [selectedTopic, setSelectedTopic] = useState('all');
   const [filterFlag, setFilterFlag] = useState('all');
   const [selectedScenarioId, setSelectedScenarioId] = useState(DEMO_SCENARIOS[0].id);
-  const [scenarioExplanation, setScenarioExplanation] = useState(null);
   const [statusMessage, setStatusMessage] = useState('');
 
   // 1. Compute Analytics
-  useEffect(() => {
+  const analytics = useMemo(() => {
     const combinedAttempts = [];
     DEMO_SCENARIOS.forEach(sc => {
       sc.attempts.forEach(att => {
@@ -61,15 +59,14 @@ export default function AdminDashboard() {
       console.warn('Could not read local attempts:', e);
     }
 
-    const results = computeItemAnalytics(bank, combinedAttempts);
-    setAnalytics(results);
+    return computeItemAnalytics(bank, combinedAttempts);
   }, [bank]);
 
   // 2. Compute Explainability for Selected Scenario
-  useEffect(() => {
+  const scenarioExplanation = useMemo(() => {
     const sc = DEMO_SCENARIOS.find(s => s.id === selectedScenarioId) || DEMO_SCENARIOS[0];
     const hypothesis = domainMapping(sc.riasecVector, null, mappingConfig);
-    const exp = explainResult({
+    return explainResult({
       studentEmail: sc.student.email,
       studentProfile: sc.student,
       diagnosticResults: sc.diagnosticResults,
@@ -78,7 +75,6 @@ export default function AdminDashboard() {
       hypothesisResult: hypothesis,
       behaviorEvents: sc.behaviorEvents
     });
-    setScenarioExplanation(exp);
   }, [selectedScenarioId]);
 
   // 3. Admin Status Toggle (e.g. Retire item)

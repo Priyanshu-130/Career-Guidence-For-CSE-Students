@@ -7,12 +7,9 @@ import { dirname, join } from 'node:path';
 import {
   startingLevel,
   diagnosticScore,
-  nextQuestion,
-  updateMastery,
   interestScores,
   behaviorSignals,
-  domainMapping,
-  storeFeedback
+  domainMapping
 } from '../data/adaptive/adaptiveEngine.js';
 
 import {
@@ -21,7 +18,6 @@ import {
   submitAnswer,
   getMastery,
   submitFeedback,
-  saveSession,
   getSession,
   clearLocalStorage
 } from '../services/apiService.js';
@@ -318,10 +314,8 @@ import {
   SELECTION_REASON_CODES,
   initStudentEvidenceState,
   calculateDomainScores,
-  getVisitedClusters,
   selectNextAdaptiveItem,
   updateEvidenceWithResponse,
-  evaluateStoppingConditions,
   generateDomainShortlist
 } from '../data/adaptive/adaptiveDomainCoordinator.js';
 

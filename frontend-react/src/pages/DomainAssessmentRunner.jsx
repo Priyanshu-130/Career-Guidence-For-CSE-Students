@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useParams, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { 
   DomainAssessmentAgent, 
@@ -8,7 +8,7 @@ import {
   RoadmapGenerationAgent, 
   TrajectoryPlanningAgent 
 } from '../data/adaptive/domainAssessmentAgent';
-import { saveDomainAssessment, getDomainAssessment } from '../services/apiService';
+import { saveDomainAssessment } from '../services/apiService';
 import domainsData from '../data/domains.json';
 import {
   Sparkles,
@@ -23,7 +23,6 @@ import {
 
 export default function DomainAssessmentRunner() {
   const { domainId } = useParams();
-  const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
 
@@ -47,10 +46,6 @@ export default function DomainAssessmentRunner() {
   const [selectedKey, setSelectedKey] = useState(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [evalReport, setEvalReport] = useState(null);
-  const [skillMapping, setSkillMapping] = useState(null);
-  const [generatedRoadmap, setGeneratedRoadmap] = useState(null);
-  const [trajectory, setTrajectory] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
   // Load existing initial results if passed or stored
@@ -93,7 +88,6 @@ export default function DomainAssessmentRunner() {
     });
 
     if (updatedSession.isComplete) {
-      setLoading(true);
       // Run AI Agent Pipeline
       const evaluation = AnswerEvaluationAgent.evaluate({ session: updatedSession });
       const skills = SkillMappingAgent.mapSkills({
@@ -114,9 +108,6 @@ export default function DomainAssessmentRunner() {
       });
 
       setEvalReport(evaluation);
-      setSkillMapping(skills);
-      setGeneratedRoadmap(roadmap);
-      setTrajectory(traj);
 
       // Persist to backend and local storage
       const email = user?.email || 'guest_student@pathfinder.edu';
@@ -139,7 +130,6 @@ export default function DomainAssessmentRunner() {
       sessionStorage.setItem(`domain_roadmap_${domainId}`, JSON.stringify(roadmap));
       sessionStorage.setItem(`domain_trajectory_${domainId}`, JSON.stringify(traj));
 
-      setLoading(false);
       setPhase('eval_report');
     } else {
       setSession(updatedSession);
@@ -740,7 +730,7 @@ export default function DomainAssessmentRunner() {
                     textDecoration: 'none'
                   }}
                 >
-                  <span>View Interactive Developer Roadmap (roadmap.sh)</span>
+                  <span>View 8-Semester Developer Roadmap</span>
                   <ArrowRight size={16} />
                 </Link>
 

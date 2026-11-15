@@ -23,9 +23,9 @@ export default function QuizSelection() {
   
   // Current Semester & Domain-shaping factors
   const [semester, setSemester] = useState('1-2');
-  const [mathComfort, setMathComfort] = useState('balanced');
-  const [workStyle, setWorkStyle] = useState('mix');
-  const [careerGoal, setCareerGoal] = useState('job_ready');
+  const mathComfort = 'balanced';
+  const workStyle = 'mix';
+  const careerGoal = 'job_ready';
 
   // Prerequisite mode: 'zero' | 'prerequisites'
   const [prereqMode, setPrereqMode] = useState('zero');

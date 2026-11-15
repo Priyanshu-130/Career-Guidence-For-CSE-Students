@@ -5,16 +5,13 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import {
-  getCustomizedRoadmap,
-  calculateTechnicalReadiness,
-  calculateTriComponentDomainFit
+  getCustomizedRoadmap
 } from '../utils/roadmapHelper.js';
 
 import {
   ENGINES,
   getActiveEngine,
   setActiveEngine,
-  getMetricLabel,
   calculateCompositeDomainScore
 } from '../utils/configHandler.js';
 

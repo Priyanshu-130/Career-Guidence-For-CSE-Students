@@ -3,15 +3,12 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 
 import {
-  saveProfile,
   getNextQuestion,
   submitAnswer,
   getMastery,
-  getInterests,
   submitFeedback,
   saveSession,
   getSession,
-  setStorageMode,
   setBackendBaseUrl,
   setMockSupabaseClient,
   clearLocalStorage,
@@ -40,7 +37,7 @@ function startTestBackend() {
       req.on('data', chunk => { bodyStr += chunk; });
       req.on('end', () => {
         let body = {};
-        try { if (bodyStr) body = JSON.parse(bodyStr); } catch {}
+        try { if (bodyStr) body = JSON.parse(bodyStr); } catch { /* ignore invalid JSON */ }
 
         res.setHeader('Content-Type', 'application/json');
 
@@ -160,7 +157,7 @@ const mockSupabaseClient = {
     supabaseDatabase.sessions.set(session.id, session);
     return { status: 'success', tier: 'supabase', session_id: session.id };
   },
-  getSession: async (sessionId, studentEmail) => {
+  getSession: async (sessionId) => {
     const session = supabaseDatabase.sessions.get(sessionId);
     if (!session) return { status: 'error', message: 'Session not found' };
     return {

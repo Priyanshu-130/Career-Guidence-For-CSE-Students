@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { hasHeroBeenShown } from '../utils/heroSession';
+import { getApiBaseUrl } from '../utils/roadmapHelper';
 import { Mail, Lock, Loader2, ArrowRight, ArrowLeft, Compass, ShieldCheck, Zap, UserCheck } from 'lucide-react';
 
 export default function Login() {
@@ -22,7 +23,7 @@ export default function Login() {
     setError('');
 
     try {
-      const resp = await fetch('/api/login', {
+      const resp = await fetch(`${getApiBaseUrl()}/api/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -35,7 +36,7 @@ export default function Login() {
       } else {
         setError(data.message || 'Invalid email or password.');
       }
-    } catch (err) {
+    } catch {
       setError('Connection failed. Backend server may be offline.');
     } finally {
       setLoading(false);

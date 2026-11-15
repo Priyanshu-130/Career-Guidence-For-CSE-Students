@@ -755,12 +755,10 @@ export function behaviorSignals(events, config = defaultRulesConfig) {
   const domainRawDeltas = {};
 
   let totalRetries = 0;
-  let totalTime = 0;
 
   eventList.forEach(e => {
     if (!e) return;
     if (e.voluntaryRetries) totalRetries += e.voluntaryRetries;
-    if (e.timeSpentSeconds) totalTime += e.timeSpentSeconds;
 
     // Domain exploration signals
     if (e.domainId !== undefined) {

@@ -38,7 +38,7 @@ export default function Register() {
       } else {
         setError(data.message || 'Registration failed');
       }
-    } catch (err) {
+    } catch {
       setError('Connection failed. Backend may be offline.');
     } finally {
       setLoading(false);

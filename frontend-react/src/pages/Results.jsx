@@ -10,16 +10,12 @@ import {
   ArrowRight,
   Loader2,
   ExternalLink,
-  ChevronDown,
-  ChevronUp,
   CheckCircle2,
   HelpCircle,
   RotateCcw,
   Briefcase,
-  TrendingUp,
   Sparkles,
   MapPin,
-  AlertCircle,
 } from 'lucide-react';
 
 const DOMAIN_DEFAULT_SKILLS = {
@@ -58,8 +54,6 @@ export default function Results() {
   });
   const [loading, setLoading] = useState(false);
   const [adaptiveMastery, setAdaptiveMastery] = useState({});
-  const [showAuditLog, setShowAuditLog] = useState(false);
-  const [skillsInput, setSkillsInput] = useState('');
   const [mlMarketData, setMlMarketData] = useState(null);
   const [mlLoading, setMlLoading] = useState(false);
   const { user } = useAuth();
@@ -166,8 +160,6 @@ export default function Results() {
       (phase6Recommendation?.topDomain ? DOMAIN_DEFAULT_SKILLS[domId] : null) ||
       'Python, SQL, Machine Learning';
 
-    setSkillsInput((prev) => prev || initialSkills);
-
     const runInitialPrediction = async () => {
       setMlLoading(true);
       const data = await predictDomainAndMarket({
@@ -184,19 +176,12 @@ export default function Results() {
     return () => {
       cancelled = true;
     };
-  }, [phase6Recommendation?.topDomain?.domainId]);
-
-  const handleAnalyzeSkills = async (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    const domId = phase6Recommendation?.topDomain?.domainId || '';
-    setMlLoading(true);
-    const data = await predictDomainAndMarket({
-      skills: skillsInput,
-      preferredDomain: domId,
-    });
-    setMlMarketData(data);
-    setMlLoading(false);
-  };
+  }, [
+    phase6Recommendation?.topDomain,
+    resultsData?.declaredPrerequisites,
+    resultsData?.prerequisiteProfile?.declaredPrerequisites,
+    resultsData?.customKnowledge,
+  ]);
 
   // Loading State
   if (loading) {
@@ -211,7 +196,7 @@ export default function Results() {
     );
   }
 
-  // Empty State (with interactive ML Skill-to-Domain & Market Predictor)
+  // Empty State
   if (!resultsData || !phase6Recommendation?.topDomain) {
     return (
       <div style={{
@@ -225,7 +210,7 @@ export default function Results() {
             <HelpCircle size={44} style={{ color: 'var(--color-text-3)' }} />
             <h2 className="state-title">No Assessment Result Yet</h2>
             <p className="state-description">
-              You haven&apos;t completed the career assessment yet. Answer short questions about logic and interests to see your recommended CSE domain, or test the live ML predictor below right away.
+              You haven&apos;t completed the career assessment yet. Answer short questions about logic and interests to see your recommended CSE domain.
             </p>
             <div style={{ marginTop: 'var(--space-2)' }}>
               <Link to="/quiz" className="btn-primary">
@@ -233,23 +218,13 @@ export default function Results() {
               </Link>
             </div>
           </div>
-
-          <MlMarketSection
-            skillsInput={skillsInput}
-            onSkillsChange={setSkillsInput}
-            onAnalyzeSkills={handleAnalyzeSkills}
-            mlMarketData={mlMarketData}
-            mlLoading={mlLoading}
-          />
         </div>
       </div>
     );
   }
 
   const topDomain = phase6Recommendation.topDomain;
-  const weights = phase6Recommendation.weights || { riasec: 0.4, readiness: 0.3, market_demand: 0.3 };
   const whyThisOneBullets = (phase6Recommendation.whyThisOne || []).slice(0, 3);
-  const lowerRankedDomains = phase6Recommendation.lowerRankedDomains || [];
 
   const phase4Bundle = getPhase4DomainBundle(topDomain.domainId);
   const matchedDomain =
@@ -424,295 +399,22 @@ export default function Results() {
         </section>
 
         {/* ============================================================
-            STEP 2.5: ML DOMAIN PREDICTION & INDIAN TECH JOB MARKET (2026)
+            STEP 2.5: INDIAN TECH JOB MARKET (2026)
             ============================================================ */}
         <MlMarketSection
-          skillsInput={skillsInput}
-          onSkillsChange={setSkillsInput}
-          onAnalyzeSkills={handleAnalyzeSkills}
           mlMarketData={mlMarketData}
           mlLoading={mlLoading}
         />
-
-        {/* ============================================================
-            STEP 3: EXPLAIN MY RESULT (SCORE BREAKDOWN + LOWER RANKINGS + AUDIT LOG)
-            ============================================================ */}
-        <section aria-labelledby="audit-log-heading">
-          <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-            <button
-              type="button"
-              onClick={() => setShowAuditLog(!showAuditLog)}
-              aria-expanded={showAuditLog}
-              style={{
-                width: '100%',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: 'var(--space-3) var(--space-4)',
-                background: 'var(--color-surface)',
-                border: 'none',
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
-                  <span className="mono-tag" style={{ color: 'var(--color-cyan)' }}>Technical Audit Log</span>
-                </div>
-                <h2 id="audit-log-heading" style={{ fontSize: 'var(--text-xl)', margin: 'var(--space-0-5) 0 0 0' }}>
-                  Explain my result
-                </h2>
-                <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--color-text-3)' }}>
-                  View the weighted score breakdown, why other domains ranked lower, ladder levels, and audit trail.
-                </p>
-              </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '50%',
-                  backgroundColor: 'var(--color-bg-alt)',
-                  color: 'var(--color-text)',
-                }}
-              >
-                {showAuditLog ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-              </div>
-            </button>
-
-            {showAuditLog && (
-              <div
-                style={{
-                  padding: 'var(--space-4)',
-                  borderTop: '1px solid var(--color-border)',
-                  backgroundColor: 'var(--color-bg)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 'var(--space-4)',
-                }}
-              >
-                {/* 1. Score Breakdown */}
-                <div id="explain-score-breakdown">
-                  <h3 style={{ fontSize: 'var(--text-lg)', margin: '0 0 var(--space-1) 0' }}>
-                    Weighted Score Breakdown ({topDomain.title})
-                  </h3>
-                  <p style={{ fontSize: 'var(--text-sm)', fontFamily: 'var(--font-mono)', color: 'var(--color-text-2)', margin: '0 0 var(--space-2) 0' }}>
-                    {topDomain.formulaText}
-                  </p>
-
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                      gap: 'var(--space-2)',
-                    }}
-                  >
-                    <div className="card" style={{ padding: 'var(--space-2)' }}>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-text-3)' }}>
-                        RIASEC MATCH (WEIGHT {weights.riasec})
-                      </div>
-                      <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--color-text)' }}>
-                        {topDomain.riasecScorePct}%
-                      </div>
-                      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-2)' }}>
-                        Euclidean O*NET similarity &rarr; +{topDomain.contributions.riasecPct} pts
-                      </div>
-                    </div>
-
-                    <div className="card" style={{ padding: 'var(--space-2)' }}>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-text-3)' }}>
-                        LADDER READINESS (WEIGHT {weights.readiness})
-                      </div>
-                      <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--color-text)' }}>
-                        {topDomain.readinessScorePct}%
-                      </div>
-                      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-2)' }}>
-                        {topDomain.readinessSource} &rarr; +{topDomain.contributions.readinessPct} pts
-                      </div>
-                    </div>
-
-                    <div className="card" style={{ padding: 'var(--space-2)' }}>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-text-3)' }}>
-                        INDIA MARKET DEMAND (WEIGHT {weights.market_demand})
-                      </div>
-                      <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--color-text)' }}>
-                        {topDomain.marketDemandScorePct}%
-                      </div>
-                      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-2)' }}>
-                        Trend: {topDomain.demandTrend} &rarr; +{topDomain.contributions.marketDemandPct} pts
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. Why Other Domains Ranked Lower */}
-                {lowerRankedDomains.length > 0 && (
-                  <div id="explain-lower-ranked-domains">
-                    <h3 style={{ fontSize: 'var(--text-lg)', margin: '0 0 var(--space-2) 0' }}>
-                      Why Other Domains Ranked Lower
-                    </h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                      {lowerRankedDomains.map((cand) => (
-                        <div key={cand.domainId} className="card" style={{ padding: 'var(--space-2)' }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-1)', marginBottom: 'var(--space-0-5)' }}>
-                            <strong style={{ fontSize: 'var(--text-base)', color: 'var(--color-text)' }}>
-                              #{cand.rank} {cand.title}
-                            </strong>
-                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-2)' }}>
-                              {cand.finalScorePct}%
-                            </span>
-                          </div>
-                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-text-3)', marginBottom: 'var(--space-1)' }}>
-                            RIASEC: {cand.riasecScorePct}% | Readiness: {cand.readinessScorePct}% | India Demand ({cand.demandTrend}): {cand.marketDemandScorePct}%
-                          </div>
-                          <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--color-text-2)', lineHeight: 1.5 }}>
-                            {cand.whyRankedLower}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* 3. Verified Knowledge Ladder Levels */}
-                <div>
-                  <h3 style={{ fontSize: 'var(--text-lg)', margin: '0 0 var(--space-2) 0' }}>
-                    Topic-Level Mastery Ladder
-                  </h3>
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                      gap: 'var(--space-2)',
-                    }}
-                  >
-                    {[
-                      { topic: 'python', label: 'Python Foundations', defaultLevel: 2, defaultConfidence: 'medium' },
-                      { topic: 'sql', label: 'SQL & Relational Databases', defaultLevel: 1, defaultConfidence: 'medium' },
-                      { topic: 'java', label: 'Java Systems & OOP', defaultLevel: 2, defaultConfidence: 'low' },
-                      { topic: 'bebras_logic', label: 'Computational Logic', defaultLevel: 3, defaultConfidence: 'high' },
-                    ].map((t) => {
-                      const m = adaptiveMastery[t.topic] || { level: t.defaultLevel, confidence: t.defaultConfidence, evidence_count: 2 };
-                      const pct = (m.level / 4) * 100;
-                      const levelNames = [
-                        'Level 0: Gap Identified',
-                        'Level 1: Syntax & Variables',
-                        'Level 2: Applied Logic',
-                        'Level 3: Core Competency',
-                        'Level 4: Advanced Design',
-                      ];
-
-                      return (
-                        <div key={t.topic} className="card" style={{ padding: 'var(--space-2)' }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-0-5)' }}>
-                            <span style={{ fontWeight: 700, fontSize: 'var(--text-sm)', color: 'var(--color-text)' }}>{t.label}</span>
-                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-accent)', fontWeight: 800 }}>
-                              L{m.level} / 4
-                            </span>
-                          </div>
-                          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-3)', marginBottom: 'var(--space-1)' }}>
-                            {levelNames[m.level]}
-                          </div>
-                          <div style={{ width: '100%', height: '6px', backgroundColor: 'var(--color-border-subtle)', borderRadius: 'var(--radius-full)', marginBottom: 'var(--space-1)' }}>
-                            <div
-                              style={{
-                                width: `${Math.max(15, pct)}%`,
-                                height: '100%',
-                                backgroundColor: m.level >= 3 ? 'var(--color-success)' : m.level >= 2 ? 'var(--color-accent)' : 'var(--color-amber)',
-                                borderRadius: 'var(--radius-full)',
-                              }}
-                            />
-                          </div>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-xs)', color: 'var(--color-text-3)', fontFamily: 'var(--font-mono)' }}>
-                            <span>CONF: {m.confidence.toUpperCase()}</span>
-                            <span>{m.evidence_count || 1} PROBES</span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 4. Question-by-Question Audit Trail */}
-                {Array.isArray(resultsData.auditTrail) && resultsData.auditTrail.length > 0 && (
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-1)', marginBottom: 'var(--space-2)' }}>
-                      <h3 style={{ fontSize: 'var(--text-lg)', margin: 0 }}>
-                        Question-by-Question Audit Trail
-                      </h3>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-text-2)' }}>
-                        Skipped: {resultsData.readiness_summary?.skipped_count ?? resultsData.auditTrail.filter((e) => e.status === 'skipped').length}
-                      </span>
-                    </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-                      {resultsData.auditTrail.map((entry, idx) => {
-                        const isSkippedEntry = entry.status === 'skipped';
-                        const isIdkEntry = entry.status === 'dont_know';
-                        return (
-                          <div
-                            key={`${entry.itemId}-${entry.step}-${idx}`}
-                            className="card"
-                            style={{
-                              padding: 'var(--space-1) var(--space-2)',
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                              alignItems: 'center',
-                              flexWrap: 'wrap',
-                              gap: 'var(--space-1)',
-                            }}
-                          >
-                            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text)', flex: '1 1 260px' }}>
-                              <strong style={{ fontFamily: 'var(--font-mono)', marginRight: 'var(--space-1)' }}>
-                                #{entry.step}
-                              </strong>
-                              <span>{entry.prompt}</span>
-                              {entry.reServed && (
-                                <span style={{ marginLeft: 'var(--space-1)', fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}>
-                                  (re-served)
-                                </span>
-                              )}
-                            </div>
-                            <span
-                              style={{
-                                padding: '0.15rem 0.5rem',
-                                borderRadius: 'var(--radius-sm)',
-                                fontFamily: 'var(--font-mono)',
-                                fontSize: 'var(--text-xs)',
-                                fontWeight: 700,
-                                textTransform: 'uppercase',
-                                backgroundColor: isSkippedEntry ? 'var(--color-bg-alt)' : isIdkEntry ? 'var(--color-amber-lt)' : 'var(--color-accent-lt)',
-                                border: `1px solid ${isSkippedEntry ? 'var(--color-border)' : isIdkEntry ? '#D97706' : 'var(--color-accent)'}`,
-                                color: isSkippedEntry ? 'var(--color-text-2)' : isIdkEntry ? '#B45309' : 'var(--color-accent)',
-                              }}
-                            >
-                              {entry.status}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </section>
       </div>
     </div>
   );
 }
 
 /**
- * Interactive ML Domain Prediction & 2026 Indian Job Market section shared by
- * both the Results empty state and completed assessment Results view.
+ * Indian Tech Job Market Insights and fresher-friendly job openings section
+ * for the completed assessment Results view.
  */
 function MlMarketSection({
-  skillsInput,
-  onSkillsChange,
-  onAnalyzeSkills,
   mlMarketData,
   mlLoading,
 }) {
@@ -771,65 +473,10 @@ function MlMarketSection({
                 color: 'var(--color-text-2)',
               }}
             >
-              Enter or refine your current technical skills to run TF-IDF + calibrated ML domain prediction and inspect matching Indian job listings.
+              Live Indian tech market insights and fresher-friendly job openings tailored to your recommended specialization.
             </p>
           </div>
         </div>
-
-        {/* Interactive Skills Form */}
-        <form
-          onSubmit={onAnalyzeSkills}
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '10px',
-            alignItems: 'stretch',
-          }}
-        >
-          <label htmlFor="ml-skills-input" className="sr-only">
-            Your current skills (comma-separated)
-          </label>
-          <input
-            id="ml-skills-input"
-            type="text"
-            value={skillsInput}
-            onChange={(e) => onSkillsChange(e.target.value)}
-            placeholder="e.g. python, sql, machine learning, react, docker"
-            style={{
-              flex: '1 1 280px',
-              padding: '10px 14px',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--color-border)',
-              backgroundColor: 'var(--color-bg)',
-              color: 'var(--color-text)',
-              fontSize: '0.95rem',
-            }}
-          />
-          <button
-            type="submit"
-            className="btn-primary"
-            disabled={mlLoading}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {mlLoading ? (
-              <>
-                <Loader2 size={16} className="animate-spin" />
-                <span>Analyzing...</span>
-              </>
-            ) : (
-              <>
-                <Sparkles size={16} />
-                <span>Analyze Skills &amp; Market Fit</span>
-              </>
-            )}
-          </button>
-        </form>
 
         {mlLoading && !mlMarketData && (
           <div
@@ -844,287 +491,12 @@ function MlMarketSection({
             }}
           >
             <Loader2 size={18} className="animate-spin" />
-            <span>Running ML domain prediction and querying Indian job market data...</span>
+            <span>Querying Indian job market data...</span>
           </div>
         )}
 
         {mlMarketData && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                gap: '16px',
-              }}
-            >
-              {/* Top 3 Predicted Domains */}
-              <div
-                style={{
-                  padding: '16px',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--color-border)',
-                  backgroundColor: 'var(--color-bg)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '12px',
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '8px',
-                  }}
-                >
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontSize: '1rem',
-                      fontWeight: 700,
-                      color: 'var(--color-text)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                    }}
-                  >
-                    <TrendingUp size={16} />
-                    <span>Top 3 ML Domain Matches</span>
-                  </h3>
-                  {mlMarketData.primary_domain && (
-                    <span
-                      className="mono-tag"
-                      style={{
-                        fontSize: '0.75rem',
-                        color: 'var(--color-accent)',
-                        fontWeight: 700,
-                      }}
-                    >
-                      Primary: {mlMarketData.primary_domain}
-                    </span>
-                  )}
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  {(mlMarketData.top_predictions || []).slice(0, 3).map((pred, index) => {
-                    const pct = Math.max(0, Math.min(100, Number(pred.confidence_pct || 0)));
-                    return (
-                      <div key={`${pred.domain_label}-${index}`}>
-                        <div
-                          style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            fontSize: '0.9rem',
-                            marginBottom: '4px',
-                          }}
-                        >
-                          <span
-                            style={{
-                              fontWeight: index === 0 ? 700 : 500,
-                              color: 'var(--color-text)',
-                            }}
-                          >
-                            {index + 1}. {pred.domain_label}
-                          </span>
-                          <span
-                            className="mono-tag"
-                            style={{
-                              fontWeight: 700,
-                              color: index === 0 ? 'var(--color-accent)' : 'var(--color-text-2)',
-                            }}
-                          >
-                            {pct.toFixed(1)}%
-                          </span>
-                        </div>
-                        <div
-                          style={{
-                            width: '100%',
-                            height: '8px',
-                            borderRadius: '999px',
-                            backgroundColor: 'var(--color-surface)',
-                            border: '1px solid var(--color-border)',
-                            overflow: 'hidden',
-                          }}
-                        >
-                          <div
-                            style={{
-                              width: `${pct}%`,
-                              height: '100%',
-                              borderRadius: '999px',
-                              backgroundColor:
-                                index === 0 ? 'var(--color-accent)' : 'var(--color-cyan)',
-                              transition: 'width 0.3s ease',
-                            }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Skill-Gap Readiness Meter */}
-              {mlMarketData.skill_gap && (
-                <div
-                  style={{
-                    padding: '16px',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--color-border)',
-                    backgroundColor: 'var(--color-bg)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '12px',
-                  }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: '8px',
-                    }}
-                  >
-                    <h3
-                      style={{
-                        margin: 0,
-                        fontSize: '1rem',
-                        fontWeight: 700,
-                        color: 'var(--color-text)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                      }}
-                    >
-                      <CheckCircle2 size={16} />
-                      <span>Skill-Gap Readiness</span>
-                    </h3>
-                    <span
-                      className="mono-tag"
-                      style={{
-                        fontSize: '1rem',
-                        fontWeight: 800,
-                        color: 'var(--color-success)',
-                      }}
-                    >
-                      {Number(mlMarketData.skill_gap.readiness_score_pct || 0).toFixed(1)}%
-                    </span>
-                  </div>
-
-                  <div>
-                    <div
-                      style={{
-                        width: '100%',
-                        height: '10px',
-                        borderRadius: '999px',
-                        backgroundColor: 'var(--color-surface)',
-                        border: '1px solid var(--color-border)',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: `${Math.max(
-                            0,
-                            Math.min(100, Number(mlMarketData.skill_gap.readiness_score_pct || 0))
-                          )}%`,
-                          height: '100%',
-                          borderRadius: '999px',
-                          backgroundColor: 'var(--color-success)',
-                          transition: 'width 0.3s ease',
-                        }}
-                      />
-                    </div>
-                    <div
-                      style={{
-                        marginTop: '6px',
-                        fontSize: '0.82rem',
-                        color: 'var(--color-text-2)',
-                      }}
-                    >
-                      Matched {mlMarketData.skill_gap.matched_count || 0} of{' '}
-                      {mlMarketData.skill_gap.total_benchmark_skills || 15} top required domain skills
-                    </div>
-                  </div>
-
-                  <div>
-                    <div
-                      style={{
-                        fontSize: '0.82rem',
-                        fontWeight: 700,
-                        color: 'var(--color-text)',
-                        marginBottom: '6px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                      }}
-                    >
-                      <AlertCircle size={14} />
-                      <span>Top 3 Missing Skills to Learn Next</span>
-                    </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                      {(mlMarketData.skill_gap.missing_skills_top3 || []).length > 0 ? (
-                        mlMarketData.skill_gap.missing_skills_top3.map((skill) => (
-                          <span
-                            key={skill}
-                            className="mono-tag"
-                            style={{
-                              padding: '4px 10px',
-                              borderRadius: '999px',
-                              fontSize: '0.8rem',
-                              fontWeight: 600,
-                              backgroundColor: 'var(--color-accent-lt)',
-                              border: '1px solid var(--color-border)',
-                              color: 'var(--color-text)',
-                            }}
-                          >
-                            + {skill}
-                          </span>
-                        ))
-                      ) : (
-                        <span style={{ fontSize: '0.85rem', color: 'var(--color-success)' }}>
-                          Strong coverage across top benchmark skills!
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {(mlMarketData.skill_gap.matched_skills || []).length > 0 && (
-                    <div>
-                      <div
-                        style={{
-                          fontSize: '0.8rem',
-                          fontWeight: 600,
-                          color: 'var(--color-text-2)',
-                          marginBottom: '4px',
-                        }}
-                      >
-                        Matched in Your Profile
-                      </div>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                        {mlMarketData.skill_gap.matched_skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="mono-tag"
-                            style={{
-                              padding: '3px 9px',
-                              borderRadius: '999px',
-                              fontSize: '0.78rem',
-                              backgroundColor: 'var(--color-surface)',
-                              border: '1px solid var(--color-border)',
-                              color: 'var(--color-text-2)',
-                            }}
-                          >
-                            ✓ {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
             {/* Indian Market Insights Stats Bar */}
             {mlMarketData.market_insights && (
               <div

@@ -196,7 +196,7 @@ export function explainResult(sessionData) {
  * - discrimination: difference in pass rate between upper-half vs lower-half students
  * - flags: "too_easy", "too_hard", "confusing"
  */
-export function computeItemAnalytics(itemBank, attemptsList, masteryRecords = []) {
+export function computeItemAnalytics(itemBank, attemptsList) {
   const attemptsByQuestion = {};
   attemptsList.forEach(att => {
     const qid = att.question_id;

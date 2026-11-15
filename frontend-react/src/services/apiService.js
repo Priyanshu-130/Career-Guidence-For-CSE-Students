@@ -19,17 +19,11 @@
 
 import bundledItemBank from '../data/adaptive/item_bank.json' with { type: 'json' };
 import bundledRulesConfig from '../data/adaptive/rules_version.json' with { type: 'json' };
-import bundledMappingConfig from '../data/adaptive/domain_mapping_version.json' with { type: 'json' };
 
 import {
   startingLevel,
   diagnosticScore,
-  nextQuestion,
-  updateMastery,
-  interestScores,
-  behaviorSignals,
-  domainMapping,
-  storeFeedback
+  nextQuestion
 } from '../data/adaptive/adaptiveEngine.js';
 
 // Memory fallback for localStorage in Node or environments without window.localStorage
@@ -102,7 +96,8 @@ export function setMockSupabaseClient(client) {
 
 function getBackendUrl() {
   if (customBackendBaseUrl) return customBackendBaseUrl;
-  if (typeof process !== 'undefined' && process.env?.VITE_API_URL) return process.env.VITE_API_URL;
+  const envApiUrl = import.meta?.env?.VITE_API_URL || globalThis.process?.env?.VITE_API_URL;
+  if (envApiUrl) return envApiUrl;
   if (typeof window !== 'undefined' && window.location?.origin) {
     return window.location.origin.includes(':5173') ? 'http://localhost:5000' : window.location.origin;
   }
@@ -111,9 +106,11 @@ function getBackendUrl() {
 
 function getSupabaseConfig() {
   if (customSupabaseClient) return { client: customSupabaseClient, isMock: true };
-  const url = (typeof process !== 'undefined' && process.env?.VITE_SUPABASE_URL) ||
+  const url = import.meta?.env?.VITE_SUPABASE_URL ||
+              globalThis.process?.env?.VITE_SUPABASE_URL ||
               (typeof window !== 'undefined' && window.__ENV__?.VITE_SUPABASE_URL);
-  const key = (typeof process !== 'undefined' && process.env?.VITE_SUPABASE_ANON_KEY) ||
+  const key = import.meta?.env?.VITE_SUPABASE_ANON_KEY ||
+              globalThis.process?.env?.VITE_SUPABASE_ANON_KEY ||
               (typeof window !== 'undefined' && window.__ENV__?.VITE_SUPABASE_ANON_KEY);
   if (url && key) {
     return { url, key, isMock: false };
@@ -608,8 +605,6 @@ export function clearLocalStorage() {
 export async function saveDomainAssessment(data, options = {}) {
 
   const tier = await resolveTier(options.mode);
-
-  const email = (data.student_email || '').toLowerCase().trim();
 
   const domainId = data.domain_id;
 
