@@ -11,6 +11,7 @@ import {
   scoreDomainCandidate,
   recommendSingleDomain,
   buildPhase6RecommendationFromSession,
+  buildStudentFriendlyWhyThisOne,
 } from './recommendationEngine.js';
 import {
   initAgentSession,
@@ -179,4 +180,69 @@ test('Phase 6 integration with DiagnosticAgent, explainResult, and Results.jsx s
   assert.equal(resultsSource.includes('Explain my result'), false);
   assert.equal(resultsSource.includes('shortlist.map'), false);
   assert.equal(resultsSource.includes('<Bar '), false);
+});
+
+test('Student-friendly "Why this one" uses chosen quiz answers, avoids jargon, covers every domain, and varies across students', () => {
+  const jargonPattern = /RIASEC|O\*NET|Euclidean|Knowledge-Ladder|weight\s+0\./i;
+
+  // 1. Two students with identical quiz answers still get distinct personalized explanations
+  let s1 = initAgentSession({ track: 'software', prerequisiteMode: 'zero', totalTarget: 25 });
+  let s2 = initAgentSession({ track: 'software', prerequisiteMode: 'zero', totalTarget: 25 });
+  for (let i = 0; i < 25; i += 1) {
+    s1 = agentNextQuestion({ currentSession: s1, selectedOptionKey: 'A' });
+    s2 = agentNextQuestion({ currentSession: s2, selectedOptionKey: 'A' });
+  }
+  const r1 = computeFinalResults(s1);
+  const r2 = computeFinalResults(s2);
+
+  assert.equal(r1.why_this_one.length, 3);
+  assert.equal(r2.why_this_one.length, 3);
+  assert.equal(jargonPattern.test(r1.why_this_one.join(' ')), false);
+  assert.equal(jargonPattern.test(r2.why_this_one.join(' ')), false);
+  assert.notDeepEqual(
+    r1.why_this_one,
+    r2.why_this_one,
+    'Even when two students choose identical quiz options, their reasons must vary'
+  );
+
+  // 2. Different quiz option choices produce domain-aligned plain-English reasons quoting chosen options
+  let sSec = initAgentSession({ track: 'software', prerequisiteMode: 'zero', totalTarget: 25 });
+  for (let i = 0; i < 25; i += 1) {
+    sSec = agentNextQuestion({ currentSession: sSec, selectedOptionKey: 'D' });
+  }
+  const rSec = computeFinalResults(sSec);
+  assert.equal(rSec.domain_id, 'security');
+  assert.equal(jargonPattern.test(rSec.why_this_one.join(' ')), false);
+  assert.notDeepEqual(rSec.why_this_one, r1.why_this_one);
+
+  // 3. Every single domain produces 3 plain-English, jargon-free bullets
+  const allDomains = [
+    'ai',
+    'data',
+    'web',
+    'security',
+    'cloud',
+    'systems',
+    'mobile',
+    'iot',
+    'robotics',
+    'vlsi',
+    'networking',
+  ];
+  for (const domId of allDomains) {
+    const bullets = buildStudentFriendlyWhyThisOne(
+      {
+        domainId: domId,
+        title: domId.toUpperCase(),
+        demandTrend: 'Rising',
+        fresherSalaryDisplay: '₹5.0 - ₹10.0 LPA',
+      },
+      { track: ['iot', 'robotics', 'vlsi', 'networking'].includes(domId) ? 'hardware' : 'software' }
+    );
+    assert.equal(bullets.length, 3, `Expected 3 bullets for ${domId}`);
+    for (const bullet of bullets) {
+      assert.ok(bullet.trim().length > 20, `Bullet too short for ${domId}`);
+      assert.equal(jargonPattern.test(bullet), false, `Found jargon in ${domId}: ${bullet}`);
+    }
+  }
 });

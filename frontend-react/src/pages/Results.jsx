@@ -4,7 +4,10 @@ import { useAuth } from '../context/AuthContext';
 import domainsData from '../data/domains.json';
 import { getApiBaseUrl } from '../utils/roadmapHelper';
 import { getMastery, predictDomainAndMarket } from '../services/apiService';
-import { buildPhase6RecommendationFromSession } from '../data/adaptive/recommendationEngine';
+import {
+  buildPhase6RecommendationFromSession,
+  buildStudentFriendlyWhyThisOne,
+} from '../data/adaptive/recommendationEngine';
 import { getPhase4DomainBundle } from '../data/phase4DataLoader';
 import {
   ArrowRight,
@@ -134,7 +137,23 @@ export default function Results() {
   const phase6Recommendation = useMemo(() => {
     if (!resultsData) return null;
     if (resultsData.phase6Recommendation?.topDomain) {
-      return resultsData.phase6Recommendation;
+      const existing = resultsData.phase6Recommendation;
+      const needsFriendlyRefresh =
+        !Array.isArray(existing.whyThisOne) ||
+        existing.whyThisOne.length === 0 ||
+        existing.whyThisOne.some((b) =>
+          /RIASEC|O\*NET|Euclidean|Knowledge-Ladder|weight\s+0\./i.test(String(b))
+        );
+      if (needsFriendlyRefresh) {
+        return {
+          ...existing,
+          whyThisOne: buildStudentFriendlyWhyThisOne(existing.topDomain, {
+            ...resultsData,
+            adaptiveMastery,
+          }),
+        };
+      }
+      return existing;
     }
     return buildPhase6RecommendationFromSession({
       ...resultsData,
@@ -190,7 +209,7 @@ export default function Results() {
         <div className="state-container" style={{ maxWidth: '440px', width: '100%' }}>
           <Loader2 size={36} className="animate-spin" style={{ color: 'var(--color-accent)' }} />
           <h2 className="state-title">Loading your result...</h2>
-          <p className="state-description">Compiling weighted RIASEC, readiness, and India market demand scores.</p>
+          <p className="state-description">Analyzing your quiz answers, problem-solving style, and career fit...</p>
         </div>
       </div>
     );
@@ -236,7 +255,7 @@ export default function Results() {
     phase4Bundle?.domain?.overview ||
     topDomain.overview ||
     matchedDomain?.description ||
-    'Best combined fit across your RIASEC interests, verified readiness, and Indian job-market demand.';
+    'Best match based on the choices you made in the quiz, your problem-solving style, and Indian job-market demand.';
 
   return (
     <div style={{

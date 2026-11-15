@@ -16,6 +16,12 @@ import adaptiveBank from './adaptiveQuestionBank.js';
 import { QUIZ_DATA } from '../questions.js';
 import { buildPhase6RecommendationFromSession } from './recommendationEngine.js';
 
+let _sessionVariationSeq = 0;
+function nextSessionVariationSeed() {
+  _sessionVariationSeq += 1;
+  return `v${_sessionVariationSeq}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
 // =========================================================================
 // TRACK & DOMAIN METADATA SPECIFICATIONS
 // =========================================================================
@@ -690,6 +696,7 @@ export const DiagnosticAgent = {
     }
 
     // 6. Phase 6 Single-Domain Weighted Scoring & Evidence Ledger
+    const variationSeed = session.variationSeed || nextSessionVariationSeed();
     const phase6Recommendation = buildPhase6RecommendationFromSession({
       track,
       rawInterestScores: session.interestScores,
@@ -698,6 +705,12 @@ export const DiagnosticAgent = {
       domainKnowledgeScores: knowledgeScores,
       currentLadderLevel: session.currentLadderLevel,
       knowledgeScores: session.knowledgeScores,
+      history: session.history || [],
+      declaredPrerequisites: session.declaredPrerequisites || [],
+      prerequisiteMode: session.prerequisiteMode || 'zero',
+      semester: session.semester || '1-2',
+      domainFactors: session.domainFactors || {},
+      variationSeed,
     });
 
     const resolvedTopDomain = phase6Recommendation?.topDomain || {
@@ -751,6 +764,7 @@ export const DiagnosticAgent = {
       track,
       trackTitle: track === 'hardware' ? 'Hardware Engineering Track' : 'Software Engineering Track',
       semester: session.semester || '1-2',
+      variationSeed,
       domainFactors: session.domainFactors || {},
       prerequisiteProfile: {
         mode: session.prerequisiteMode,
@@ -831,6 +845,8 @@ export const DiagnosticAgent = {
         step: h.step,
         itemId: h.itemId,
         prompt: h.prompt,
+        tier: h.tier || null,
+        primaryDomain: h.primaryDomain || null,
         status: h.status || (h.isSkipped ? 'skipped' : h.isDontKnow ? 'dont_know' : h.isCorrect === true ? 'correct' : h.isCorrect === false ? 'incorrect' : 'answered'),
         selectedKey: h.selectedKey,
         selectedText: h.selectedText,
@@ -1229,6 +1245,7 @@ export function initAgentSession(arg1 = 'software', arg2 = 25, arg3 = null) {
     prerequisiteMode,
     semester,
     domainFactors,
+    variationSeed: (typeof arg1 === 'object' && arg1?.variationSeed) || nextSessionVariationSeed(),
     declaredPrerequisites,
     strategyAnalysis,
     totalTarget: Math.min(totalTarget, trackItems.length),
