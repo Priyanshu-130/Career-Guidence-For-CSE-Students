@@ -292,35 +292,6 @@ export default function Results() {
                 <p style={{ fontSize: 'var(--text-base)', color: 'var(--color-text-2)', maxWidth: '620px', margin: 0, lineHeight: 1.6 }}>
                   {domainSummary}
                 </p>
-
-                {mlMarketData && (
-                  <div
-                    data-testid="hero-ml-badge"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      flexWrap: 'wrap',
-                      gap: '8px',
-                      marginTop: 'var(--space-2)',
-                      padding: '6px 12px',
-                      borderRadius: 'var(--radius-full)',
-                      backgroundColor: mlMarketData.source === 'ml_backend' ? 'var(--color-success-lt)' : 'var(--color-amber-lt)',
-                      border: `1px solid ${mlMarketData.source === 'ml_backend' ? 'var(--color-success)' : 'var(--color-amber)'}`,
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.76rem',
-                      fontWeight: 700,
-                      color: mlMarketData.source === 'ml_backend' ? '#047857' : '#B45309',
-                    }}
-                  >
-                    <Sparkles size={13} />
-                    <span>
-                      ML Match: {mlMarketData.primary_domain}
-                      {mlMarketData.top_predictions?.[0]?.confidence_pct != null
-                        ? ` (${Number(mlMarketData.top_predictions[0].confidence_pct).toFixed(1)}%)`
-                        : ''}
-                    </span>
-                  </div>
-                )}
               </div>
 
               <div
