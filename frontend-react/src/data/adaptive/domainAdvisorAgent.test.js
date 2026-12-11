@@ -5,8 +5,12 @@ import {
   initAgentSession, 
   agentNextQuestion, 
   computeFinalResults, 
-  DOMAIN_METADATA 
+  DOMAIN_METADATA,
+  MIN_ANSWERED_TRIGGER,
+  MIN_ANSWERED_TARGET,
+  MAX_EXTENDED_TOTAL_QUESTIONS
 } from './domainAdvisorAgent.js';
+import { buildPhase6RecommendationFromSession } from './recommendationEngine.js';
 
 test('Adaptive Question Bank: 100+ items and licensing attribution integrity', () => {
   const items = adaptiveBank.items || [];
@@ -308,6 +312,185 @@ test('Phase 3 Skip: Skipping every question still stops strictly at the 25-item 
 
   const results = computeFinalResults(session);
   assert.equal(results.readiness_summary.skipped_count, 25);
+  assert.equal(results.noResult, true);
+  assert.equal(results.top_domain, null);
+  assert.equal(results.domain_id, null);
+});
+
+test('Minimum 15 questions rule: configuring fewer than 12 questions increases target to at least 15', () => {
+  const session = initAgentSession({
+    track: 'software',
+    prerequisiteMode: 'zero',
+    totalTarget: 10
+  });
+
+  assert.equal(session.totalTarget, MIN_ANSWERED_TARGET);
+  assert.equal(session.questionsExtended, true);
+});
+
+test('Minimum 15 answers rule (Software): answering fewer than 12 in 25 extends questions until 15 real answers are chosen', () => {
+  let session = initAgentSession({
+    track: 'software',
+    prerequisiteMode: 'zero',
+    totalTarget: 25
+  });
+
+  // Answer 10 questions (option C = Web), then click "I don't know" on 14 questions -> total 24 steps, max possible in 25 is 11 < 12
+  for (let step = 1; step <= 24; step++) {
+    if (step <= 10) {
+      session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'C' });
+    } else {
+      session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'IDK', isDontKnow: true });
+    }
+  }
+
+  assert.equal(session.isComplete, false, 'Session must extend when fewer than 12 real answers are possible');
+  assert.equal(session.questionsExtended, true);
+  assert.equal(session.answeredCount, 10);
+  assert.equal(session.totalTarget, 29, 'Should extend to 24 + (15 - 10) = 29 questions');
+
+  // Click IDK one more time during extension -> target grows by 1 to 30
+  session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'IDK', isDontKnow: true });
+  assert.equal(session.isComplete, false);
+  assert.equal(session.totalTarget, 30);
+
+  // Answer the remaining 5 questions -> reaches 15 real answers and completes cleanly
+  for (let i = 0; i < 5; i++) {
+    session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'C' });
+  }
+
+  assert.equal(session.isComplete, true);
+  assert.equal(session.answeredCount, 15);
+  assert.equal(session.history.length, 30);
+
+  const results = computeFinalResults(session);
+  assert.equal(results.noResult, false);
+  assert.equal(results.shortlist[0].domainId, 'web');
+  assert.ok(['ai', 'data', 'web', 'security', 'cloud', 'systems'].includes(results.domain_id));
+  assert.ok(results.top_domain);
+  assert.equal(results.readiness_summary.answered_count, 15);
+});
+
+test('Minimum 15 answers rule (Hardware): answering fewer than 12 extends with fresh hardware pool items to reach 15 answers', () => {
+  let session = initAgentSession({
+    track: 'hardware',
+    prerequisiteMode: 'zero',
+    totalTarget: 25
+  });
+
+  assert.ok(session.eligibleItemIds.length >= 50, `Expected >= 50 hardware items, got ${session.eligibleItemIds.length}`);
+
+  // Answer 8 questions (option B = Robotics), then IDK on 17 questions, then answer extra questions until complete
+  let step = 0;
+  while (!session.isComplete && step < 60) {
+    step += 1;
+    if (step <= 8 || step > 25) {
+      session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'B' });
+    } else {
+      session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'IDK', isDontKnow: true });
+    }
+  }
+
+  assert.equal(session.isComplete, true);
+  assert.equal(session.questionsExtended, true);
+  assert.equal(session.answeredCount, MIN_ANSWERED_TARGET);
+
+  const results = computeFinalResults(session);
+  assert.equal(results.noResult, false);
+  assert.equal(results.shortlist[0].domainId, 'robotics');
+  assert.ok(['iot', 'robotics', 'vlsi', 'networking'].includes(results.domain_id));
+  assert.ok(results.top_domain);
+});
+
+test('Boundary check: answering exactly 12 questions in 25 completes normally without extension', () => {
+  let session = initAgentSession({
+    track: 'software',
+    prerequisiteMode: 'zero',
+    totalTarget: 25
+  });
+
+  for (let step = 1; step <= 25; step++) {
+    if (step <= MIN_ANSWERED_TRIGGER) {
+      session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'A' });
+    } else {
+      session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'IDK', isDontKnow: true });
+    }
+  }
+
+  assert.equal(session.isComplete, true);
+  assert.equal(session.questionsExtended, false);
+  assert.equal(session.history.length, 25);
+  assert.equal(session.answeredCount, 12);
+
+  const results = computeFinalResults(session);
+  assert.equal(results.noResult, false);
+  assert.equal(results.domain_id, 'ai');
+});
+
+test('All "I don\'t know" responses return noResult and never show a domain recommendation', () => {
+  let session = initAgentSession({
+    track: 'software',
+    prerequisiteMode: 'zero',
+    totalTarget: 25
+  });
+
+  let steps = 0;
+  while (!session.isComplete && steps < 40) {
+    session = agentNextQuestion({
+      currentSession: session,
+      selectedOptionKey: 'IDK',
+      isDontKnow: true
+    });
+    steps += 1;
+  }
+
+  assert.equal(session.isComplete, true);
+  assert.equal(session.history.length, 25, 'All-IDK session should stop cleanly at 25 without looping');
+  assert.equal(session.answeredCount, 0);
+  assert.equal(session.dontKnowCount, 25);
+
+  const results = computeFinalResults(session);
+  assert.equal(results.noResult, true);
+  assert.equal(results.noResultReason, 'all_dont_know');
+  assert.equal(results.top_domain, null);
+  assert.equal(results.domain_id, null);
+  assert.equal(results.phase6Recommendation, null);
+  assert.deepEqual(results.shortlist, []);
+  assert.equal(results.readiness_summary.dont_know_count, 25);
+  assert.equal(results.readiness_summary.answered_count, 0);
+
+  // Even if someone passes an all-IDK session directly into buildPhase6RecommendationFromSession
+  const phase6 = buildPhase6RecommendationFromSession(session);
+  assert.equal(phase6.noResult, true);
+  assert.equal(phase6.topDomain, null);
+});
+
+test('Safety cap: answering 2 questions then IDK on all remaining stops at safety cap with noResult', () => {
+  let session = initAgentSession({
+    track: 'software',
+    prerequisiteMode: 'zero',
+    totalTarget: 25
+  });
+
+  let steps = 0;
+  while (!session.isComplete && steps < 80) {
+    steps += 1;
+    if (steps <= 2) {
+      session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'A' });
+    } else {
+      session = agentNextQuestion({ currentSession: session, selectedOptionKey: 'IDK', isDontKnow: true });
+    }
+  }
+
+  assert.equal(session.isComplete, true);
+  assert.equal(session.history.length, MAX_EXTENDED_TOTAL_QUESTIONS);
+  assert.equal(session.answeredCount, 2);
+
+  const results = computeFinalResults(session);
+  assert.equal(results.noResult, true);
+  assert.equal(results.noResultReason, 'insufficient_answers');
+  assert.equal(results.top_domain, null);
+  assert.equal(results.domain_id, null);
 });
 
 

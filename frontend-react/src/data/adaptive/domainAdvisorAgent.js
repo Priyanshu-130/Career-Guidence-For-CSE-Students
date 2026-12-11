@@ -16,6 +16,10 @@ import adaptiveBank from './adaptiveQuestionBank.js';
 import { QUIZ_DATA } from '../questions.js';
 import { buildPhase6RecommendationFromSession } from './recommendationEngine.js';
 
+export const MIN_ANSWERED_TRIGGER = 12;
+export const MIN_ANSWERED_TARGET = 15;
+export const MAX_EXTENDED_TOTAL_QUESTIONS = 50;
+
 let _sessionVariationSeq = 0;
 function nextSessionVariationSeed() {
   _sessionVariationSeq += 1;
@@ -612,6 +616,111 @@ export const DiagnosticAgent = {
       ? ['iot', 'robotics', 'vlsi', 'networking']
       : ['ai', 'data', 'web', 'security', 'cloud', 'systems'];
 
+    const history = session.history || [];
+    const totalSteps = history.length;
+    const answeredEntries = history.filter(h => !h.isSkipped && !h.isDontKnow);
+    const dontKnowEntries = history.filter(h => h.isDontKnow);
+    const skippedEntries = history.filter(h => h.isSkipped);
+
+    const answeredCount = answeredEntries.length;
+    const dontKnowCount = dontKnowEntries.length;
+    const skippedCount = skippedEntries.length;
+    const minTrigger = session.minAnsweredTrigger ?? MIN_ANSWERED_TRIGGER;
+    const minTarget = session.minAnsweredTarget ?? MIN_ANSWERED_TARGET;
+
+    const allDontKnow = totalSteps > 0 && dontKnowCount === totalSteps;
+    const allSkippedOrDontKnow = totalSteps > 0 && answeredCount === 0;
+    const insufficientAnswers = totalSteps > 0 && answeredCount < minTrigger;
+
+    if (allDontKnow || allSkippedOrDontKnow || insufficientAnswers) {
+      let noResultReason = 'insufficient_answers';
+      let noResultTitle = 'No Result — Not Enough Answers';
+      let noResultMessage = `You answered only ${answeredCount} out of ${totalSteps} questions (${dontKnowCount} marked "I don't know", ${skippedCount} skipped). Please answer at least ${minTarget} questions so we can recommend the right CSE specialization for you.`;
+
+      if (allDontKnow) {
+        noResultReason = 'all_dont_know';
+        noResultTitle = 'No Result — All Questions Marked "I Don\'t Know"';
+        noResultMessage = `You chose "I don't know" for all ${totalSteps} questions, so we cannot recommend a CSE domain yet. Retake the assessment and pick the options that sound closest to your interests — no prior coding experience is required!`;
+      } else if (allSkippedOrDontKnow) {
+        noResultReason = dontKnowCount > 0 ? 'all_dont_know_or_skipped' : 'all_skipped';
+        noResultTitle = 'No Result — No Questions Answered';
+        noResultMessage = `You did not answer any of the ${totalSteps} questions (${dontKnowCount} "I don't know", ${skippedCount} skipped), so no domain recommendation could be generated. Retake the assessment and answer at least ${minTarget} questions to see your best-fit domain.`;
+      }
+
+      const knowledge = session.knowledgeScores || { totalAnswered: 0, correct: 0 };
+
+      return {
+        noResult: true,
+        noResultReason,
+        noResultTitle,
+        noResultMessage,
+        track,
+        trackTitle: track === 'hardware' ? 'Hardware Engineering Track' : 'Software Engineering Track',
+        semester: session.semester || '1-2',
+        variationSeed: session.variationSeed || nextSessionVariationSeed(),
+        domainFactors: session.domainFactors || {},
+        prerequisiteProfile: {
+          mode: session.prerequisiteMode,
+          declaredCount: (session.declaredPrerequisites || []).length,
+          declaredPrerequisites: session.declaredPrerequisites || [],
+          verificationItemsAttempted: knowledge.totalAnswered,
+          verifiedCount: knowledge.totalAnswered,
+          verificationItemsCorrect: knowledge.correct,
+          verifiedCorrect: knowledge.correct
+        },
+        technicalKnowledgeLevel: 'Not Assessed (Insufficient Responses)',
+        top_domain: null,
+        domain_id: null,
+        confidence_score: 0,
+        final_score: 0,
+        final_score_pct: 0,
+        why_this_one: [],
+        lower_ranked_domains: [],
+        phase6Recommendation: null,
+        rawInterestScores: session.interestScores || {},
+        uncertainty_index: 'Insufficient Data',
+        uncertainty_description: noResultMessage,
+        domainProfiles: [],
+        domainInterestScores: {},
+        domainKnowledgeScores: {},
+        all_scores: {},
+        shortlist: [],
+        strengths: [],
+        weaknesses: [],
+        missingFoundationalSkills: [],
+        evidence_ledger: {
+          whyItFits: [],
+          cautionOpenQuestions: [noResultMessage],
+          prerequisiteRecommendations: []
+        },
+        readiness_summary: {
+          items_evaluated: knowledge.totalAnswered,
+          verified_correct: knowledge.correct,
+          prerequisites_flagged: (session.prerequisiteGaps || []).length,
+          skipped_count: skippedCount,
+          dont_know_count: dontKnowCount,
+          answered_count: answeredCount,
+          total_questions: totalSteps
+        },
+        auditTrail: history.map(h => ({
+          step: h.step,
+          itemId: h.itemId,
+          prompt: h.prompt,
+          tier: h.tier || null,
+          primaryDomain: h.primaryDomain || null,
+          status: h.status || (h.isSkipped ? 'skipped' : h.isDontKnow ? 'dont_know' : h.isCorrect === true ? 'correct' : h.isCorrect === false ? 'incorrect' : 'answered'),
+          selectedKey: h.selectedKey,
+          selectedText: h.selectedText,
+          reServed: Boolean(h.reServed)
+        })),
+        ladderEvents: session.ladderEvents || [],
+        recommendedNextSteps: [
+          'Retake the assessment and answer at least 15 questions based on your curiosity and work preferences.',
+          'Browse the CSE Domains overview to learn what each specialization focuses on before trying again.'
+        ]
+      };
+    }
+
     // 1. Calculate TWO SEPARATE SCORES for every domain
     // A. Interest Score (How much student wants to learn that domain)
     const interestScores = InterestAnalyzer.calculateNormalizedInterest(session.interestScores, track);
@@ -720,7 +829,6 @@ export const DiagnosticAgent = {
       finalScorePct: primary.interestScore,
     };
 
-    const history = session.history || [];
     const primaryPicks = history.filter(h => h.primaryDomain === resolvedTopDomain.domainId).length;
 
     const evidenceLedger = {
@@ -761,6 +869,8 @@ export const DiagnosticAgent = {
     }
 
     return {
+      noResult: false,
+      noResultReason: null,
       track,
       trackTitle: track === 'hardware' ? 'Hardware Engineering Track' : 'Software Engineering Track',
       semester: session.semester || '1-2',
@@ -839,7 +949,10 @@ export const DiagnosticAgent = {
         items_evaluated: knowledge.totalAnswered,
         verified_correct: knowledge.correct,
         prerequisites_flagged: (session.prerequisiteGaps || []).length,
-        skipped_count: history.filter(h => h.status === 'skipped' || h.isSkipped).length
+        skipped_count: skippedCount,
+        dont_know_count: dontKnowCount,
+        answered_count: answeredCount,
+        total_questions: totalSteps
       },
       auditTrail: history.map(h => ({
         step: h.step,
@@ -904,8 +1017,21 @@ function buildFriendlySoftwarePool(prerequisiteMode = 'zero') {
     };
   });
 
+  // Additional plain-English exploration items from the adaptive bank so extended sessions
+  // (when a student answers fewer than 12 questions in the standard set) never run out of fresh items.
+  const bankReserve = (adaptiveBank.items || [])
+    .filter(item =>
+      item.tier === 'interest_onet' ||
+      item.tier === 'work_values_cos' ||
+      item.tier === 'cse_scenario_original'
+    )
+    .map(item => ({
+      ...item,
+      track: 'software'
+    }));
+
   if (prerequisiteMode === 'zero') {
-    return baseItems;
+    return [...baseItems, ...bankReserve];
   }
 
   // Clear, practical & jargon-free questions for students who already have some prerequisites
@@ -1060,8 +1186,8 @@ function buildFriendlySoftwarePool(prerequisiteMode = 'zero') {
     }
   }));
 
-  // Combine clear applied scenarios, conceptual checks, and intuitive core questions
-  return [...prerequisiteFriendlyScenarios, ...baseItems.slice(0, 20)];
+  // Combine clear applied scenarios, conceptual checks, intuitive core questions, and bank reserve
+  return [...prerequisiteFriendlyScenarios, ...baseItems, ...bankReserve];
 }
 
 function buildHardwareQuestionPool() {
@@ -1073,9 +1199,216 @@ function buildHardwareQuestionPool() {
     D: { domain: 'networking', meaning: 'Computer Networks: Routing global data, packet protocols, and wireless communications.' }
   };
 
-  return hwQuestions.map((q, idx) => {
+  const extraHardwareScenarios = [
+    {
+      category: 'Hardware Scenarios',
+      q: 'Your college wants to automate campus classrooms. Which hardware part would you volunteer to build?',
+      options: {
+        A: 'Smart sensors that automatically dim lights and log room temperature to a phone app.',
+        B: 'A small wheeled delivery bot that carries lab kits between classrooms.',
+        C: 'A custom low-power timing circuit designed from logic gates and microchips.',
+        D: 'A rock-solid campus Wi-Fi mesh that keeps 500 laptops connected without drops.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'A smart home device stops responding during a demo. What would you enjoy checking first?',
+      options: {
+        A: 'Whether the microcontroller firmware is reading the sensor pin correctly.',
+        B: 'Whether the motor actuator or mechanical linkage is stuck.',
+        C: 'Whether the voltage regulator or clock signal on the PCB is out of spec.',
+        D: 'Whether Wi-Fi packets are being dropped between the device and the router.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'Which engineering lab bench looks the most inviting to you?',
+      options: {
+        A: 'An ESP32 board surrounded by humidity, motion, and GPS sensor modules.',
+        B: 'A robotic rover chassis with ultrasonic rangefinders, servos, and wheels.',
+        C: 'An oscilloscope, FPGA board, and digital logic analyzer probing chip signals.',
+        D: 'A rack of programmable routers, fiber cables, and packet-capture monitors.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'If you had to pick one elective mini-project this semester, which excites you most?',
+      options: {
+        A: 'A wearable health band that alerts your phone when heart rate spikes.',
+        B: 'A self-balancing two-wheel robot that stabilizes itself when nudged.',
+        C: 'Designing a miniature 8-bit CPU inside an FPGA simulator.',
+        D: 'Building a fault-tolerant multi-hop wireless network for disaster relief.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'Which technical challenge sounds the most satisfying to solve?',
+      options: {
+        A: 'Making a battery-powered field sensor run for two years on a single AA cell.',
+        B: 'Making a robotic gripper pick up a fragile egg without cracking it.',
+        C: 'Shaving nanoseconds off an arithmetic unit so a chip runs faster and cooler.',
+        D: 'Cutting network latency in half across congested wireless channels.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'At a tech expo, which booth would you stop at first?',
+      options: {
+        A: 'Smart agriculture nodes monitoring soil health across an entire farm.',
+        B: 'Autonomous warehouse robots sorting and stacking packages smoothly.',
+        C: 'Next-generation 2nm processor wafers and custom AI accelerator chips.',
+        D: 'Satellite-to-phone 6G communication dishes and high-speed optical routers.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'When reading about electric cars, which subsystem catches your eye first?',
+      options: {
+        A: 'The hundreds of cabin and battery sensors streaming live diagnostics to the app.',
+        B: 'The steering, braking, and autonomous motion-control actuators.',
+        C: 'The custom silicon processors handling real-time decisions on board.',
+        D: 'The vehicle-to-vehicle wireless communication preventing traffic collisions.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'Which kind of bug would you feel proudest to track down?',
+      options: {
+        A: 'Fixing a sensor module that drifted after running continuously for 48 hours.',
+        B: 'Eliminating a slight wobble in a drone hover controller.',
+        C: 'Catching a rare timing race condition inside a digital circuit design.',
+        D: 'Pinpointing a misconfigured routing table slowing down an entire office.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'What kind of diagram do you enjoy looking at most?',
+      options: {
+        A: 'A pinout chart showing how sensors and relays wire into a tiny board.',
+        B: 'A mechanical motion diagram showing joints, torque, and balance.',
+        C: 'A gate-level schematic showing registers, multiplexers, and data buses.',
+        D: 'A network topology map showing switches, subnets, and signal paths.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'If you joined a hardware startup, which role sounds most like you?',
+      options: {
+        A: 'Prototyping connected consumer gadgets and their companion sensor firmware.',
+        B: 'Building autonomous inspection robots for factories and bridges.',
+        C: 'Designing and verifying custom silicon blocks for wearable processors.',
+        D: 'Architecting low-latency wireless backhaul links for remote towns.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'Which everyday innovation feels the coolest to you?',
+      options: {
+        A: 'Smart energy meters that alert you the moment an appliance wastes power.',
+        B: 'Robotic vacuum cleaners that map an entire home and dodge obstacles.',
+        C: 'Tiny laptop chips that deliver desktop speed without even needing a fan.',
+        D: 'Seamless Wi-Fi roaming where video calls never glitch as you walk around.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'In a 24-hour hardware hackathon, which task would you jump on?',
+      options: {
+        A: 'Reading live air-quality data from a sensor and pushing alerts to a phone.',
+        B: 'Tuning motor speeds so our line-following bot finishes the track fastest.',
+        C: 'Writing a hardware state machine in Verilog to drive an LED matrix.',
+        D: 'Setting up reliable low-latency telemetry between devices over radio.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'Which college workshop would you sign up for immediately?',
+      options: {
+        A: 'Hands-On Smart Home Prototyping with ESP32 and MQTT.',
+        B: 'Intro to Autonomous Drones and PID Motion Control.',
+        C: 'Inside Modern CPUs: Digital Logic to Silicon Tape-Out.',
+        D: 'How the Internet Moves Data: Routers, Fiber Optics & Wireless Protocols.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'When designing a smart hospital bed, which piece interests you most?',
+      options: {
+        A: 'Connecting pulse and posture sensors that notify nurses automatically.',
+        B: 'Smooth motorized positioning that adjusts safely for patient comfort.',
+        C: 'Ultra-reliable medical-grade embedded controller chip architecture.',
+        D: 'Secure, zero-drop hospital wireless links transmitting patient telemetry.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'What kind of hands-on tool would you love learning to master?',
+      options: {
+        A: 'A microcontroller starter kit with sensors, displays, and Bluetooth modules.',
+        B: 'A 3D printer, servo kit, and motor driver controller board.',
+        C: 'An FPGA development board and hardware simulation waveforms.',
+        D: 'Managed network switches, spectrum analyzers, and routing labs.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'Which career problem sounds most meaningful to work on?',
+      options: {
+        A: 'Deploying low-cost flood and wildfire early-warning sensors in rural areas.',
+        B: 'Building assistive robotic exoskeletons that help patients walk again.',
+        C: 'Designing ultra-efficient chips that cut global data-center power use.',
+        D: 'Bringing affordable high-speed broadband connectivity to unconnected villages.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'When a new smartphone launches, which spec do you check first?',
+      options: {
+        A: 'New smart sensors (barometer, UWB tracking, health sensing) and ecosystem sync.',
+        B: 'Camera gimbal stabilization and precision haptic motor feedback.',
+        C: 'The new processor architecture, transistor node size, and neural engine.',
+        D: 'Wi-Fi 7, 5G modem speeds, and satellite emergency connectivity.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'Which type of measurement excites you when testing a prototype?',
+      options: {
+        A: 'Seeing real-time temperature and motion readings update cleanly every second.',
+        B: 'Watching a robotic arm hit the exact millimeter target repeatedly.',
+        C: 'Verifying clean clock edges and zero timing violations at high frequency.',
+        D: 'Measuring gigabit throughput with near-zero packet loss.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'What kind of open-source hardware project would you love to contribute to?',
+      options: {
+        A: 'A DIY weather station kit anyone can build and connect to an app.',
+        B: 'An open-source quadruped walking robot powered by affordable motors.',
+        C: 'An open-source RISC-V processor core written in hardware description language.',
+        D: 'An open-source mesh router firmware improving range and reliability.'
+      }
+    },
+    {
+      category: 'Hardware Scenarios',
+      q: 'Looking five years ahead, which achievement would make you proudest?',
+      options: {
+        A: 'Having a smart connected device you engineered used in thousands of homes.',
+        B: 'Watching an autonomous robot you designed complete a real-world mission.',
+        C: 'Holding a physical microchip that contains a subsystem you architected.',
+        D: 'Operating a resilient communication network connecting millions of users.'
+      }
+    }
+  ];
+
+  const allHardwareQuestions = [...hwQuestions, ...extraHardwareScenarios];
+
+  return allHardwareQuestions.map((q, idx) => {
     const isTech = q.category === 'Technical';
-    const qId = `hw_item_${String(idx + 1).padStart(3, '0')}`;
+    const qId = idx < hwQuestions.length
+      ? `hw_item_${String(idx + 1).padStart(3, '0')}`
+      : `hw_ext_${String(idx - hwQuestions.length + 1).padStart(3, '0')}`;
     
     const options = Object.entries(q.options || {}).map(([key, text]) => {
       const mapping = clusterMapping[key] || { domain: 'iot', meaning: 'Physical Computing & Electronics' };
@@ -1192,6 +1525,31 @@ export function initAgentSession(arg1 = 'software', arg2 = 25, arg3 = null) {
     trackItems = bankItems;
   }
 
+  // Deduplicate track items by id while preserving order
+  const seenTrackIds = new Set();
+  trackItems = trackItems.filter(item => {
+    if (!item || !item.id || seenTrackIds.has(item.id)) return false;
+    seenTrackIds.add(item.id);
+    return true;
+  });
+
+  const minAnsweredTrigger =
+    typeof arg1 === 'object' && arg1 !== null && typeof arg1.minAnsweredTrigger === 'number'
+      ? arg1.minAnsweredTrigger
+      : MIN_ANSWERED_TRIGGER;
+  const minAnsweredTarget =
+    typeof arg1 === 'object' && arg1 !== null && typeof arg1.minAnsweredTarget === 'number'
+      ? arg1.minAnsweredTarget
+      : MIN_ANSWERED_TARGET;
+
+  // If fewer than 12 questions were requested, increase target to at least 15 questions
+  const requestedTarget = totalTarget < minAnsweredTrigger ? minAnsweredTarget : totalTarget;
+  const initialTarget = Math.min(requestedTarget, trackItems.length);
+  const maxTotalCap = Math.min(
+    trackItems.length,
+    Math.max(initialTarget, MAX_EXTENDED_TOTAL_QUESTIONS)
+  );
+
   // 3. Initial Question Selection
   let initialItem = trackItems[0];
 
@@ -1248,7 +1606,18 @@ export function initAgentSession(arg1 = 'software', arg2 = 25, arg3 = null) {
     variationSeed: (typeof arg1 === 'object' && arg1?.variationSeed) || nextSessionVariationSeed(),
     declaredPrerequisites,
     strategyAnalysis,
-    totalTarget: Math.min(totalTarget, trackItems.length),
+    initialTarget,
+    totalTarget: initialTarget,
+    maxTotalCap,
+    minAnsweredTrigger,
+    minAnsweredTarget,
+    answeredCount: 0,
+    dontKnowCount: 0,
+    skippedCount: 0,
+    questionsExtended: totalTarget < minAnsweredTrigger,
+    extensionReason: totalTarget < minAnsweredTrigger
+      ? `Increased assessment length to a minimum of ${initialTarget} questions.`
+      : null,
     currentStep: 1,
     declaredInterest,
     askedItemIds: [initialItem.id],
@@ -1341,8 +1710,8 @@ export function agentNextQuestion({
       reservedSet.add(currentId);
     }
 
-    if (dontKnow && !selectedOpt) {
-      // Dedicated "I don't know" button on any item
+    if (dontKnow) {
+      // Dedicated "I don't know" button or inline "haven't learned yet" option on any item
       isCorrect = false;
       const isVerif = currentItem && (
         currentItem.tier === 'logic_bebras' ||
@@ -1463,10 +1832,51 @@ export function agentNextQuestion({
     .map(id => itemMap.get(id))
     .filter(Boolean);
 
-  // Check completion (strictly honors totalTarget / 25-item cap)
-  if (nextStepNum > currentSession.totalTarget || (candidates.length === 0 && pendingSkips.length === 0)) {
+  const answeredCount = updatedHistory.filter(h => !h.isSkipped && !h.isDontKnow).length;
+  const dontKnowCount = updatedHistory.filter(h => h.isDontKnow).length;
+  const skippedCount = updatedHistory.filter(h => h.isSkipped).length;
+
+  const initialTarget = currentSession.initialTarget ?? currentSession.totalTarget;
+  const minAnsweredTrigger = currentSession.minAnsweredTrigger ?? MIN_ANSWERED_TRIGGER;
+  const minAnsweredTarget = currentSession.minAnsweredTarget ?? MIN_ANSWERED_TARGET;
+  const maxTotalCap = currentSession.maxTotalCap ?? Math.max(initialTarget, MAX_EXTENDED_TOTAL_QUESTIONS);
+
+  let effectiveTotalTarget = currentSession.totalTarget;
+  let questionsExtended = Boolean(currentSession.questionsExtended);
+  let extensionReason = currentSession.extensionReason || null;
+
+  const remainingInCurrentTarget = Math.max(0, effectiveTotalTarget - currentSession.currentStep);
+  const maxPossibleInCurrentTarget = answeredCount + remainingInCurrentTarget;
+
+  // If the student answered at least one question (not all IDK/skipped) and will end up with
+  // fewer than 12 real answers, dynamically extend the assessment so they answer at least 15.
+  if (
+    answeredCount > 0 &&
+    (questionsExtended || maxPossibleInCurrentTarget < minAnsweredTrigger)
+  ) {
+    questionsExtended = true;
+    const additionalAnswersNeeded = Math.max(0, minAnsweredTarget - answeredCount);
+    const desiredTarget = Math.max(initialTarget, currentSession.currentStep + additionalAnswersNeeded);
+    const maxReachableSteps = Math.min(
+      maxTotalCap,
+      currentSession.currentStep + candidates.length + pendingSkips.length
+    );
+    effectiveTotalTarget = Math.min(desiredTarget, maxReachableSteps);
+    if (answeredCount < minAnsweredTarget) {
+      extensionReason = `You have answered ${answeredCount} question${answeredCount === 1 ? '' : 's'} so far. Because fewer than ${minAnsweredTrigger} questions would be answered in the standard set, extra questions were added so you complete at least ${minAnsweredTarget} answers.`;
+    }
+  }
+
+  // Check completion
+  if (nextStepNum > effectiveTotalTarget || (candidates.length === 0 && pendingSkips.length === 0)) {
     return {
       ...currentSession,
+      totalTarget: effectiveTotalTarget,
+      answeredCount,
+      dontKnowCount,
+      skippedCount,
+      questionsExtended,
+      extensionReason,
       currentStep: nextStepNum,
       skippedItemIds: updatedSkippedItemIds,
       reservedItemIds: [...reservedSet],
@@ -1488,7 +1898,7 @@ export function agentNextQuestion({
   }
 
   // 3. Re-serve a skipped item once near the end, otherwise select next unasked candidate
-  const remainingSteps = currentSession.totalTarget - nextStepNum + 1;
+  const remainingSteps = effectiveTotalTarget - nextStepNum + 1;
   const shouldReServe = pendingSkips.length > 0 && (remainingSteps <= pendingSkips.length || candidates.length === 0);
 
   if (shouldReServe) {
@@ -1499,6 +1909,12 @@ export function agentNextQuestion({
       reservedSet.add(reServeId);
       return {
         ...currentSession,
+        totalTarget: effectiveTotalTarget,
+        answeredCount,
+        dontKnowCount,
+        skippedCount,
+        questionsExtended,
+        extensionReason,
         currentStep: nextStepNum,
         skippedItemIds: updatedSkippedItemIds,
         reservedItemIds: [...reservedSet],
@@ -1534,6 +1950,12 @@ export function agentNextQuestion({
 
   return {
     ...currentSession,
+    totalTarget: effectiveTotalTarget,
+    answeredCount,
+    dontKnowCount,
+    skippedCount,
+    questionsExtended,
+    extensionReason,
     currentStep: nextStepNum,
     askedItemIds: [...currentSession.askedItemIds, chosenItem.id],
     skippedItemIds: updatedSkippedItemIds,

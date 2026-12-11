@@ -950,6 +950,28 @@ export function buildPhase6RecommendationFromSession(
   sessionOrResults = {},
   config = recommendationConfig
 ) {
+  const historyList =
+    (Array.isArray(sessionOrResults?.history) && sessionOrResults.history.length > 0 && sessionOrResults.history) ||
+    (Array.isArray(sessionOrResults?.auditTrail) && sessionOrResults.auditTrail.length > 0 && sessionOrResults.auditTrail) ||
+    [];
+
+  const hasOnlySkippedOrIdk =
+    historyList.length > 0 && historyList.every((entry) => isSkippedOrIdkEntry(entry));
+
+  if (sessionOrResults?.noResult || hasOnlySkippedOrIdk) {
+    return {
+      noResult: true,
+      noResultReason: sessionOrResults?.noResultReason || 'all_dont_know',
+      topDomain: null,
+      whyThisOne: [],
+      rankedDomains: [],
+      lowerRankedDomains: [],
+      weights: getEffectiveWeights(config),
+      demandTrendScores:
+        config?.demand_trend_scores || recommendationConfig.demand_trend_scores,
+    };
+  }
+
   const track = sessionOrResults?.track === 'hardware' ? 'hardware' : 'software';
   const rawSource =
     sessionOrResults?.rawInterestScores ||

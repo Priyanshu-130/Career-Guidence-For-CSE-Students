@@ -135,7 +135,7 @@ export default function Results() {
   }, [user, apiBase, resultsData]);
 
   const phase6Recommendation = useMemo(() => {
-    if (!resultsData) return null;
+    if (!resultsData || resultsData.noResult) return null;
     if (resultsData.phase6Recommendation?.topDomain) {
       const existing = resultsData.phase6Recommendation;
       const needsFriendlyRefresh =
@@ -162,8 +162,14 @@ export default function Results() {
   }, [resultsData, adaptiveMastery]);
 
   useEffect(() => {
+    if (!resultsData || resultsData.noResult || !phase6Recommendation?.topDomain) {
+      setMlMarketData(null);
+      setMlLoading(false);
+      return;
+    }
+
     let cancelled = false;
-    const domId = phase6Recommendation?.topDomain?.domainId || 'ai';
+    const domId = phase6Recommendation.topDomain.domainId || 'ai';
 
     const prereqIds =
       resultsData?.declaredPrerequisites ||
@@ -176,7 +182,7 @@ export default function Results() {
     const combined = [...mappedPrereqs, ...customPart].join(', ').trim();
     const initialSkills =
       combined ||
-      (phase6Recommendation?.topDomain ? DOMAIN_DEFAULT_SKILLS[domId] : null) ||
+      DOMAIN_DEFAULT_SKILLS[domId] ||
       'Python, SQL, Machine Learning';
 
     const runInitialPrediction = async () => {
@@ -196,6 +202,7 @@ export default function Results() {
       cancelled = true;
     };
   }, [
+    resultsData,
     phase6Recommendation?.topDomain,
     resultsData?.declaredPrerequisites,
     resultsData?.prerequisiteProfile?.declaredPrerequisites,
@@ -210,6 +217,111 @@ export default function Results() {
           <Loader2 size={36} className="animate-spin" style={{ color: 'var(--color-accent)' }} />
           <h2 className="state-title">Loading your result...</h2>
           <p className="state-description">Analyzing your quiz answers, problem-solving style, and career fit...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // No Result State (e.g., all "I don't know" or insufficient real answers)
+  if (resultsData?.noResult || phase6Recommendation?.noResult) {
+    const summary = resultsData?.readiness_summary || {};
+    const totalShown = summary.total_questions ?? (resultsData?.auditTrail?.length || 0);
+    const answeredCount = summary.answered_count ?? 0;
+    const dontKnowCount = summary.dont_know_count ?? 0;
+    const skippedCount = summary.skipped_count ?? 0;
+
+    return (
+      <div style={{
+        minHeight: '100%',
+        backgroundColor: 'var(--color-bg)',
+        color: 'var(--color-text)',
+        padding: 'var(--space-4) var(--space-2) var(--space-8)',
+      }}>
+        <div style={{ maxWidth: '780px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+          <div
+            className="card"
+            style={{
+              padding: 'clamp(var(--space-3), 4vw, var(--space-5))',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+              gap: 'var(--space-3)',
+              border: '2px solid var(--color-border)',
+            }}
+          >
+            <HelpCircle size={48} style={{ color: 'var(--color-accent)' }} />
+            <div>
+              <span className="mono-tag">Assessment Incomplete — No Domain Recommended</span>
+              <h1 style={{ margin: 'var(--space-1) 0 var(--space-1) 0', fontSize: 'clamp(1.5rem, 3vw, 2rem)', color: 'var(--color-text)' }}>
+                {resultsData?.noResultTitle || 'No Result — Not Enough Answers'}
+              </h1>
+              <p style={{ margin: 0, color: 'var(--color-text-2)', fontSize: 'var(--text-base)', lineHeight: 1.65, maxWidth: '600px' }}>
+                {resultsData?.noResultMessage ||
+                  'Because you selected "I don\'t know" or skipped too many questions, we did not generate a domain recommendation. Please retake the assessment and choose at least 15 options that match your curiosity.'}
+              </p>
+            </div>
+
+            {totalShown > 0 && (
+              <div
+                style={{
+                  width: '100%',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+                  gap: 'var(--space-2)',
+                  marginTop: 'var(--space-1)',
+                }}
+              >
+                <div style={{ padding: 'var(--space-2)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg)' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-3)', fontFamily: 'var(--font-mono)' }}>QUESTIONS</div>
+                  <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--color-text)' }}>{totalShown}</div>
+                </div>
+                <div style={{ padding: 'var(--space-2)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg)' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-3)', fontFamily: 'var(--font-mono)' }}>ANSWERED</div>
+                  <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--color-text)' }}>{answeredCount}</div>
+                </div>
+                <div style={{ padding: 'var(--space-2)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg)' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-3)', fontFamily: 'var(--font-mono)' }}>I DON&apos;T KNOW</div>
+                  <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--color-accent)' }}>{dontKnowCount}</div>
+                </div>
+                <div style={{ padding: 'var(--space-2)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg)' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-3)', fontFamily: 'var(--font-mono)' }}>SKIPPED</div>
+                  <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--color-text-2)' }}>{skippedCount}</div>
+                </div>
+              </div>
+            )}
+
+            <div
+              style={{
+                width: '100%',
+                padding: 'var(--space-2) var(--space-3)',
+                borderRadius: 'var(--radius-md)',
+                backgroundColor: 'var(--color-bg-alt)',
+                borderLeft: '3px solid var(--color-accent)',
+                textAlign: 'left',
+                fontSize: 'var(--text-sm)',
+                color: 'var(--color-text-2)',
+                lineHeight: 1.6,
+              }}
+            >
+              <strong style={{ color: 'var(--color-text)' }}>Tip:</strong> Interest questions have no right or wrong answer. Pick whichever option sounds closest to what you&apos;d enjoy exploring, or browse the domains list first to see what each CSE path is about.
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', justifyContent: 'center', marginTop: 'var(--space-1)' }}>
+              <button
+                type="button"
+                onClick={() => navigate('/quiz')}
+                className="btn-primary"
+              >
+                <RotateCcw size={18} />
+                <span>Retake Assessment</span>
+              </button>
+              <Link to="/domains" className="btn-secondary">
+                <span>Explore All CSE Domains</span>
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     );

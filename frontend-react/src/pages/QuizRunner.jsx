@@ -157,8 +157,8 @@ function QuizRunnerSession({ activeTrack, passedState }) {
       declaredPrerequisites: passedState.declaredPrerequisites || []
     };
 
-    // Save to backend if authenticated
-    if (user && !user.isGuest) {
+    // Save to backend if authenticated and a valid domain recommendation was produced
+    if (user && !user.isGuest && !finalResults.noResult && finalResults.top_domain) {
       try {
         const apiUrl = getApiBaseUrl() + "/api/submit-result";
         await fetch(apiUrl, {
@@ -203,7 +203,10 @@ function QuizRunnerSession({ activeTrack, passedState }) {
   const currentQ = agentSession.currentQuestion;
   const currentStep = agentSession.currentStep;
   const totalQuestions = agentSession.totalTarget;
-  const progressPercent = Math.round((currentStep / totalQuestions) * 100);
+  const answeredCount = agentSession.answeredCount ?? 0;
+  const minAnsweredTarget = agentSession.minAnsweredTarget ?? 15;
+  const remainingAnswersNeeded = Math.max(0, minAnsweredTarget - answeredCount);
+  const progressPercent = Math.min(100, Math.round((currentStep / totalQuestions) * 100));
 
   // Options can be an object { A: '...', B: '...' } or array
   const optionsList = Array.isArray(currentQ.options)
@@ -237,7 +240,7 @@ function QuizRunnerSession({ activeTrack, passedState }) {
             <span>Change Track</span>
           </button>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
             <span style={{
               display: 'inline-block',
               padding: 'var(--space-0-5) var(--space-2)',
@@ -250,6 +253,20 @@ function QuizRunnerSession({ activeTrack, passedState }) {
               textTransform: 'uppercase'
             }}>
               {activeTrack} Track
+            </span>
+            <span style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: 'var(--text-xs)',
+              fontWeight: 700,
+              padding: 'var(--space-0-5) var(--space-1-5)',
+              borderRadius: 'var(--radius-sm)',
+              border: `1px solid ${agentSession.questionsExtended ? 'var(--color-accent)' : 'var(--color-border)'}`,
+              backgroundColor: agentSession.questionsExtended ? 'var(--color-accent-lt)' : 'var(--color-bg-alt)',
+              color: agentSession.questionsExtended ? 'var(--color-accent)' : 'var(--color-text-2)'
+            }}>
+              {agentSession.questionsExtended
+                ? `Answered ${answeredCount} / ${minAnsweredTarget} min`
+                : `Answered ${answeredCount}`}
             </span>
             <span style={{
               fontFamily: 'var(--font-mono)',
@@ -285,6 +302,28 @@ function QuizRunnerSession({ activeTrack, passedState }) {
             transition: 'width 0.25s ease'
           }} />
         </div>
+
+        {/* 2b. EXTENSION NOTICE BANNER WHEN QUESTIONS INCREASED */}
+        {agentSession.questionsExtended && remainingAnswersNeeded > 0 && (
+          <div
+            role="status"
+            style={{
+              padding: 'var(--space-2) var(--space-3)',
+              backgroundColor: 'var(--color-accent-lt)',
+              border: '1px solid var(--color-accent)',
+              borderRadius: 'var(--radius-md)',
+              fontSize: 'var(--text-sm)',
+              color: 'var(--color-text)',
+              lineHeight: 1.5
+            }}
+          >
+            <strong style={{ color: 'var(--color-accent)' }}>
+              Extra questions added (minimum {minAnsweredTarget} answers required):
+            </strong>{' '}
+            You have answered {answeredCount} question{answeredCount === 1 ? '' : 's'} so far. Please answer{' '}
+            <strong>{remainingAnswersNeeded} more</strong> question{remainingAnswersNeeded === 1 ? '' : 's'} to get an accurate CSE domain recommendation.
+          </div>
+        )}
 
         {/* 3. MAIN DISTRACTION-FREE QUESTION CARD */}
         <div className="card" style={{ padding: 'var(--space-4)', display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
