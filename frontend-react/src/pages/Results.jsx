@@ -254,11 +254,11 @@ export default function Results() {
             <div>
               <span className="mono-tag">Assessment Incomplete — No Domain Recommended</span>
               <h1 style={{ margin: 'var(--space-1) 0 var(--space-1) 0', fontSize: 'clamp(1.5rem, 3vw, 2rem)', color: 'var(--color-text)' }}>
-                {resultsData?.noResultTitle || 'No Result — Not Enough Answers'}
+                {resultsData?.noResultTitle || 'No Result — Insufficient Answers Given'}
               </h1>
               <p style={{ margin: 0, color: 'var(--color-text-2)', fontSize: 'var(--text-base)', lineHeight: 1.65, maxWidth: '600px' }}>
                 {resultsData?.noResultMessage ||
-                  'Because you selected "I don\'t know" or skipped too many questions, we did not generate a domain recommendation. Please retake the assessment and choose at least 15 options that match your curiosity.'}
+                  'Insufficient answers were given (minimum 15 answered questions required), so your result cannot be generated. Please retake the assessment and answer at least 15 questions.'}
               </p>
             </div>
 

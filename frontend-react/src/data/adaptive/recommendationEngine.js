@@ -955,13 +955,18 @@ export function buildPhase6RecommendationFromSession(
     (Array.isArray(sessionOrResults?.auditTrail) && sessionOrResults.auditTrail.length > 0 && sessionOrResults.auditTrail) ||
     [];
 
+  const realAnsweredCount = historyList.filter((entry) => !isSkippedOrIdkEntry(entry)).length;
   const hasOnlySkippedOrIdk =
-    historyList.length > 0 && historyList.every((entry) => isSkippedOrIdkEntry(entry));
+    historyList.length > 0 && realAnsweredCount === 0;
+  const hasInsufficientAnswers =
+    historyList.length > 0 && realAnsweredCount < 15;
 
-  if (sessionOrResults?.noResult || hasOnlySkippedOrIdk) {
+  if (sessionOrResults?.noResult || hasOnlySkippedOrIdk || hasInsufficientAnswers) {
     return {
       noResult: true,
-      noResultReason: sessionOrResults?.noResultReason || 'all_dont_know',
+      noResultReason:
+        sessionOrResults?.noResultReason ||
+        (hasOnlySkippedOrIdk ? 'all_dont_know' : 'insufficient_answers'),
       topDomain: null,
       whyThisOne: [],
       rankedDomains: [],

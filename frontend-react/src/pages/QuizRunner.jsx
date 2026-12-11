@@ -203,10 +203,16 @@ function QuizRunnerSession({ activeTrack, passedState }) {
   const currentQ = agentSession.currentQuestion;
   const currentStep = agentSession.currentStep;
   const totalQuestions = agentSession.totalTarget;
+  const initialTarget = agentSession.initialTarget ?? totalQuestions;
   const answeredCount = agentSession.answeredCount ?? 0;
   const minAnsweredTarget = agentSession.minAnsweredTarget ?? 15;
   const remainingAnswersNeeded = Math.max(0, minAnsweredTarget - answeredCount);
   const progressPercent = Math.min(100, Math.round((currentStep / totalQuestions) * 100));
+  const willCompleteOnAnswer =
+    currentStep === totalQuestions ||
+    (Boolean(agentSession.questionsExtended) &&
+      currentStep >= initialTarget &&
+      answeredCount + 1 >= minAnsweredTarget);
 
   // Options can be an object { A: '...', B: '...' } or array
   const optionsList = Array.isArray(currentQ.options)
@@ -318,10 +324,10 @@ function QuizRunnerSession({ activeTrack, passedState }) {
             }}
           >
             <strong style={{ color: 'var(--color-accent)' }}>
-              Extra questions added (minimum {minAnsweredTarget} answers required):
+              15 extra questions added (minimum {minAnsweredTarget} answers required):
             </strong>{' '}
             You have answered {answeredCount} question{answeredCount === 1 ? '' : 's'} so far. Please answer{' '}
-            <strong>{remainingAnswersNeeded} more</strong> question{remainingAnswersNeeded === 1 ? '' : 's'} to get an accurate CSE domain recommendation.
+            <strong>{remainingAnswersNeeded} more</strong> question{remainingAnswersNeeded === 1 ? '' : 's'} — if you skip or choose &ldquo;I don&apos;t know&rdquo; and finish with fewer than {minAnsweredTarget} answers, no result can be generated.
           </div>
         )}
 
@@ -483,7 +489,7 @@ function QuizRunnerSession({ activeTrack, passedState }) {
                 <Loader2 size={18} className="animate-spin" />
                 <span>Processing...</span>
               </>
-            ) : currentStep === totalQuestions ? (
+            ) : willCompleteOnAnswer ? (
               <>
                 <span>Complete Assessment</span>
                 <ArrowRight size={18} />

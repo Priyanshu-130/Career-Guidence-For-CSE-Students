@@ -253,10 +253,7 @@ export default function DomainAssessmentRunner() {
                   <option value={2}>Semester 2 (1st Year - Spring)</option>
                   <option value={3}>Semester 3 (2nd Year - Sophomore)</option>
                   <option value={4}>Semester 4 (2nd Year - Mid-College)</option>
-                  <option value={5}>Semester 5 (3rd Year - Junior Pre-Placement)</option>
-                  <option value={6}>Semester 6 (3rd Year - Internship Season)</option>
-                  <option value={7}>Semester 7 (4th Year - Senior Placements)</option>
-                  <option value={8}>Semester 8 (4th Year - Capstone & Graduation)</option>
+                  <option value={5}>Semester 5 (3rd Year - Specialization & Pre-Placement)</option>
                 </select>
               </div>
 

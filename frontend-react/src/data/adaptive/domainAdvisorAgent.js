@@ -18,7 +18,8 @@ import { buildPhase6RecommendationFromSession } from './recommendationEngine.js'
 
 export const MIN_ANSWERED_TRIGGER = 12;
 export const MIN_ANSWERED_TARGET = 15;
-export const MAX_EXTENDED_TOTAL_QUESTIONS = 50;
+export const EXTRA_QUESTIONS_ON_EXTENSION = 15;
+export const MAX_EXTENDED_TOTAL_QUESTIONS = 40;
 
 let _sessionVariationSeq = 0;
 function nextSessionVariationSeed() {
@@ -131,8 +132,7 @@ export const TRACK_DESCRIPTIONS = {
 export const SEMESTER_OPTIONS = [
   { id: '1-2', label: 'Semester 1–2', sublabel: '1st Year · Exploring Foundations' },
   { id: '3-4', label: 'Semester 3–4', sublabel: '2nd Year · Building Core & Projects' },
-  { id: '5-6', label: 'Semester 5–6', sublabel: '3rd Year · Specialization & Internships' },
-  { id: '7-8', label: 'Semester 7–8', sublabel: 'Final Year · Placements & Capstone' }
+  { id: '5', label: 'Semester 5', sublabel: '3rd Year · Finalizing Specialization & Internships' }
 ];
 
 export const DOMAIN_FACTOR_OPTIONS = {
@@ -625,26 +625,37 @@ export const DiagnosticAgent = {
     const answeredCount = answeredEntries.length;
     const dontKnowCount = dontKnowEntries.length;
     const skippedCount = skippedEntries.length;
-    const minTrigger = session.minAnsweredTrigger ?? MIN_ANSWERED_TRIGGER;
-    const minTarget = session.minAnsweredTarget ?? MIN_ANSWERED_TARGET;
+    const minRequired = session.minAnsweredTarget ?? MIN_ANSWERED_TARGET;
+    const initialTarget = session.initialTarget ?? 25;
 
     const allDontKnow = totalSteps > 0 && dontKnowCount === totalSteps;
     const allSkippedOrDontKnow = totalSteps > 0 && answeredCount === 0;
-    const insufficientAnswers = totalSteps > 0 && answeredCount < minTrigger;
+    const insufficientAnswers = totalSteps > 0 && answeredCount < minRequired;
+
+    const extensionEntries = session.questionsExtended
+      ? history.filter(h => h.step > initialTarget)
+      : [];
+    const skippedOrIdkAllExtension =
+      extensionEntries.length > 0 &&
+      extensionEntries.every(h => h.isSkipped || h.isDontKnow);
 
     if (allDontKnow || allSkippedOrDontKnow || insufficientAnswers) {
       let noResultReason = 'insufficient_answers';
-      let noResultTitle = 'No Result — Not Enough Answers';
-      let noResultMessage = `You answered only ${answeredCount} out of ${totalSteps} questions (${dontKnowCount} marked "I don't know", ${skippedCount} skipped). Please answer at least ${minTarget} questions so we can recommend the right CSE specialization for you.`;
+      let noResultTitle = 'No Result — Insufficient Answers Given';
+      let noResultMessage = `Insufficient answers given (${answeredCount} answered out of ${totalSteps} questions; minimum ${minRequired} answers required), so your result cannot be generated. Please retake the assessment and answer at least ${minRequired} questions.`;
 
       if (allDontKnow) {
         noResultReason = 'all_dont_know';
         noResultTitle = 'No Result — All Questions Marked "I Don\'t Know"';
-        noResultMessage = `You chose "I don't know" for all ${totalSteps} questions, so we cannot recommend a CSE domain yet. Retake the assessment and pick the options that sound closest to your interests — no prior coding experience is required!`;
+        noResultMessage = `Insufficient answers given — you selected "I don't know" for all ${totalSteps} questions, so your result cannot be generated. Retake the assessment and answer at least ${minRequired} questions based on your interests (no prior coding knowledge is required).`;
       } else if (allSkippedOrDontKnow) {
         noResultReason = dontKnowCount > 0 ? 'all_dont_know_or_skipped' : 'all_skipped';
-        noResultTitle = 'No Result — No Questions Answered';
-        noResultMessage = `You did not answer any of the ${totalSteps} questions (${dontKnowCount} "I don't know", ${skippedCount} skipped), so no domain recommendation could be generated. Retake the assessment and answer at least ${minTarget} questions to see your best-fit domain.`;
+        noResultTitle = 'No Result — Insufficient Answers Given';
+        noResultMessage = `Insufficient answers given — you did not answer any of the ${totalSteps} questions (${dontKnowCount} "I don't know", ${skippedCount} skipped), so your result cannot be generated. Retake the assessment and answer at least ${minRequired} questions.`;
+      } else if (skippedOrIdkAllExtension) {
+        noResultReason = 'extended_questions_unanswered';
+        noResultTitle = 'No Result — Insufficient Answers Given';
+        noResultMessage = `Insufficient answers given — you skipped or selected "I don't know" on the extra ${extensionEntries.length} questions (${answeredCount} answered out of ${minRequired} minimum required), so your result cannot be generated. Please retake the assessment and answer at least ${minRequired} questions.`;
       }
 
       const knowledge = session.knowledgeScores || { totalAnswered: 0, correct: 0 };
@@ -856,7 +867,7 @@ export const DiagnosticAgent = {
       `Review India market demand and high-value skills on the ${resolvedTopDomain.title} Domain Page.`
     ];
 
-    if (session.semester === '5-6' || session.semester === '7-8') {
+    if (session.semester === '5' || session.semester === '5-6' || session.semester === '7-8') {
       nextSteps[0] = `Focus on hands-on ${resolvedTopDomain.title} portfolio projects and internship/placement prep tailored for Semester ${session.semester}.`;
     } else if (session.semester === '3-4') {
       nextSteps[0] = `Start building 1–2 practical mini-projects in ${resolvedTopDomain.title} alongside your Semester ${session.semester} coursework.`;
@@ -1541,13 +1552,18 @@ export function initAgentSession(arg1 = 'software', arg2 = 25, arg3 = null) {
     typeof arg1 === 'object' && arg1 !== null && typeof arg1.minAnsweredTarget === 'number'
       ? arg1.minAnsweredTarget
       : MIN_ANSWERED_TARGET;
+  const extraQuestionsCount =
+    typeof arg1 === 'object' && arg1 !== null && typeof arg1.extraQuestionsCount === 'number'
+      ? arg1.extraQuestionsCount
+      : EXTRA_QUESTIONS_ON_EXTENSION;
 
-  // If fewer than 12 questions were requested, increase target to at least 15 questions
-  const requestedTarget = totalTarget < minAnsweredTrigger ? minAnsweredTarget : totalTarget;
+  // If fewer than 15 questions were requested, increase target to at least 15 questions
+  const initialTargetIncreased = totalTarget < minAnsweredTarget;
+  const requestedTarget = initialTargetIncreased ? minAnsweredTarget : totalTarget;
   const initialTarget = Math.min(requestedTarget, trackItems.length);
   const maxTotalCap = Math.min(
     trackItems.length,
-    Math.max(initialTarget, MAX_EXTENDED_TOTAL_QUESTIONS)
+    initialTarget + extraQuestionsCount
   );
 
   // 3. Initial Question Selection
@@ -1608,14 +1624,16 @@ export function initAgentSession(arg1 = 'software', arg2 = 25, arg3 = null) {
     strategyAnalysis,
     initialTarget,
     totalTarget: initialTarget,
+    extraQuestionsCount,
     maxTotalCap,
     minAnsweredTrigger,
     minAnsweredTarget,
     answeredCount: 0,
     dontKnowCount: 0,
     skippedCount: 0,
-    questionsExtended: totalTarget < minAnsweredTrigger,
-    extensionReason: totalTarget < minAnsweredTrigger
+    initialTargetIncreased,
+    questionsExtended: false,
+    extensionReason: initialTargetIncreased
       ? `Increased assessment length to a minimum of ${initialTarget} questions.`
       : null,
     currentStep: 1,
@@ -1837,38 +1855,46 @@ export function agentNextQuestion({
   const skippedCount = updatedHistory.filter(h => h.isSkipped).length;
 
   const initialTarget = currentSession.initialTarget ?? currentSession.totalTarget;
-  const minAnsweredTrigger = currentSession.minAnsweredTrigger ?? MIN_ANSWERED_TRIGGER;
   const minAnsweredTarget = currentSession.minAnsweredTarget ?? MIN_ANSWERED_TARGET;
-  const maxTotalCap = currentSession.maxTotalCap ?? Math.max(initialTarget, MAX_EXTENDED_TOTAL_QUESTIONS);
+  const extraQuestionsCount = currentSession.extraQuestionsCount ?? EXTRA_QUESTIONS_ON_EXTENSION;
+  const maxTotalCap = currentSession.maxTotalCap ?? (initialTarget + extraQuestionsCount);
 
   let effectiveTotalTarget = currentSession.totalTarget;
   let questionsExtended = Boolean(currentSession.questionsExtended);
   let extensionReason = currentSession.extensionReason || null;
 
-  const remainingInCurrentTarget = Math.max(0, effectiveTotalTarget - currentSession.currentStep);
-  const maxPossibleInCurrentTarget = answeredCount + remainingInCurrentTarget;
+  const remainingInInitialTarget = Math.max(0, initialTarget - currentSession.currentStep);
+  const maxPossibleInInitialTarget = answeredCount + remainingInInitialTarget;
 
-  // If the student answered at least one question (not all IDK/skipped) and will end up with
-  // fewer than 12 real answers, dynamically extend the assessment so they answer at least 15.
+  // Whenever a student has answered at least 1 question (not all IDK/skipped)
+  // and cannot reach the minimum 15 real answers within the initial set,
+  // increase the assessment by +15 extra questions (e.g., 25 -> 40).
   if (
     answeredCount > 0 &&
-    (questionsExtended || maxPossibleInCurrentTarget < minAnsweredTrigger)
+    !questionsExtended &&
+    maxPossibleInInitialTarget < minAnsweredTarget
   ) {
     questionsExtended = true;
-    const additionalAnswersNeeded = Math.max(0, minAnsweredTarget - answeredCount);
-    const desiredTarget = Math.max(initialTarget, currentSession.currentStep + additionalAnswersNeeded);
     const maxReachableSteps = Math.min(
       maxTotalCap,
       currentSession.currentStep + candidates.length + pendingSkips.length
     );
-    effectiveTotalTarget = Math.min(desiredTarget, maxReachableSteps);
-    if (answeredCount < minAnsweredTarget) {
-      extensionReason = `You have answered ${answeredCount} question${answeredCount === 1 ? '' : 's'} so far. Because fewer than ${minAnsweredTrigger} questions would be answered in the standard set, extra questions were added so you complete at least ${minAnsweredTarget} answers.`;
-    }
+    effectiveTotalTarget = Math.min(initialTarget + extraQuestionsCount, maxReachableSteps);
+    const addedCount = Math.max(0, effectiveTotalTarget - initialTarget);
+    extensionReason = `You have answered ${answeredCount} question${answeredCount === 1 ? '' : 's'} so far (minimum ${minAnsweredTarget} required). ${addedCount} extra questions were added — if you skip or choose "I don't know" and finish with fewer than ${minAnsweredTarget} answers, no result can be generated.`;
   }
 
+  const reachedMinAfterExtension =
+    questionsExtended &&
+    currentSession.currentStep >= initialTarget &&
+    answeredCount >= minAnsweredTarget;
+
   // Check completion
-  if (nextStepNum > effectiveTotalTarget || (candidates.length === 0 && pendingSkips.length === 0)) {
+  if (
+    reachedMinAfterExtension ||
+    nextStepNum > effectiveTotalTarget ||
+    (candidates.length === 0 && pendingSkips.length === 0)
+  ) {
     return {
       ...currentSession,
       totalTarget: effectiveTotalTarget,

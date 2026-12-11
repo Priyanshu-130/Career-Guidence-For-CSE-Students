@@ -93,6 +93,68 @@ export const CAREER_QUESTIONS = [
       { title: 'Secure it', desc: 'Check if an email is a scam or if a password is safe.', scores: { security: 4 } },
       { title: 'Fix the Internet', desc: 'Solve why the Wi-Fi is slow or disconnected.', scores: { networking: 4, cloud: 1 } }
     ]
+  },
+
+  // --- THINKING STYLE & APPLIED SCENARIOS (Q10-Q15) ---
+  {
+    category: 'Thinking Style',
+    text: 'In a college hackathon, which part of the project would you claim first?',
+    options: [
+      { title: 'Smart Feature', desc: 'Train a model or chatbot that automates tough decisions.', scores: { ai: 4, data: 2 } },
+      { title: 'User Experience', desc: 'Build the screens, layout, and smooth interactive buttons.', scores: { web: 4 } },
+      { title: 'Safety & Auth', desc: 'Protect user accounts and block fake or malicious requests.', scores: { security: 4 } },
+      { title: 'Live Hosting', desc: 'Deploy the backend so hundreds of people can use it without lag.', scores: { cloud: 4, networking: 2 } }
+    ]
+  },
+  {
+    category: 'Thinking Style',
+    text: 'Which everyday engineering puzzle sounds most interesting to investigate?',
+    options: [
+      { title: 'Pattern Hunting', desc: 'Why sales spiked on a rainy Tuesday across 50 cities.', scores: { data: 4, ai: 2 } },
+      { title: 'Hardware Motion', desc: 'How a drone keeps itself perfectly level in strong wind.', scores: { robotics: 4, iot: 2 } },
+      { title: 'Silicon Speed', desc: 'How billions of tiny logic gates inside a chip calculate in nanoseconds.', scores: { vlsi: 4, robotics: 1 } },
+      { title: 'Zero Downtime', desc: 'How global video apps stay online even when a data center fails.', scores: { cloud: 4, networking: 2 } }
+    ]
+  },
+  {
+    category: 'Thinking Style',
+    text: 'When a popular app suddenly breaks, what is your first guess about the cause?',
+    options: [
+      { title: 'Bad Interface Code', desc: 'A recent screen update broke buttons or layout on mobile devices.', scores: { web: 4 } },
+      { title: 'Security Breach', desc: 'Someone flooded the login endpoint or exploited a loophole.', scores: { security: 4, networking: 1 } },
+      { title: 'Server Overload', desc: 'Traffic surged and backup servers did not spin up in time.', scores: { cloud: 4, networking: 2 } },
+      { title: 'Corrupted Data', desc: 'Bad or missing entries in the database broke the analytics logic.', scores: { data: 4, ai: 1 } }
+    ]
+  },
+  {
+    category: 'Applied Scenarios',
+    text: 'Which kind of gadget or tool would you love to build from scratch?',
+    options: [
+      { title: 'Smart Room Sensor', desc: 'A tiny board that monitors air quality and alerts your phone.', scores: { iot: 4, robotics: 1 } },
+      { title: 'Mini Processor', desc: 'A custom digital logic circuit simulated on an FPGA board.', scores: { vlsi: 4, iot: 1 } },
+      { title: 'Autonomous Bot', desc: 'A small rover that avoids obstacles on its own.', scores: { robotics: 4, ai: 2 } },
+      { title: 'Private Mesh Network', desc: 'A fast, encrypted local wireless network for campus teams.', scores: { networking: 4, security: 2 } }
+    ]
+  },
+  {
+    category: 'Applied Scenarios',
+    text: 'Which college workshop would you sign up for without hesitation?',
+    options: [
+      { title: 'AI & Machine Learning Lab', desc: 'Build an image and voice classifier with real datasets.', scores: { ai: 4, data: 2 } },
+      { title: 'Full-Stack Web Studio', desc: 'Design and ship a live interactive web app from scratch.', scores: { web: 4 } },
+      { title: 'Ethical Hacking & CTF', desc: 'Find hidden vulnerabilities and defend a simulated server.', scores: { security: 4 } },
+      { title: 'Cloud & DevOps Bootcamp', desc: 'Automate deployments, containers, and scalable infrastructure.', scores: { cloud: 4, networking: 2 } }
+    ]
+  },
+  {
+    category: 'Applied Scenarios',
+    text: 'Looking five years ahead, which daily work environment appeals to you most?',
+    options: [
+      { title: 'Data & Discovery Lab', desc: 'Exploring datasets, forecasting trends, and building smart models.', scores: { data: 3, ai: 3 } },
+      { title: 'Product & Design Team', desc: 'Crafting apps and interfaces used by millions every day.', scores: { web: 4 } },
+      { title: 'Hardware & Robotics Bench', desc: 'Testing circuits, chips, sensors, and physical machines.', scores: { iot: 3, robotics: 3, vlsi: 2 } },
+      { title: 'Security & Cloud Ops', desc: 'Keeping critical systems fast, connected, and protected 24/7.', scores: { security: 3, cloud: 3, networking: 2 } }
+    ]
   }
 ];
 
